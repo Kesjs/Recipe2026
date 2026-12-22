@@ -79,7 +79,7 @@ export default function NutritionPage() {
           </h1>
           <p className="text-zinc-500 text-sm sm:text-base max-w-lg leading-relaxed">
             Calculez vos besoins, découvrez ce que vos ingrédients locaux vous
-            apportent, et trouvez toutes vos réponses.
+            apportent, et consultez les questions fréquentes.
           </p>
         </header>
 
