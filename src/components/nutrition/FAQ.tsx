@@ -42,11 +42,11 @@ const faqGroups = [
       },
       {
         q: "Puis-je modifier une recette après publication ?",
-        a: "Oui, depuis votre espace \"Mes recettes\". Les modifications sont visibles immédiatement. Les utilisateurs qui ont sauvegardé votre recette verront automatiquement la version mise à jour.",
+        a: "La modification n’est pas encore disponible. Elle fait partie des améliorations possibles.",
       },
       {
         q: "Faut-il un compte pour accéder aux recettes ?",
-        a: "Non. Toutes les recettes sont accessibles sans compte. Un compte est nécessaire uniquement pour publier, sauvegarder des favoris ou utiliser le calculateur nutritionnel personnalisé.",
+        a: "Non. Les recettes et le calculateur sont accessibles sans compte. Un compte est nécessaire pour publier une recette ou enregistrer des favoris.",
       },
       {
         q: "Naya est-il gratuit ?",
