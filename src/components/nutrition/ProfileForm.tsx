@@ -1,9 +1,20 @@
 "use client";
 
-import { Target } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Target, ChevronDown, Check } from "lucide-react";
 import { Playfair_Display } from "next/font/google";
 
 const playfair = Playfair_Display({ subsets: ["latin"] });
+
+const activities = [
+  { value: "sedentary", label: "Sédentaire", hint: "Peu ou pas de sport" },
+  { value: "light", label: "Légèrement actif", hint: "1 à 3 jours par semaine" },
+  { value: "moderate", label: "Modérément actif", hint: "3 à 5 jours par semaine" },
+  { value: "active", label: "Très actif", hint: "6 à 7 jours par semaine" },
+  { value: "veryActive", label: "Extrêmement actif", hint: "Sport intense ou travail physique" },
+];
+
+const labelClass = "block text-[11px] font-bold uppercase tracking-widest text-zinc-500";
 
 interface ProfileFormProps {
   age: string;
@@ -36,105 +47,144 @@ export default function ProfileForm({
   setGoal,
   onCalculate,
 }: ProfileFormProps) {
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const selected = activities.find((a) => a.value === activityLevel) ?? activities[0];
+  const complete = Boolean(parseInt(age) && parseFloat(weight) && parseFloat(height));
+
+  useEffect(() => {
+    const close = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !menuRef.current?.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, []);
+
+  const fields = [
+    { label: "Âge", unit: "ans", value: age, set: setAge, example: "25" },
+    { label: "Poids", unit: "kg", value: weight, set: setWeight, example: "70" },
+    { label: "Taille", unit: "cm", value: height, set: setHeight, example: "175" },
+  ];
+
   return (
-    <div className="bg-gradient-to-br from-white to-zinc-50 rounded-3xl p-6 md:p-8 shadow-xl border border-zinc-100">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white shadow-lg">
-          <Target className="w-5 h-5" />
+    <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-white via-white to-emerald-50 p-6 shadow-xl md:p-8">
+      <div className="mb-7 flex items-center gap-3">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-200">
+          <Target className="h-6 w-6" />
         </div>
-        <h2 className={`${playfair.className} text-xl md:text-2xl text-zinc-900 italic`}>Votre Profil</h2>
-      </div>
-      
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-        <div className="space-y-2">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Âge</label>
-          <input
-            type="number"
-            value={age}
-            onChange={(e) => setAge(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-zinc-900 font-bold transition-all"
-            placeholder="25"
-          />
-        </div>
-        
-        <div className="space-y-2">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Sexe</label>
-          <div className="flex bg-white border border-zinc-200 rounded-2xl p-1">
-            <button
-              onClick={() => setGender("male")}
-              className={`flex-1 py-2.5 rounded-xl font-bold text-xs transition-all ${gender === "male" ? "bg-emerald-500 text-white shadow-md" : "text-zinc-400 hover:text-zinc-600"}`}
-            >
-              H
-            </button>
-            <button
-              onClick={() => setGender("female")}
-              className={`flex-1 py-2.5 rounded-xl font-bold text-xs transition-all ${gender === "female" ? "bg-emerald-500 text-white shadow-md" : "text-zinc-400 hover:text-zinc-600"}`}
-            >
-              F
-            </button>
-          </div>
-        </div>
-        
-        <div className="space-y-2">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Poids (kg)</label>
-          <input
-            type="number"
-            value={weight}
-            onChange={(e) => setWeight(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-zinc-900 font-bold transition-all"
-            placeholder="70"
-          />
-        </div>
-        
-        <div className="space-y-2">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Taille (cm)</label>
-          <input
-            type="number"
-            value={height}
-            onChange={(e) => setHeight(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-zinc-900 font-bold transition-all"
-            placeholder="175"
-          />
+        <div>
+          <h2 className={`${playfair.className} text-2xl italic text-zinc-900`}>Votre Profil</h2>
+          <p className="text-sm text-zinc-500">Quelques informations pour estimer vos besoins du jour</p>
         </div>
       </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+
+      <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {fields.map((f) => (
+          <label key={f.label} className="space-y-2">
+            <span className={labelClass}>{f.label}</span>
+            <span className="flex items-center rounded-2xl border border-zinc-200 bg-white px-4 transition focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100">
+              <input
+                type="number"
+                inputMode="numeric"
+                min="1"
+                value={f.value}
+                onChange={(e) => f.set(e.target.value)}
+                placeholder={`Ex. ${f.example}`}
+                className="w-full min-w-0 bg-transparent py-3.5 font-bold text-zinc-900 outline-none placeholder:font-normal placeholder:text-zinc-300"
+              />
+              <span className="text-xs font-bold text-emerald-700">{f.unit}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+
+      <div className="mb-5 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="space-y-2">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Activité</label>
-          <select
-            value={activityLevel}
-            onChange={(e) => setActivityLevel(e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-zinc-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-zinc-900 font-bold transition-all appearance-none cursor-pointer"
-          >
-            <option value="sedentary">Sédentaire</option>
-            <option value="light">Légèrement actif (1-3 j/sem)</option>
-            <option value="moderate">Modérément actif (3-5 j/sem)</option>
-            <option value="active">Très actif (6-7 j/sem)</option>
-            <option value="veryActive">Extrêmement actif</option>
-          </select>
-        </div>
-        
-        <div className="space-y-2">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Objectif</label>
-          <div className="flex bg-white border border-zinc-200 rounded-2xl p-1">
-            {(['lose', 'maintain', 'gain'] as const).map((g) => (
+          <span className={labelClass}>Sexe</span>
+          <div className="flex rounded-2xl border border-zinc-200 bg-white p-1">
+            {(["male", "female"] as const).map((g) => (
               <button
                 key={g}
-                onClick={() => setGoal(g)}
-                className={`flex-1 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wide transition-all ${goal === g ? "bg-zinc-900 text-white shadow-md" : "text-zinc-400 hover:text-zinc-600"}`}
+                type="button"
+                aria-pressed={gender === g}
+                onClick={() => setGender(g)}
+                className={`flex-1 rounded-xl py-2.5 text-sm font-bold transition ${gender === g ? "bg-emerald-600 text-white shadow-md" : "text-zinc-500 hover:bg-emerald-50"}`}
               >
-                {g === 'lose' ? 'Perdre' : g === 'gain' ? 'Prendre' : 'Garder'}
+                {g === "male" ? "Homme" : "Femme"}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <span className={labelClass}>Objectif</span>
+          <div className="flex rounded-2xl border border-zinc-200 bg-white p-1">
+            {(["lose", "maintain", "gain"] as const).map((g) => (
+              <button
+                key={g}
+                type="button"
+                aria-pressed={goal === g}
+                onClick={() => setGoal(g)}
+                className={`flex-1 rounded-xl py-2.5 text-sm font-bold transition ${goal === g ? "bg-zinc-900 text-white shadow-md" : "text-zinc-500 hover:bg-zinc-100"}`}
+              >
+                {g === "lose" ? "Perdre" : g === "gain" ? "Prendre" : "Garder"}
               </button>
             ))}
           </div>
         </div>
       </div>
-      
+
+      <div ref={menuRef} className="relative mb-6 space-y-2">
+        <span className={labelClass}>Activité</span>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className={`flex w-full items-center justify-between rounded-2xl border bg-white px-4 py-3 text-left transition ${open ? "border-emerald-500 ring-4 ring-emerald-100" : "border-zinc-200 hover:border-emerald-300"}`}
+        >
+          <span>
+            <span className="block font-bold text-zinc-900">{selected.label}</span>
+            <span className="block text-xs text-zinc-500">{selected.hint}</span>
+          </span>
+          <ChevronDown className={`h-5 w-5 text-emerald-600 transition-transform ${open ? "rotate-180" : ""}`} />
+        </button>
+
+        {open && (
+          <div className="absolute left-0 right-0 top-full z-30 mt-2 rounded-2xl border border-zinc-100 bg-white p-2 shadow-2xl">
+            {activities.map((a) => (
+              <button
+                key={a.value}
+                type="button"
+                onClick={() => {
+                  setActivityLevel(a.value);
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition ${a.value === activityLevel ? "bg-emerald-50" : "hover:bg-zinc-50"}`}
+              >
+                <span>
+                  <span className="block text-sm font-bold text-zinc-900">{a.label}</span>
+                  <span className="block text-xs text-zinc-500">{a.hint}</span>
+                </span>
+                {a.value === activityLevel && <Check className="h-4 w-4 text-emerald-600" />}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
       <button
+        type="button"
         onClick={onCalculate}
-        className="w-full py-4 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold rounded-2xl transition-all shadow-lg hover:shadow-xl active:scale-[0.98]"
+        disabled={!complete}
+        className="w-full rounded-2xl bg-emerald-600 py-4 font-bold text-white shadow-lg transition hover:bg-emerald-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-500 disabled:shadow-none"
       >
-        Calculer mes besoins
+        {complete ? "Calculer mes besoins" : "Remplissez l’âge, le poids et la taille"}
       </button>
     </div>
   );
