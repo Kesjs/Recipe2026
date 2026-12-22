@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Leaf, Instagram, Twitter, Sparkles, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { Instagram, Twitter, Sparkles, ArrowRight } from "lucide-react";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -23,10 +24,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           <div className="md:col-span-4">
             <div className="flex items-center space-x-2 mb-8 group cursor-pointer">
-              <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg transition-transform">
-                <Leaf className="w-6 h-6" />
-              </div>
-              <span className="font-bold text-3xl tracking-tighter text-white">Naya</span>
+              <Image src="/Naya_cuisine.png" alt="Logo Naya Cuisine" width={48} height={48} className="w-12 h-12 rounded-full bg-white p-0.5" />
+              <span className="font-bold text-3xl tracking-tighter text-white">Naya Cuisine</span>
             </div>
             <p className="text-zinc-500 text-base leading-relaxed max-w-sm mb-10">
               Mangez mieux, vivez mieux. Découvrez, partagez et créez des recettes saines qui célèbrent les richesses culinaires africaines.
@@ -92,7 +91,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-12 border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-zinc-600 text-xs uppercase tracking-widest">© 2026 Naya Cooking. Tous droits réservés.</p>
+          <p className="text-zinc-600 text-xs uppercase tracking-widest">© 2026 Naya Cuisine. Tous droits réservés.</p>
           <div className="flex items-center space-x-2 text-zinc-600 text-xs">
             <span>Inspiré par les saveurs</span>
             <Sparkles className="w-3.5 h-3.5 text-emerald-600 fill-emerald-600" />
