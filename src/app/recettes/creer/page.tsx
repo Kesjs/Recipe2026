@@ -323,19 +323,19 @@ export default function CreateRecipePage() {
                 {ingredients.map((ing, index) => (
                   <div key={ing.id} className="flex flex-col gap-2 p-4 bg-slate-50 border border-slate-200 rounded-xl">
                     {/* Row 1: Ingredient selector */}
-                    <div className="flex items-center gap-3">
-                      <div className="flex-1">
+                    <div className="flex flex-col gap-3">
+                      <div>
                         <label className="text-xs text-slate-500 font-medium mb-1 block">Aliment</label>
                         <IngredientSelector
                           value={ing.name}
                           onChange={(value) => updateIngredient(ing.id, "name", value)}
                           options={localFoodDictionary}
-                          placeholder="Sélectionner un aliment..."
+                          placeholder="Tapez un aliment : manioc, poisson…"
                         />
                       </div>
                       
                       {/* Amount input */}
-                      <div className="flex items-end gap-2 flex-shrink-0">
+                      <div className="flex flex-wrap items-end gap-2">
                         <div>
                           <label className="text-xs text-slate-500 font-medium mb-1 block">Quantité</label>
                           <div className="flex items-center gap-1">
@@ -344,14 +344,25 @@ export default function CreateRecipePage() {
                               value={ing.amount}
                               onChange={(e) => updateIngredient(ing.id, "amount", e.target.value)}
                               className="w-20 px-2.5 py-2.5 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900 text-sm font-medium"
-                              placeholder="100"
+                              placeholder="Ex. 150"
                               min="0"
-                              step="10"
+                              step="any"
                             />
                             <span className="text-slate-500 text-sm font-medium">g</span>
                           </div>
                         </div>
                         
+                        {["50", "100", "200"].map((g) => (
+                          <button
+                            key={g}
+                            type="button"
+                            onClick={() => updateIngredient(ing.id, "amount", g)}
+                            className={`px-3 py-2.5 rounded-lg border text-sm font-medium ${ing.amount === g ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white border-slate-300 text-slate-600 hover:border-emerald-400"}`}
+                          >
+                            {g} g
+                          </button>
+                        ))}
+
                         {/* Delete button */}
                         {ingredients.length > 1 && (
                           <button
@@ -383,7 +394,7 @@ export default function CreateRecipePage() {
                               <div className="text-xs flex-1">
                                 <div className="font-semibold text-emerald-700">{calories} kcal</div>
                                 <div className="text-slate-500 text-[11px]">
-                                  P:{proteins}g C:{carbs}g L:{lipids}g
+                                  Protéines {proteins} g · Glucides {carbs} g · Lipides {lipids} g
                                 </div>
                               </div>
                             </>
