@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react";
 import { Mail, Lock, User, ArrowRight, Leaf, Home, AlertCircle, UtensilsCrossed, Heart, BarChart2, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Playfair_Display } from "next/font/google";
+import WelcomeScreen from "@/components/WelcomeScreen";
 
 const playfair = Playfair_Display({ subsets: ["latin"] });
 
@@ -20,6 +20,7 @@ export default function AuthPage() {
   const [success, setSuccess] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string; name?: string }>({});
+  const [welcome, setWelcome] = useState<"ready" | "confirm" | null>(null);
 
   // Si déjà connecté → rediriger vers dashboard sans passer par le middleware
   useEffect(() => {
@@ -30,14 +31,14 @@ export default function AuthPage() {
           console.error("[Auth] Supabase not configured");
           return;
         }
-        
+
         const { data: { session }, error } = await supabase.auth.getSession();
-        
+
         if (error) {
           console.error("[Auth] Error getting session:", error.message);
           return;
         }
-        
+
         if (session) {
           console.log("[Auth] User already authenticated, redirecting to dashboard");
           const params = new URLSearchParams(window.location.search);
@@ -112,10 +113,10 @@ export default function AuthPage() {
           }
           throw error;
         }
-        
+
         console.log("[Auth] Sign in successful, user:", data.user?.email);
         setSuccess("Connexion réussie !");
-        
+
         // Vérifier que la session est bien définie côté client
         const { data: sessionData } = await supabase.auth.getSession();
         if (!sessionData.session) {
@@ -123,12 +124,12 @@ export default function AuthPage() {
           // Attendre que la session soit propagée
           await new Promise(resolve => setTimeout(resolve, 500));
         }
-        
+
         const params = new URLSearchParams(window.location.search);
         const redirectTo = params.get("redirect") || "/dashboard";
-        
+
         console.log("[Auth] Redirecting to:", redirectTo);
-        
+
         // Attendre puis rediriger
         setTimeout(() => {
           console.log("[Auth] Performing redirect...");
@@ -154,14 +155,14 @@ export default function AuthPage() {
         // Si session immédiate (email confirm désactivé) → rediriger direct
         if (data.session) {
           console.log("[Auth] Account created with immediate session");
-          setSuccess("Compte créé ! Redirection...");
+          setWelcome("ready");
           setTimeout(() => {
             console.log("[Auth] Redirecting to dashboard...");
             // Forcer rechargement sans cache
             window.location.href = "/dashboard";
-          }, 1500);
+          }, 2000);
         } else {
-          setSuccess("Compte créé ! Vérifiez votre email pour activer votre compte.");
+          setWelcome("confirm");
         }
       }
     } catch (err: any) {
@@ -169,6 +170,21 @@ export default function AuthPage() {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (welcome) {
+    return (
+      <WelcomeScreen
+        name={name}
+        email={email}
+        needsConfirmation={welcome === "confirm"}
+        onBackToLogin={() => {
+          setWelcome(null);
+          setIsLogin(true);
+          setPassword("");
+        }}
+      />
+    );
   }
 
   return (
@@ -180,7 +196,7 @@ export default function AuthPage() {
       {/* Main Content */}
       <main className="relative z-10 min-h-screen flex items-center justify-center px-6 py-12">
         {/* Accueil Link - Positionné en haut à gauche */}
-        <Link 
+        <Link
           href="/"
           className="absolute top-6 left-6 flex items-center space-x-2 text-zinc-600 hover:text-emerald-700 transition-colors text-sm font-medium z-20"
         >
@@ -189,7 +205,7 @@ export default function AuthPage() {
         </Link>
 
         <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          
+
           {/* Left column — texte de bienvenue */}
           <div className="hidden lg:flex flex-col justify-center space-y-8 pr-8">
             <div>
@@ -307,28 +323,28 @@ export default function AuthPage() {
                 )}
               </div>
 
-               <div className="space-y-2">
-                 <label className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Mot de passe</label>
-                 <div className="relative">
-                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
-                   <input
-                     type={showPassword ? "text" : "password"}
-                     value={password}
-                     onChange={(e) => {
-                       setPassword(e.target.value);
-                       if (fieldErrors.password) setFieldErrors({ ...fieldErrors, password: undefined });
-                     }}
-                     placeholder="••••••••"
-                     className={`w-full pl-12 pr-12 py-3 bg-white border-2 rounded-xl text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all ${fieldErrors.password ? 'border-red-300 focus:ring-red-500' : 'border-zinc-200 focus:ring-emerald-500 focus:border-emerald-500'}`}
-                   />
-                   <button
-                     type="button"
-                     onClick={() => setShowPassword(!showPassword)}
-                     className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 transition-colors"
-                   >
-                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                   </button>
-                 </div>
+              <div className="space-y-2">
+                <label className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Mot de passe</label>
+                <div className="relative">
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (fieldErrors.password) setFieldErrors({ ...fieldErrors, password: undefined });
+                    }}
+                    placeholder="••••••••"
+                    className={`w-full pl-12 pr-12 py-3 bg-white border-2 rounded-xl text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all ${fieldErrors.password ? 'border-red-300 focus:ring-red-500' : 'border-zinc-200 focus:ring-emerald-500 focus:border-emerald-500'}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
                 {fieldErrors.password && (
                   <p className="text-red-600 text-xs mt-1 flex items-center space-x-1">
                     <AlertCircle className="w-3 h-3" />
@@ -353,7 +369,7 @@ export default function AuthPage() {
                 </div>
               )}
 
-              <button 
+              <button
                 type="submit"
                 disabled={loading}
                 className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all shadow-lg hover:shadow-emerald-600/30 flex items-center justify-center space-x-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
