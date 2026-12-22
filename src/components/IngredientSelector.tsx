@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { ChevronDown, Search, Flame } from "lucide-react";
+import { useState } from "react";
+import { Search } from "lucide-react";
 import { Ingredient } from "@/lib/types";
 
 interface IngredientSelectorProps {
@@ -11,191 +11,101 @@ interface IngredientSelectorProps {
   placeholder?: string;
 }
 
+// "Attiéké" et "attieke" doivent donner le même résultat
+const normalize = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
 export default function IngredientSelector({
   value,
   onChange,
   options,
-  placeholder = "Sélectionner un aliment",
+  placeholder = "Tapez un aliment : manioc, poisson…",
 }: IngredientSelectorProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [highlightedIndex, setHighlightedIndex] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const [search, setSearch] = useState("");
+  const [active, setActive] = useState(0);
 
-  // Filtrer les options en fonction du terme de recherche
-  const filteredOptions = options.filter((option) =>
-    option.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const results = options.filter((o) => normalize(o.name).includes(normalize(search)));
+  const selected = options.find((o) => o.name === value);
 
-  // Fermer le dropdown si clic en dehors
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  // Gestion des touches clavier
-  useEffect(() => {
-    if (!isOpen) return;
-
-    function handleKeyDown(e: KeyboardEvent) {
-      switch (e.key) {
-        case "ArrowDown":
-          e.preventDefault();
-          setHighlightedIndex((prev) =>
-            prev < filteredOptions.length - 1 ? prev + 1 : prev
-          );
-          break;
-        case "ArrowUp":
-          e.preventDefault();
-          setHighlightedIndex((prev) => (prev > 0 ? prev - 1 : 0));
-          break;
-        case "Enter":
-          e.preventDefault();
-          if (filteredOptions[highlightedIndex]) {
-            handleSelect(filteredOptions[highlightedIndex].name);
-          }
-          break;
-        case "Escape":
-          setIsOpen(false);
-          break;
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, highlightedIndex, filteredOptions]);
-
-  // Scroll vers l'élément surligner
-  useEffect(() => {
-    if (listRef.current && isOpen) {
-      const highlighted = listRef.current.querySelector(
-        `[data-index="${highlightedIndex}"]`
-      );
-      if (highlighted) {
-        highlighted.scrollIntoView({
-          block: "nearest",
-        });
-      }
-    }
-  }, [highlightedIndex, isOpen]);
-
-  const handleSelect = (ingredientName: string) => {
-    onChange(ingredientName);
-    setSearchTerm("");
+  const select = (name: string) => {
+    onChange(name);
+    setSearch("");
     setIsOpen(false);
-    setHighlightedIndex(0);
+    setActive(0);
   };
 
-  const selectedOption = options.find((opt) => opt.name === value);
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setIsOpen(true);
+      setActive((i) => Math.max(0, Math.min(i + 1, results.length - 1)));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((i) => Math.max(i - 1, 0));
+    } else if (e.key === "Enter") {
+      e.preventDefault(); // ne pas envoyer le formulaire
+      if (isOpen && results[active]) select(results[active].name);
+    } else if (e.key === "Escape") {
+      setIsOpen(false);
+    }
+  }
+
+  if (selected) {
+    return (
+      <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border border-slate-300 rounded-lg">
+        <div>
+          <div className="text-sm font-semibold text-slate-900">{selected.name}</div>
+          <div className="text-xs text-slate-500">{selected.calories_per_100g} kcal pour 100 g</div>
+        </div>
+        <button type="button" onClick={() => onChange("")} className="text-sm font-semibold text-emerald-600 hover:text-emerald-700">
+          Changer
+        </button>
+      </div>
+    );
+  }
 
   return (
-    <div ref={containerRef} className="relative w-full">
-      {/* Input / Button */}
-      <button
-        type="button"
-        onClick={() => {
-          setIsOpen(!isOpen);
-          if (!isOpen) inputRef.current?.focus();
+    <div
+      className="relative w-full"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsOpen(false);
+      }}
+    >
+      <Search className="absolute left-3 top-3.5 w-4 h-4 text-slate-400" />
+      <input
+        type="text"
+        value={search}
+        onChange={(e) => {
+          setSearch(e.target.value);
+          setActive(0);
+          setIsOpen(true);
         }}
-        className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus-within:outline-none focus-within:ring-2 focus-within:ring-emerald-600 focus-within:border-transparent text-slate-900 text-sm flex items-center justify-between hover:border-slate-400 transition-colors"
-      >
-        <span className="flex items-center gap-2 flex-1 text-left">
-          {selectedOption ? (
-            <>
-              <span className="font-medium text-slate-900">{selectedOption.name}</span>
-              <span className="flex items-center gap-1 ml-auto text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded">
-                <Flame className="w-3 h-3 text-orange-400" />
-                {selectedOption.calories_per_100g} kcal
-              </span>
-            </>
-          ) : (
-            <span className="text-slate-400">← {placeholder}</span>
-          )}
-        </span>
-        <ChevronDown
-          className={`w-4 h-4 text-slate-400 transition-transform flex-shrink-0 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-
-      {/* Dropdown */}
+        onFocus={() => setIsOpen(true)}
+        onClick={() => setIsOpen(true)}
+        onKeyDown={handleKeyDown}
+        placeholder={placeholder}
+        aria-label="Chercher un aliment"
+        className="w-full pl-9 pr-3 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+      />
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-300 rounded-lg shadow-lg z-50 overflow-hidden">
-          {/* Search input */}
-          <div className="sticky top-0 bg-white border-b border-slate-200 p-2">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  setHighlightedIndex(0);
-                }}
-                placeholder="Chercher un aliment..."
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
-                autoFocus
-              />
-            </div>
-          </div>
-
-          {/* Options list */}
-          <div
-            ref={listRef}
-            className="max-h-64 overflow-y-auto"
-            role="listbox"
-          >
-            {filteredOptions.length > 0 ? (
-              filteredOptions.map((option, index) => (
-                <button
-                  key={option.name}
-                  type="button"
-                  data-index={index}
-                  onClick={() => handleSelect(option.name)}
-                  onMouseEnter={() => setHighlightedIndex(index)}
-                  role="option"
-                  aria-selected={value === option.name}
-                  className={`w-full px-4 py-3 text-left text-sm flex items-center justify-between transition-colors ${
-                    highlightedIndex === index
-                      ? "bg-emerald-100 text-emerald-900"
-                      : value === option.name
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "hover:bg-slate-50 text-slate-700"
-                  }`}
-                >
-                  <div className="flex-1">
-                    <div className="font-medium">{option.name}</div>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      P: {option.proteins}g • C: {option.carbs}g • L:{" "}
-                      {option.lipids}g
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 ml-2 text-xs font-semibold text-orange-500 bg-orange-50 px-2 py-1 rounded">
-                    <Flame className="w-3 h-3" />
-                    {option.calories_per_100g}
-                  </div>
-                </button>
-              ))
-            ) : (
-              <div className="px-4 py-6 text-center text-slate-500 text-sm">
-                <p className="font-medium">Aucun aliment trouvé</p>
-                <p className="text-xs mt-1">Essayez une autre recherche</p>
-              </div>
-            )}
-          </div>
+        <div className="absolute top-full left-0 right-0 mt-2 max-h-64 overflow-y-auto bg-white border border-slate-300 rounded-lg shadow-lg z-50">
+          {results.map((o, i) => (
+            <button
+              key={o.name}
+              type="button"
+              ref={(el) => { if (i === active) el?.scrollIntoView({ block: "nearest" }); }}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => select(o.name)}
+              className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left text-sm ${i === active ? "bg-emerald-100 text-emerald-900" : "text-slate-700 hover:bg-slate-50"}`}
+            >
+              <span className="font-medium">{o.name}</span>
+              <span className="text-xs text-slate-500">{o.calories_per_100g} kcal / 100 g</span>
+            </button>
+          ))}
+          {results.length === 0 && (
+            <p className="px-4 py-6 text-center text-sm text-slate-500">Cet aliment n&apos;est pas encore dans la liste.</p>
+          )}
         </div>
       )}
     </div>
