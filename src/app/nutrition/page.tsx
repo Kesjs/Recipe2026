@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SuggestedDishes from "@/components/nutrition/SuggestedDishes";
 import FoodDictionary from "@/components/nutrition/FoodDictionary";
 import { useState } from "react";
 import { useNutritionProfile } from "@/hooks/useNutritionProfile";
@@ -25,6 +26,7 @@ export default function NutritionPage() {
           <Link href="/assiette" className="mt-6 inline-block bg-[#b4471f] px-5 py-3 font-semibold text-white">Composer mon assiette</Link>
         </section>
         <p className="mt-6 max-w-2xl text-[#56604f]">Besoins estimés avec la formule de Mifflin-St Jeor, selon votre activité et votre objectif. Cette estimation ne remplace pas un avis médical.</p>
+        <SuggestedDishes daily={dailyNeeds?.calories} />
         <div className="mt-12"><FoodDictionary searchTerm={search} setSearchTerm={setSearch} /></div>
       </main>
       <Footer />

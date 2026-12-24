@@ -7,7 +7,9 @@ import type { Recipe } from "@/lib/types";
 
 export default function HomePageClient({ initialRecipes }: { initialRecipes: Recipe[] }) {
   const withImage = initialRecipes.filter((r) => r.image_url);
-  const [lead, ...rest] = withImage;
+  // Photo principale : un plat salé béninois, sans le logo d'un autre site
+  const lead = withImage.find((r) => /amiwo/i.test(r.title)) ?? withImage.find((r) => !/^d[eéèê]gu/i.test(r.title));
+  const rest = withImage.filter((r) => r.id !== lead?.id && !/^d[eéèê]gu/i.test(r.title));
   return (
     <div className="min-h-screen bg-[#f6f1e7] text-[#1f2a1f]">
       <Navbar />
