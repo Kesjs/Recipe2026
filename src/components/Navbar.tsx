@@ -71,6 +71,7 @@ export default function Navbar({
     setSearchQuery("");
     setIsSearchExpanded(false);
     setIsMobileMenuOpen(false);
+    router.push("/");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

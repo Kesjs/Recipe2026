@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Trash2, ArrowLeft, Globe, Zap, Flame } from "lucide-react";
+import { Plus, Trash2, ArrowLeft, Globe, Zap, Flame, Loader2 } from "lucide-react";
 import Link from "next/link";
 import IngredientSelector from "@/components/IngredientSelector";
 import SelectField from "@/components/SelectField";
 import { localFoodDictionary } from "@/lib/food-dictionary";
 import { generateRecipeLink } from "@/lib/recipe-links";
+import { useToast } from "@/components/ToastContainer";
 
 interface IngredientRow {
   id: string;
@@ -17,6 +18,7 @@ interface IngredientRow {
 
 export default function CreateRecipePage() {
   const router = useRouter();
+  const { showToast } = useToast();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
@@ -28,8 +30,6 @@ export default function CreateRecipePage() {
     { id: "1", name: "", amount: "" },
   ]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
@@ -78,18 +78,20 @@ export default function CreateRecipePage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setError("");
-    setSuccess("");
     setLoading(true);
 
     try {
       if (!title || !description || !prepTime || !difficulty || !instructions) {
-        throw new Error("Veuillez remplir tous les champs obligatoires");
+        showToast("warning", "Veuillez remplir tous les champs obligatoires");
+        setLoading(false);
+        return;
       }
 
       const validIngredients = ingredients.filter((ing) => ing.name && ing.amount);
       if (validIngredients.length < 1) {
-        throw new Error("Veuillez ajouter au moins un ingrédient");
+        showToast("warning", "Veuillez ajouter au moins un ingrédient");
+        setLoading(false);
+        return;
       }
 
       const { supabase } = await import("@/lib/supabase");
@@ -171,22 +173,17 @@ export default function CreateRecipePage() {
         if (linkError) throw linkError;
       }
 
-      setSuccess("Recette créée avec succès!");
-      setTitle("");
-      setDescription("");
-      setCategory("");
-      setPrepTime("");
-      setDifficulty("");
-      setImageUrl("");
-      setInstructions("");
-      setIngredients([{ id: "1", name: "", amount: "" }]);
-
+      // Succès - Toast et redirection rapide
+      showToast("success", "🎉 Recette créée avec succès!");
+      
+      // Redirection après 300ms (permet au toast d'être visible)
       setTimeout(() => {
-        router.push(generateRecipeLink(recipe));
-      }, 1500);
+        const recipeLink = generateRecipeLink(recipe);
+        router.push(recipeLink);
+      }, 300);
+
     } catch (err: any) {
-      setError(err.message);
-    } finally {
+      showToast("error", err.message || "Une erreur est survenue");
       setLoading(false);
     }
   }
@@ -206,30 +203,6 @@ export default function CreateRecipePage() {
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
           <h1 className="text-2xl font-semibold text-slate-900 mb-2 tracking-tight">Créer une nouvelle recette</h1>
           <p className="text-slate-500 mb-8">Partagez votre création avec la communauté</p>
-
-          {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <div className="flex items-start">
-                <span className="text-red-500 mr-2">⚠️</span>
-                <div>
-                  <p className="text-red-700 font-medium">Erreur</p>
-                  <p className="text-red-600 text-sm mt-1">
-                    {error.includes('duplicate')
-                      ? 'Cette recette existe déjà'
-                      : error.includes('auth')
-                      ? 'Erreur d\'authentification'
-                      : error}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {success && (
-            <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-700">
-              {success}
-            </div>
-          )}
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
@@ -482,9 +455,16 @@ export default function CreateRecipePage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
-              {loading ? "Création en cours..." : "Publier la recette"}
+              {loading ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Création en cours...
+                </>
+              ) : (
+                "Publier la recette"
+              )}
             </button>
           </form>
         </div>
