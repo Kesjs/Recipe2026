@@ -64,7 +64,7 @@ export default function UpdatePasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#fffaf0]">
       <Navbar />
 
       <main className="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -76,7 +76,7 @@ export default function UpdatePasswordPage() {
           Retour
         </Link>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+        <div className="bg-white rounded-sm border border-slate-200 shadow-sm p-8">
           <h1 className="text-2xl font-semibold text-slate-900 mb-2 tracking-tight">
             Nouveau mot de passe
           </h1>
@@ -85,13 +85,13 @@ export default function UpdatePasswordPage() {
           </p>
 
           {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-sm text-red-700 text-sm">
               {error}
             </div>
           )}
 
           {success && (
-            <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-700 text-sm">
+            <div className="mb-6 p-4 bg-[#efe6d4] border border-emerald-200 rounded-sm text-[#b4471f] text-sm">
               {success}
             </div>
           )}
@@ -107,7 +107,7 @@ export default function UpdatePasswordPage() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900 placeholder-slate-400"
+                  className="w-full pl-10 pr-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900 placeholder-slate-400"
                   placeholder="••••••••"
                   required
                   minLength={6}
@@ -118,7 +118,7 @@ export default function UpdatePasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3 bg-[#173a2a] text-white font-medium rounded-sm hover:bg-[#173a2a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Chargement..." : "Mettre à jour le mot de passe"}
             </button>

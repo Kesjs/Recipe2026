@@ -53,12 +53,12 @@ export default function IngredientSelector({
 
   if (selected) {
     return (
-      <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border border-slate-300 rounded-lg">
+      <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border border-slate-300 rounded-sm">
         <div>
           <div className="text-sm font-semibold text-slate-900">{selected.name}</div>
           <div className="text-xs text-slate-500">{selected.calories_per_100g} kcal pour 100 g</div>
         </div>
-        <button type="button" onClick={() => onChange("")} className="text-sm font-semibold text-emerald-600 hover:text-emerald-700">
+        <button type="button" onClick={() => onChange("")} className="text-sm font-semibold text-[#b4471f] hover:text-[#b4471f]">
           Changer
         </button>
       </div>
@@ -86,10 +86,10 @@ export default function IngredientSelector({
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
         aria-label="Chercher un aliment"
-        className="w-full pl-9 pr-3 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent"
+        className="w-full pl-9 pr-3 py-3 bg-white border border-slate-300 rounded-sm text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent"
       />
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 max-h-64 overflow-y-auto bg-white border border-slate-300 rounded-lg shadow-lg z-50">
+        <div className="absolute top-full left-0 right-0 mt-2 max-h-64 overflow-y-auto bg-white border border-slate-300 rounded-sm z-50">
           {results.map((o, i) => (
             <button
               key={o.name}
@@ -97,7 +97,7 @@ export default function IngredientSelector({
               ref={(el) => { if (i === active) el?.scrollIntoView({ block: "nearest" }); }}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => select(o.name)}
-              className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left text-sm ${i === active ? "bg-emerald-100 text-emerald-900" : "text-slate-700 hover:bg-slate-50"}`}
+              className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left text-sm ${i === active ? "bg-[#efe6d4] text-emerald-900" : "text-slate-700 hover:bg-[#fffaf0]"}`}
             >
               <span className="font-medium">{o.name}</span>
               <span className="text-xs text-slate-500">{o.calories_per_100g} kcal / 100 g</span>

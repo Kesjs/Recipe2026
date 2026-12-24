@@ -186,14 +186,14 @@ export default function CreateRecipePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#fffaf0]">
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Link href="/" className="inline-flex items-center text-slate-600 hover:text-slate-900 mb-6">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Retour
         </Link>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+        <div className="bg-white rounded-sm border border-slate-200 shadow-sm p-8">
           <h1 className="text-2xl font-semibold text-slate-900 mb-2 tracking-tight">Créer une nouvelle recette</h1>
           <p className="text-slate-500 mb-8">Partagez votre création avec la communauté</p>
 
@@ -206,7 +206,7 @@ export default function CreateRecipePage() {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900 placeholder-slate-400"
+                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900 placeholder-slate-400"
                 placeholder="Ex: Amiwo au Poulet"
                 required
               />
@@ -220,7 +220,7 @@ export default function CreateRecipePage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
-                className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200/80 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-zinc-900 placeholder-zinc-400 resize-none"
+                className="w-full px-4 py-3 bg-[#fffaf0] border border-zinc-200/80 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-zinc-900 placeholder-zinc-400 resize-none"
                 placeholder="Décrivez votre recette en quelques mots..."
                 required
               />
@@ -247,7 +247,7 @@ export default function CreateRecipePage() {
                   type="number"
                   value={prepTime}
                   onChange={(e) => setPrepTime(e.target.value)}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900 placeholder-slate-400"
+                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900 placeholder-slate-400"
                   placeholder="30"
                   required
                   min="1"
@@ -261,7 +261,7 @@ export default function CreateRecipePage() {
                 placeholder="Sélectionner"
                 required
                 options={[
-                  { value: "Facile", label: "Facile", icon: <Flame className="w-4 h-4" />, color: "text-emerald-600" },
+                  { value: "Facile", label: "Facile", icon: <Flame className="w-4 h-4" />, color: "text-[#b4471f]" },
                   { value: "Moyen", label: "Moyen", icon: <Flame className="w-4 h-4" />, color: "text-amber-600" },
                   { value: "Difficile", label: "Difficile", icon: <Flame className="w-4 h-4" />, color: "text-red-600" },
                 ]}
@@ -277,7 +277,7 @@ export default function CreateRecipePage() {
                 type="number"
                 value={servings}
                 onChange={(e) => setServings(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900"
+                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900"
                 required
                 min="1"
                 max="20"
@@ -293,7 +293,7 @@ export default function CreateRecipePage() {
                 type="url"
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900 placeholder-slate-400"
+                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900 placeholder-slate-400"
                 placeholder="https://example.com/image.jpg"
               />
             </div>
@@ -305,7 +305,7 @@ export default function CreateRecipePage() {
               <select
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900"
+                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900"
                 required
               >
                 <option value="Bénin">Bénin 🇧🇯</option>
@@ -349,7 +349,7 @@ export default function CreateRecipePage() {
               )}
               <div className="space-y-3">
                 {ingredients.map((ing, index) => (
-                  <div key={ing.id} className="flex flex-col gap-2 p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                  <div key={ing.id} className="flex flex-col gap-2 p-4 bg-[#fffaf0] border border-slate-200 rounded-sm">
                     {/* Row 1: Ingredient selector */}
                     <div className="flex flex-col gap-3">
                       <div>
@@ -371,7 +371,7 @@ export default function CreateRecipePage() {
                               type="number"
                               value={ing.amount}
                               onChange={(e) => updateIngredient(ing.id, "amount", e.target.value)}
-                              className="w-20 px-2.5 py-2.5 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900 text-sm font-medium"
+                              className="w-20 px-2.5 py-2.5 bg-white border border-slate-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900 text-sm font-medium"
                               placeholder="Ex. 150"
                               min="0"
                               step="any"
@@ -385,14 +385,14 @@ export default function CreateRecipePage() {
                             key={g}
                             type="button"
                             onClick={() => updateIngredient(ing.id, "amount", g)}
-                            className={`px-3 py-2.5 rounded-lg border text-sm font-medium ${ing.amount === g ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white border-slate-300 text-slate-600 hover:border-emerald-400"}`}
+                            className={`px-3 py-2.5 rounded-sm border text-sm font-medium ${ing.amount === g ? "bg-[#173a2a] border-[#b4471f] text-white" : "bg-white border-slate-300 text-slate-600 hover:border-[#b4471f]"}`}
                           >
                             {g} g
                           </button>
                         ))}
 
                         {(getMeasurementsForIngredient(ing.name) ?? []).map((m) => (
-                          <button key={m.name} type="button" title={m.description} onClick={() => updateIngredient(ing.id, "amount", String(m.grams))} className="px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-600">
+                          <button key={m.name} type="button" title={m.description} onClick={() => updateIngredient(ing.id, "amount", String(m.grams))} className="px-3 py-2.5 rounded-sm border border-slate-300 bg-white text-sm text-slate-600">
                             {m.name} (≈ {m.grams} g)
                           </button>
                         ))}
@@ -402,7 +402,7 @@ export default function CreateRecipePage() {
                           <button
                             type="button"
                             onClick={() => removeIngredient(ing.id)}
-                            className="p-2.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                            className="p-2.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-sm transition-colors"
                             title="Supprimer cet ingrédient"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -426,7 +426,7 @@ export default function CreateRecipePage() {
                           return (
                             <>
                               <div className="text-xs flex-1">
-                                <div className="font-semibold text-emerald-700">{calories} kcal</div>
+                                <div className="font-semibold text-[#b4471f]">{calories} kcal</div>
                                 <div className="text-slate-500 text-[11px]">
                                   Protéines {proteins} g · Glucides {carbs} g · Lipides {lipids} g
                                 </div>
@@ -443,7 +443,7 @@ export default function CreateRecipePage() {
                 <button
                   type="button"
                   onClick={addIngredient}
-                  className="flex items-center justify-center gap-2 w-full py-3 border-2 border-dashed border-emerald-300 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 hover:border-emerald-400 font-semibold rounded-xl transition-colors"
+                  className="flex items-center justify-center gap-2 w-full py-3 border-2 border-dashed border-emerald-300 bg-[#efe6d4] text-[#b4471f] hover:bg-[#efe6d4] hover:border-[#b4471f] font-semibold rounded-sm transition-colors"
                 >
                   <Plus className="w-5 h-5" />
                   <span>Ajouter un ingrédient</span>
@@ -452,7 +452,7 @@ export default function CreateRecipePage() {
 
               {/* Valeurs par portion */}
               {filledRows.length > 0 && validServings && (
-                <div className="mt-5 p-4 bg-gradient-to-r from-emerald-50 to-emerald-100 border border-emerald-200 rounded-xl">
+                <div className="mt-5 p-4 bg-[#f6f1e7] border border-emerald-200 rounded-sm">
                   <p className="text-xs text-slate-600 font-semibold mb-3">Valeurs par portion</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {(() => {
@@ -462,7 +462,7 @@ export default function CreateRecipePage() {
                         <>
                           <div>
                             <div className="text-xs text-slate-600 font-medium">Calories</div>
-                            <div className="text-xl font-black text-emerald-700">{totals.calories}</div>
+                            <div className="text-xl font-black text-[#b4471f]">{totals.calories}</div>
                             <div className="text-[10px] text-slate-500">kcal</div>
                           </div>
                           <div>
@@ -496,7 +496,7 @@ export default function CreateRecipePage() {
                 value={instructions}
                 onChange={(e) => setInstructions(e.target.value)}
                 rows={8}
-                className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200/80 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-zinc-900 placeholder-zinc-400 resize-none"
+                className="w-full px-4 py-3 bg-[#fffaf0] border border-zinc-200/80 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-zinc-900 placeholder-zinc-400 resize-none"
                 placeholder="1. Première étape&#10;2. Deuxième étape&#10;3. Troisième étape"
                 required
               />
@@ -505,7 +505,7 @@ export default function CreateRecipePage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-3 bg-[#173a2a] text-white font-medium rounded-sm hover:bg-[#173a2a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>

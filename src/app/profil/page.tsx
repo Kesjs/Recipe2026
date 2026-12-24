@@ -116,23 +116,23 @@ export default function ProfilePage() {
 
   if (!isAuthenticated || loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-emerald-600 animate-spin" />
+      <div className="min-h-screen bg-[#f6f1e7] flex items-center justify-center">
+        <Loader2 className="w-12 h-12 text-[#b4471f] animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#fffaf0]">
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Link href="/dashboard" className="inline-flex items-center text-slate-600 hover:text-slate-900 mb-6">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Retour
         </Link>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+        <div className="bg-white rounded-sm border border-slate-200 shadow-sm p-8">
           <div className="flex items-center gap-3 mb-2">
-            <User className="w-6 h-6 text-emerald-600" />
+            <User className="w-6 h-6 text-[#b4471f]" />
             <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
               Mon profil nutritionnel
             </h1>
@@ -153,7 +153,7 @@ export default function ProfilePage() {
                   onChange={(e) => setAge(e.target.value)}
                   min="10"
                   max="120"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
                   placeholder="30"
                   required
                 />
@@ -166,7 +166,7 @@ export default function ProfilePage() {
                 <select
                   value={gender}
                   onChange={(e) => setGender(e.target.value as Gender)}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
                   required
                 >
                   <option value="">Sélectionner</option>
@@ -186,7 +186,7 @@ export default function ProfilePage() {
                   min="30"
                   max="300"
                   step="0.1"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
                   placeholder="70"
                   required
                 />
@@ -203,7 +203,7 @@ export default function ProfilePage() {
                   min="100"
                   max="250"
                   step="0.1"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
                   placeholder="175"
                   required
                 />
@@ -218,7 +218,7 @@ export default function ProfilePage() {
               <select
                 value={activityLevel}
                 onChange={(e) => setActivityLevel(e.target.value as ActivityLevel)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
                 required
               >
                 <option value="">Sélectionner</option>
@@ -238,7 +238,7 @@ export default function ProfilePage() {
               <select
                 value={goal}
                 onChange={(e) => setGoal(e.target.value as Goal)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
                 required
               >
                 <option value="">Sélectionner</option>
@@ -248,7 +248,7 @@ export default function ProfilePage() {
               </select>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div className="bg-blue-50 border border-blue-200 rounded-sm p-4">
               <p className="text-sm text-blue-800">
                 <strong>Note :</strong> Ces calculs sont des estimations basées sur la formule de
                 Mifflin-St Jeor. Consultez un professionnel de santé pour un suivi personnalisé.
@@ -258,7 +258,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-3 bg-[#173a2a] text-white font-medium rounded-sm hover:bg-[#173a2a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {saving ? (
                 <>

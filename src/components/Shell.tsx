@@ -1,28 +1,75 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LayoutDashboard, Utensils, PlusCircle, User, BookOpen, ShieldCheck, LogOut, PanelLeftClose, PanelLeftOpen, Menu, X } from "lucide-react";
 
-export default function Shell({ title, admin, children }: { title: string; admin?: boolean; children: React.ReactNode }) {
+const NAV = [
+  { href: "/dashboard", label: "Vue d’ensemble", Icon: LayoutDashboard },
+  { href: "/assiette", label: "Mon assiette", Icon: Utensils },
+  { href: "/recettes/creer", label: "Créer une recette", Icon: PlusCircle },
+  { href: "/profil", label: "Profil nutritionnel", Icon: User },
+  { href: "/recettes", label: "Catalogue", Icon: BookOpen },
+];
+
+export default function Shell({ title, actions, children }: { title: string; admin?: boolean; actions?: React.ReactNode; children: React.ReactNode }) {
   const path = usePathname();
-  const links = [["/dashboard", "Mon espace"], ["/assiette", "Mon assiette"], ["/recettes/creer", "Créer une recette"], ["/profil", "Profil nutritionnel"], ["/recettes", "Catalogue"], ...(admin ? [["/admin", "Administration"]] : [])];
+  const [collapsed, setCollapsed] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [admin, setAdmin] = useState(false);
+
+  useEffect(() => {
+    try { setCollapsed(localStorage.getItem("naya-sidebar") === "1"); } catch {}
+    import("@/lib/supabase").then(async ({ supabase }) => {
+      if (!supabase) return;
+      const { data } = await supabase.auth.getUser();
+      setEmail(data.user?.email ?? "");
+      setAdmin((await supabase.rpc("is_admin")).data === true);
+    });
+  }, []);
+
+  function toggle() {
+    setCollapsed(!collapsed);
+    try { localStorage.setItem("naya-sidebar", collapsed ? "0" : "1"); } catch {}
+  }
   async function signOut() {
     const { supabase } = await import("@/lib/supabase");
     await supabase?.auth.signOut();
     window.location.href = "/";
   }
+
+  const items = admin ? [...NAV, { href: "/admin", label: "Administration", Icon: ShieldCheck }] : NAV;
+  const item = "flex min-h-11 items-center gap-3 rounded-md px-3 text-sm transition-colors hover:bg-white/10 aria-[current=page]:bg-[#f6f1e7] aria-[current=page]:font-semibold aria-[current=page]:text-[#173a2a]";
+  const hide = collapsed ? "md:sr-only" : "";
+
   return (
-    <div className="min-h-screen bg-[#f6f1e7] text-[#1f2a1f] md:grid md:grid-cols-[15rem_1fr]">
-      <nav className="flex gap-5 overflow-x-auto bg-[#173a2a] px-5 py-4 text-[#f6f1e7] md:sticky md:top-0 md:h-screen md:flex-col md:py-8">
-        <Link href="/" className="whitespace-nowrap font-serif text-2xl">Naya</Link>
-        {links.map(([href, label]) => (
-          <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className="whitespace-nowrap border-b-2 border-transparent py-1 aria-[current=page]:border-[#e8a35b] md:border-b-0 md:border-l-2 md:pl-3">{label}</Link>
-        ))}
-        <button onClick={signOut} className="whitespace-nowrap text-left md:mt-auto">Déconnexion</button>
-      </nav>
-      <main className="min-w-0 px-5 py-8 md:px-10">
-        <h1 className="mb-8 font-serif text-4xl">{title}</h1>
-        {children}
-      </main>
+    <div className="flex min-h-screen bg-[#f6f1e7] text-[#1f2a1f]">
+      {open && <button aria-label="Fermer le menu" className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={() => setOpen(false)} />}
+      <aside className={`fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col bg-[#173a2a] p-3 text-[#f6f1e7] transition-all md:sticky md:top-0 md:h-screen md:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"} ${collapsed ? "md:w-[4.5rem]" : ""}`}>
+        <div className="mb-6 flex h-11 items-center justify-between px-2">
+          <Link href="/" className={`font-serif text-2xl ${hide}`}>Naya</Link>
+          <button onClick={toggle} className="hidden p-1 md:block" aria-label={collapsed ? "Agrandir le menu" : "Réduire le menu"}>{collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}</button>
+          <button onClick={() => setOpen(false)} className="p-1 md:hidden" aria-label="Fermer le menu"><X size={20} /></button>
+        </div>
+        <nav className="space-y-1">
+          {items.map(({ href, label, Icon }) => (
+            <Link key={href} href={href} title={label} onClick={() => setOpen(false)} aria-current={path === href ? "page" : undefined} className={item}><Icon size={19} className="shrink-0" /><span className={hide}>{label}</span></Link>
+          ))}
+        </nav>
+        <div className="mt-auto border-t border-white/20 pt-3">
+          <p className={`truncate px-3 pb-2 text-xs text-white/70 ${hide}`}>{email}{admin && " · administrateur"}</p>
+          <button onClick={signOut} title="Déconnexion" className={`${item} w-full`}><LogOut size={19} className="shrink-0" /><span className={hide}>Déconnexion</span></button>
+        </div>
+      </aside>
+      <div className="min-w-0 flex-1">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center gap-3 border-b border-[#1f2a1f]/15 bg-[#f6f1e7] px-5 py-3 md:px-8">
+          <button onClick={() => setOpen(true)} className="p-1 md:hidden" aria-label="Ouvrir le menu"><Menu /></button>
+          <h1 className="mr-auto font-serif text-2xl md:text-3xl">{title}</h1>
+          {actions}
+        </header>
+        <main className="p-5 md:p-8">{children}</main>
+      </div>
     </div>
   );
 }

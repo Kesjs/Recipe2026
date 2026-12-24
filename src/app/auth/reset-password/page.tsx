@@ -39,7 +39,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 relative overflow-hidden">
+    <div className="min-h-screen bg-[#fffaf0] text-zinc-900 relative overflow-hidden">
       {/* Main Content */}
       <main className="relative z-10 min-h-screen flex items-center justify-center px-6 py-12">
         {/* Accueil Link */}
@@ -57,11 +57,11 @@ export default function ResetPasswordPage() {
           <div className="hidden lg:flex flex-col justify-center space-y-8 pr-8">
             <div>
               <div className="flex items-center space-x-2 mb-6">
-                <Leaf className="w-6 h-6 text-emerald-600" />
-                <span className="text-emerald-600 font-semibold tracking-wide text-sm uppercase">Cuisinez mieux</span>
+                <Leaf className="w-6 h-6 text-[#b4471f]" />
+                <span className="text-[#b4471f] font-semibold tracking-wide text-sm uppercase">Cuisinez mieux</span>
               </div>
               <h1 className={`${playfair.className} text-5xl xl:text-6xl text-zinc-900 leading-tight mb-6`}>
-                Mot de passe<br /><span className="text-emerald-600">oublié ?</span>
+                Mot de passe<br /><span className="text-[#b4471f]">oublié ?</span>
               </h1>
               <p className="text-zinc-600 text-lg leading-relaxed">
                 Pas de panique. Entrez votre adresse email et nous vous enverrons un lien pour créer un nouveau mot de passe.
@@ -70,9 +70,9 @@ export default function ResetPasswordPage() {
 
             <div className="space-y-4">
               {[
-                { icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />, text: "Lien sécurisé et unique" },
-                { icon: <Zap className="w-5 h-5 text-emerald-600" />, text: "Reçu en quelques secondes" },
-                { icon: <Clock className="w-5 h-5 text-emerald-600" />, text: "Valable pendant 24 heures" },
+                { icon: <ShieldCheck className="w-5 h-5 text-[#b4471f]" />, text: "Lien sécurisé et unique" },
+                { icon: <Zap className="w-5 h-5 text-[#b4471f]" />, text: "Reçu en quelques secondes" },
+                { icon: <Clock className="w-5 h-5 text-[#b4471f]" />, text: "Valable pendant 24 heures" },
               ].map((item) => (
                 <div key={item.text} className="flex items-center space-x-3">
                   <span className="shrink-0">{item.icon}</span>
@@ -82,13 +82,13 @@ export default function ResetPasswordPage() {
             </div>
 
             {/* Decorative divider */}
-            <div className="w-16 h-1 bg-emerald-500 rounded-full" />
+            <div className="w-16 h-1 bg-[#173a2a] rounded-full" />
           </div>
 
           {/* Right column — formulaire */}
           <div className="w-full">
             {/* Glassmorphism Card */}
-            <div className="bg-white/70 backdrop-blur-xl rounded-3xl border-2 border-emerald-200 shadow-2xl p-8">
+            <div className="bg-white/70 backdrop-blur-xl rounded-sm border-2 border-emerald-200 p-8">
 
               {/* Retour */}
               <Link
@@ -110,7 +110,7 @@ export default function ResetPasswordPage() {
               </header>
 
               {error && (
-                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm font-medium animate-in fade-in flex items-start space-x-3">
+                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-sm text-red-700 text-sm font-medium animate-in fade-in flex items-start space-x-3">
                   <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
@@ -118,8 +118,8 @@ export default function ResetPasswordPage() {
 
               {success ? (
                 <div className="flex flex-col items-center text-center space-y-5 py-6">
-                  <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center">
-                    <Mail className="w-8 h-8 text-emerald-600" />
+                  <div className="w-16 h-16 rounded-full bg-[#efe6d4] border border-emerald-200 flex items-center justify-center">
+                    <Mail className="w-8 h-8 text-[#b4471f]" />
                   </div>
                   <div>
                     <p className="text-zinc-900 font-semibold text-lg mb-2">Email envoyé !</p>
@@ -129,7 +129,7 @@ export default function ResetPasswordPage() {
                   </div>
                   <Link
                     href="/auth"
-                    className="mt-2 text-emerald-600 hover:text-emerald-700 font-semibold transition-colors text-sm"
+                    className="mt-2 text-[#b4471f] hover:text-[#b4471f] font-semibold transition-colors text-sm"
                   >
                     Retour à la connexion
                   </Link>
@@ -146,7 +146,7 @@ export default function ResetPasswordPage() {
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="votre@email.com"
                         required
-                        className="w-full pl-12 pr-4 py-3 bg-white border-2 border-zinc-200 rounded-xl text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all"
+                        className="w-full pl-12 pr-4 py-3 bg-white border-2 border-zinc-200 rounded-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-[#b4471f] transition-all"
                       />
                     </div>
                   </div>
@@ -154,7 +154,7 @@ export default function ResetPasswordPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all shadow-lg hover:shadow-emerald-600/30 flex items-center justify-center space-x-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full py-3 bg-[#173a2a] hover:bg-[#173a2a] text-white font-bold rounded-sm transition-all hover:shadow-emerald-600/30 flex items-center justify-center space-x-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <KeyRound className="w-5 h-5" />
                     <span>{loading ? "Envoi en cours..." : "Envoyer le lien"}</span>
@@ -167,7 +167,7 @@ export default function ResetPasswordPage() {
                   <p className="text-zinc-600 text-sm mb-2">Vous vous souvenez de votre mot de passe ?</p>
                   <Link
                     href="/auth"
-                    className="text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
+                    className="text-[#b4471f] hover:text-[#b4471f] font-semibold transition-colors"
                   >
                     Se connecter
                   </Link>
