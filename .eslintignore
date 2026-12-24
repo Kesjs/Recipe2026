@@ -1,0 +1,6 @@
+playwright.config.ts
+src/test/e2e
+node_modules
+.next
+out
+dist
