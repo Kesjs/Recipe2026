@@ -213,7 +213,7 @@ export default function ProfilePage() {
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2 flex items-center gap-2">
                 <Activity className="w-4 h-4" />
-                Niveau d'activité *
+                Niveau d&apos;activité *
               </label>
               <select
                 value={activityLevel}

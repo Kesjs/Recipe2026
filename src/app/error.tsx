@@ -27,7 +27,7 @@ export default function Error({
         </h1>
         
         <p className="text-slate-600 mb-6">
-          Désolé, quelque chose s'est mal passé. Nous travaillons pour résoudre ce problème.
+          Désolé, quelque chose s&apos;est mal passé. Nous travaillons pour résoudre ce problème.
         </p>
         
         {error.message && (
