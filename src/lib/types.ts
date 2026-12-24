@@ -72,3 +72,27 @@ export interface User {
   email?: string;
   user_metadata?: UserMetadata;
 }
+
+export type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'active' | 'very_active';
+export type Goal = 'lose_weight' | 'maintain' | 'gain_weight';
+export type Gender = 'male' | 'female';
+
+export interface UserNutritionProfile {
+  id: string;
+  user_id: string;
+  age: number;
+  gender: Gender;
+  weight_kg: number;
+  height_cm: number;
+  activity_level: ActivityLevel;
+  goal: Goal;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DailyNutritionNeeds {
+  calories: number;
+  proteins: number;
+  carbs: number;
+  lipids: number;
+}

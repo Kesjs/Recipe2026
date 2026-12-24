@@ -44,7 +44,8 @@ export async function middleware(req: NextRequest) {
     error,
   } = await supabase.auth.getUser()
 
-  console.log(`[Middleware] User check on ${req.nextUrl.pathname}:`, user ? `✓ ${user.email}` : '✗ No user', error?.message)
+  // Log sans exposer l'email pour la sécurité
+  console.log(`[Middleware] User check on ${req.nextUrl.pathname}:`, user ? `✓ User authenticated (ID: ${user.id})` : '✗ No user', error?.message)
 
   const { pathname } = req.nextUrl
 

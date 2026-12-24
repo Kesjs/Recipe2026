@@ -1,0 +1,280 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, User, Activity, Target, Save, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { useToast } from "@/components/ToastContainer";
+import type { ActivityLevel, Goal, Gender, UserNutritionProfile } from "@/lib/types";
+
+export default function ProfilePage() {
+  const router = useRouter();
+  const { showToast } = useToast();
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const [age, setAge] = useState("");
+  const [gender, setGender] = useState<Gender | "">("");
+  const [weight, setWeight] = useState("");
+  const [height, setHeight] = useState("");
+  const [activityLevel, setActivityLevel] = useState<ActivityLevel | "">("");
+  const [goal, setGoal] = useState<Goal | "">("");
+
+  useEffect(() => {
+    async function checkAuthAndLoadProfile() {
+      try {
+        const { supabase } = await import("@/lib/supabase");
+        if (!supabase) {
+          router.push("/auth");
+          return;
+        }
+
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user) {
+          router.push("/auth");
+          return;
+        }
+
+        setIsAuthenticated(true);
+
+        // Charger le profil nutritionnel existant
+        const { data: profile, error } = await supabase
+          .from("user_nutrition_profiles")
+          .select("*")
+          .eq("user_id", user.id)
+          .maybeSingle();
+
+        if (profile) {
+          setAge(profile.age.toString());
+          setGender(profile.gender);
+          setWeight(profile.weight_kg.toString());
+          setHeight(profile.height_cm.toString());
+          setActivityLevel(profile.activity_level);
+          setGoal(profile.goal);
+        }
+
+        setLoading(false);
+      } catch (error) {
+        console.error("Error loading profile:", error);
+        router.push("/auth");
+      }
+    }
+
+    checkAuthAndLoadProfile();
+  }, [router]);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+
+    try {
+      if (!age || !gender || !weight || !height || !activityLevel || !goal) {
+        showToast("warning", "Veuillez remplir tous les champs");
+        setSaving(false);
+        return;
+      }
+
+      const { supabase } = await import("@/lib/supabase");
+      if (!supabase) throw new Error("Supabase non configuré");
+
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) throw new Error("Non authentifié");
+
+      const profileData = {
+        user_id: user.id,
+        age: parseInt(age),
+        gender,
+        weight_kg: parseFloat(weight),
+        height_cm: parseFloat(height),
+        activity_level: activityLevel,
+        goal,
+        updated_at: new Date().toISOString(),
+      };
+
+      const { error } = await supabase
+        .from("user_nutrition_profiles")
+        .upsert(profileData, { onConflict: "user_id" });
+
+      if (error) throw error;
+
+      showToast("success", "✅ Profil nutritionnel enregistré !");
+      
+      setTimeout(() => {
+        router.push("/nutrition");
+      }, 1000);
+    } catch (err: any) {
+      showToast("error", err.message || "Erreur lors de l'enregistrement");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (!isAuthenticated || loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
+        <Loader2 className="w-12 h-12 text-emerald-600 animate-spin" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <Link href="/dashboard" className="inline-flex items-center text-slate-600 hover:text-slate-900 mb-6">
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Retour
+        </Link>
+
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+          <div className="flex items-center gap-3 mb-2">
+            <User className="w-6 h-6 text-emerald-600" />
+            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+              Mon profil nutritionnel
+            </h1>
+          </div>
+          <p className="text-slate-500 mb-8">
+            Configurez vos informations pour obtenir des recommandations personnalisées
+          </p>
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Âge (années) *
+                </label>
+                <input
+                  type="number"
+                  value={age}
+                  onChange={(e) => setAge(e.target.value)}
+                  min="10"
+                  max="120"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                  placeholder="30"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Sexe *
+                </label>
+                <select
+                  value={gender}
+                  onChange={(e) => setGender(e.target.value as Gender)}
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                  required
+                >
+                  <option value="">Sélectionner</option>
+                  <option value="male">Homme</option>
+                  <option value="female">Femme</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Poids (kg) *
+                </label>
+                <input
+                  type="number"
+                  value={weight}
+                  onChange={(e) => setWeight(e.target.value)}
+                  min="30"
+                  max="300"
+                  step="0.1"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                  placeholder="70"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Taille (cm) *
+                </label>
+                <input
+                  type="number"
+                  value={height}
+                  onChange={(e) => setHeight(e.target.value)}
+                  min="100"
+                  max="250"
+                  step="0.1"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                  placeholder="175"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2 flex items-center gap-2">
+                <Activity className="w-4 h-4" />
+                Niveau d'activité *
+              </label>
+              <select
+                value={activityLevel}
+                onChange={(e) => setActivityLevel(e.target.value as ActivityLevel)}
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                required
+              >
+                <option value="">Sélectionner</option>
+                <option value="sedentary">Sédentaire (peu ou pas d'exercice)</option>
+                <option value="light">Légèrement actif (1-3 jours/semaine)</option>
+                <option value="moderate">Modérément actif (3-5 jours/semaine)</option>
+                <option value="active">Très actif (6-7 jours/semaine)</option>
+                <option value="very_active">Extrêmement actif (2x par jour, travail physique)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2 flex items-center gap-2">
+                <Target className="w-4 h-4" />
+                Objectif *
+              </label>
+              <select
+                value={goal}
+                onChange={(e) => setGoal(e.target.value as Goal)}
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+                required
+              >
+                <option value="">Sélectionner</option>
+                <option value="lose_weight">Perdre du poids (-0.5 kg/semaine)</option>
+                <option value="maintain">Maintenir mon poids</option>
+                <option value="gain_weight">Prendre du poids (+0.5 kg/semaine)</option>
+              </select>
+            </div>
+
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <p className="text-sm text-blue-800">
+                <strong>Note :</strong> Ces calculs sont des estimations basées sur la formule de
+                Mifflin-St Jeor. Consultez un professionnel de santé pour un suivi personnalisé.
+              </p>
+            </div>
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="w-full py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Enregistrement...
+                </>
+              ) : (
+                <>
+                  <Save className="w-5 h-5" />
+                  Enregistrer mon profil
+                </>
+              )}
+            </button>
+          </form>
+        </div>
+      </main>
+    </div>
+  );
+}
