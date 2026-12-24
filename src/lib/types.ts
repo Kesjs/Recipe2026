@@ -35,7 +35,6 @@ export interface Recipe {
   title: string;
   instructions: string;
   prep_time: number;
-  servings?: number;
   image_url?: string;
   category_id?: string;
   created_by?: string;

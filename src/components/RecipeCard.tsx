@@ -34,7 +34,7 @@ export default function RecipeCard({
   const [showToast, setShowToast] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
   const nutrition = recipe.recipe_ingredients
-    ? calculateNutrition(recipe.recipe_ingredients, recipe.servings)
+    ? calculateNutrition(recipe.recipe_ingredients)
     : null;
 
   const difficulty = recipe.difficulty;

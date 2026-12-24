@@ -1,28 +1,23 @@
-import { RecipeIngredient } from "@/lib/types";
+import { RecipeIngredient } from "./types";
 
-const round1 = (n: number) => Math.round(n * 10) / 10;
+export function calculateNutrition(recipeIngredients: RecipeIngredient[]) {
+  let totalCalories = 0;
+  let totalProteins = 0;
+  let totalCarbs = 0;
+  let totalLipids = 0;
 
-/**
- * Valeurs nutritionnelles PAR PORTION :
- * somme(valeur pour 100 g × quantité en g ÷ 100) ÷ nombre de portions
- */
-export function calculateNutrition(recipeIngredients: RecipeIngredient[], servings: number = 4) {
-  const total = { calories: 0, proteins: 0, carbs: 0, lipids: 0 };
+  recipeIngredients.forEach((ri) => {
+    const factor = ri.amount_grams / 100;
+    totalCalories += ri.ingredients.calories_per_100g * factor;
+    totalProteins += ri.ingredients.proteins * factor;
+    totalCarbs += ri.ingredients.carbs * factor;
+    totalLipids += ri.ingredients.lipids * factor;
+  });
 
-  for (const item of recipeIngredients) {
-    if (!item.ingredients) continue;
-    const factor = item.amount_grams / 100;
-    total.calories += item.ingredients.calories_per_100g * factor;
-    total.proteins += item.ingredients.proteins * factor;
-    total.carbs += item.ingredients.carbs * factor;
-    total.lipids += item.ingredients.lipids * factor;
-  }
-
-  const portions = servings > 0 ? servings : 4;
   return {
-    calories: Math.round(total.calories / portions),
-    proteins: round1(total.proteins / portions),
-    carbs: round1(total.carbs / portions),
-    lipids: round1(total.lipids / portions),
+    calories: Math.round(totalCalories),
+    proteins: Math.round(totalProteins * 10) / 10,
+    carbs: Math.round(totalCarbs * 10) / 10,
+    lipids: Math.round(totalLipids * 10) / 10,
   };
 }

@@ -6,7 +6,7 @@ import { Plus, Trash2, ArrowLeft, Globe, Zap, Flame } from "lucide-react";
 import Link from "next/link";
 import IngredientSelector from "@/components/IngredientSelector";
 import SelectField from "@/components/SelectField";
-import type { Ingredient } from "@/lib/types";
+import { localFoodDictionary } from "@/lib/food-dictionary";
 import { generateRecipeLink } from "@/lib/recipe-links";
 
 interface IngredientRow {
@@ -21,8 +21,6 @@ export default function CreateRecipePage() {
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [prepTime, setPrepTime] = useState("");
-  const [servings, setServings] = useState("4");
-  const [foods, setFoods] = useState<Ingredient[]>([]);
   const [difficulty, setDifficulty] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [instructions, setInstructions] = useState("");
@@ -48,9 +46,6 @@ export default function CreateRecipePage() {
           router.push("/auth");
         } else {
           setIsAuthenticated(true);
-          const { data, error: foodsError } = await supabase.from("ingredients").select("*").order("name");
-          if (foodsError) setError("Impossible de charger la liste des aliments. Actualisez la page.");
-          else setFoods(data ?? []);
         }
       } catch (error) {
         console.error("Error checking auth:", error);
@@ -92,15 +87,6 @@ export default function CreateRecipePage() {
         throw new Error("Veuillez remplir tous les champs obligatoires");
       }
 
-      const portions = Number(servings);
-      if (!Number.isInteger(portions) || portions < 1 || portions > 50) {
-        throw new Error("Le nombre de portions doit être un entier entre 1 et 50");
-      }
-
-      if (ingredients.some((ing) => ing.name && !(parseFloat(ing.amount) > 0))) {
-        throw new Error("Indiquez une quantité supérieure à 0 pour chaque aliment");
-      }
-
       const validIngredients = ingredients.filter((ing) => ing.name && ing.amount);
       if (validIngredients.length < 1) {
         throw new Error("Veuillez ajouter au moins un ingrédient");
@@ -139,26 +125,50 @@ export default function CreateRecipePage() {
           description,
           difficulty,
           country: 'Bénin',
-          servings: portions,
         })
         .select()
         .single();
 
       if (recipeError) throw recipeError;
 
-      // Tous les ingrédients sont enregistrés en une seule requête
-      const { error: linkError } = await supabase.from("recipe_ingredients").insert(
-        validIngredients.map((ing) => ({
-          recipe_id: recipe.id,
-          ingredient_id: foods.find((f) => f.name === ing.name)!.id,
-          amount_grams: parseFloat(ing.amount),
-        }))
-      );
+      for (const ing of validIngredients) {
+        const { data: existingIngredient } = await supabase
+          .from("ingredients")
+          .select("id")
+          .ilike("name", ing.name)
+          .single();
 
-      if (linkError) {
-        // Ne pas laisser une recette sans ingrédients
-        await supabase.from("recipes").delete().eq("id", recipe.id);
-        throw new Error("Les ingrédients n'ont pas pu être enregistrés : " + linkError.message);
+        let ingredientId: string;
+
+        if (existingIngredient) {
+          ingredientId = existingIngredient.id;
+        } else {
+          const food = localFoodDictionary.find((f) => f.name === ing.name);
+          const { data: newIngredient, error: ingError } = await supabase
+            .from("ingredients")
+            .insert({
+              name: ing.name,
+              calories_per_100g: food?.calories_per_100g || 100,
+              proteins: food?.proteins || 10,
+              carbs: food?.carbs || 20,
+              lipids: food?.lipids || 5,
+            })
+            .select()
+            .single();
+
+          if (ingError) throw ingError;
+          ingredientId = newIngredient.id;
+        }
+
+        const { error: linkError } = await supabase
+          .from("recipe_ingredients")
+          .insert({
+            recipe_id: recipe.id,
+            ingredient_id: ingredientId,
+            amount_grams: parseFloat(ing.amount),
+          });
+
+        if (linkError) throw linkError;
       }
 
       setSuccess("Recette créée avec succès!");
@@ -166,7 +176,6 @@ export default function CreateRecipePage() {
       setDescription("");
       setCategory("");
       setPrepTime("");
-      setServings("4");
       setDifficulty("");
       setImageUrl("");
       setInstructions("");
@@ -294,24 +303,6 @@ export default function CreateRecipePage() {
             </div>
 
             <div>
-              <label htmlFor="servings" className="block text-sm font-medium text-slate-700 mb-2">
-                Nombre de portions *
-              </label>
-              <input
-                id="servings"
-                type="number"
-                min="1"
-                max="50"
-                step="1"
-                required
-                value={servings}
-                onChange={(e) => setServings(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
-              />
-              <p className="mt-1 text-xs text-slate-500">Pour combien de personnes sont les quantités saisies ?</p>
-            </div>
-
-            <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
                 URL de l&apos;image (optionnel)
               </label>
@@ -338,7 +329,7 @@ export default function CreateRecipePage() {
                         <IngredientSelector
                           value={ing.name}
                           onChange={(value) => updateIngredient(ing.id, "name", value)}
-                          options={foods.filter((f) => !ingredients.some((i) => i.id !== ing.id && i.name === f.name))}
+                          options={localFoodDictionary}
                           placeholder="Tapez un aliment : manioc, poisson…"
                         />
                       </div>
@@ -390,7 +381,7 @@ export default function CreateRecipePage() {
                     {ing.name && ing.amount && (
                       <div className="flex items-center gap-3 pt-2 border-t border-slate-200">
                         {(() => {
-                          const food = foods.find((f) => f.name === ing.name);
+                          const food = localFoodDictionary.find((f) => f.name === ing.name);
                           if (!food) return null;
                           const factor = parseFloat(ing.amount) / 100;
                           const calories = Math.round(food.calories_per_100g * factor);
@@ -433,7 +424,7 @@ export default function CreateRecipePage() {
                       let totals = { calories: 0, proteins: 0, carbs: 0, lipids: 0 };
                       ingredients.forEach((ing) => {
                         if (ing.name && ing.amount) {
-                          const food = foods.find((f) => f.name === ing.name);
+                          const food = localFoodDictionary.find((f) => f.name === ing.name);
                           if (food) {
                             const factor = parseFloat(ing.amount) / 100;
                             totals.calories += food.calories_per_100g * factor;
@@ -447,7 +438,7 @@ export default function CreateRecipePage() {
                       return (
                         <>
                           <div>
-                            <div className="text-xs text-slate-600 font-medium">Calories (recette entière)</div>
+                            <div className="text-xs text-slate-600 font-medium">Calories</div>
                             <div className="text-xl font-black text-emerald-700">{Math.round(totals.calories)}</div>
                             <div className="text-[10px] text-slate-500">kcal</div>
                           </div>

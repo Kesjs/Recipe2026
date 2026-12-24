@@ -29,7 +29,6 @@ interface Recipe {
   title: string;
   image_url?: string;
   prep_time: number;
-  servings?: number;
   difficulty?: string;
   country?: string;
   created_at?: string;
@@ -38,7 +37,7 @@ interface Recipe {
 
 function RecipeMiniCard({ recipe, onNavigate }: { recipe: Recipe; onNavigate: (href: string) => void }) {
   const nutrition = recipe.recipe_ingredients
-    ? calculateNutrition(recipe.recipe_ingredients, recipe.servings)
+    ? calculateNutrition(recipe.recipe_ingredients)
     : null;
 
   const href = generateRecipeLink(recipe);
