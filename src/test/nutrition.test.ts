@@ -1,10 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { 
-  calculateNutrition, 
-  calculatePerServing, 
-  calculateDailyNeeds, 
-  calculateCoveragePercentage 
-} from "../lib/nutrition";
+import { calculateNutrition, calculatePerServing, calculateDailyNeeds, calculateCoveragePercentage } from "../lib/nutrition";
 import type { RecipeIngredient } from "../lib/types";
 
 const row = (grams: number, kcal: number, proteins = 0, carbs = 0, lipids = 0): RecipeIngredient => ({
