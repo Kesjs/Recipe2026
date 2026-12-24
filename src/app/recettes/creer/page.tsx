@@ -25,6 +25,7 @@ export default function CreateRecipePage() {
   const [category, setCategory] = useState("");
   const [prepTime, setPrepTime] = useState("");
   const [difficulty, setDifficulty] = useState("");
+  const [country, setCountry] = useState("Bénin");
   const [imageUrl, setImageUrl] = useState("");
   const [instructions, setInstructions] = useState("");
   const [servings, setServings] = useState(String(DEFAULT_SERVINGS));
@@ -151,7 +152,7 @@ export default function CreateRecipePage() {
           category_id: categoryId,
           description,
           difficulty,
-          country: 'Bénin',
+          country: country || 'Bénin',
           servings: servingsCount,
         })
         .select()
@@ -301,6 +302,46 @@ export default function CreateRecipePage() {
                 className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900 placeholder-slate-400"
                 placeholder="https://example.com/image.jpg"
               />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Pays d&apos;origine *
+              </label>
+              <select
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900"
+                required
+              >
+                <option value="Bénin">Bénin 🇧🇯</option>
+                <option value="Sénégal">Sénégal 🇸🇳</option>
+                <option value="Côte d'Ivoire">Côte d'Ivoire 🇨🇮</option>
+                <option value="Cameroun">Cameroun 🇨🇲</option>
+                <option value="Nigeria">Nigeria 🇳🇬</option>
+                <option value="Ghana">Ghana 🇬🇭</option>
+                <option value="Mali">Mali 🇲🇱</option>
+                <option value="Burkina Faso">Burkina Faso 🇧🇫</option>
+                <option value="Togo">Togo 🇹🇬</option>
+                <option value="Niger">Niger 🇳🇪</option>
+                <option value="Guinée">Guinée 🇬🇳</option>
+                <option value="Congo">Congo 🇨🇬</option>
+                <option value="Gabon">Gabon 🇬🇦</option>
+                <option value="Madagascar">Madagascar 🇲🇬</option>
+                <option value="Maroc">Maroc 🇲🇦</option>
+                <option value="Algérie">Algérie 🇩🇿</option>
+                <option value="Tunisie">Tunisie 🇹🇳</option>
+                <option value="Égypte">Égypte 🇪🇬</option>
+                <option value="Afrique du Sud">Afrique du Sud 🇿🇦</option>
+                <option value="France">France 🇫🇷</option>
+                <option value="Italie">Italie 🇮🇹</option>
+                <option value="Chine">Chine 🇨🇳</option>
+                <option value="Japon">Japon 🇯🇵</option>
+                <option value="Inde">Inde 🇮🇳</option>
+                <option value="Mexique">Mexique 🇲🇽</option>
+                <option value="Brésil">Brésil 🇧🇷</option>
+                <option value="Autre">Autre 🌍</option>
+              </select>
             </div>
 
             <div>
