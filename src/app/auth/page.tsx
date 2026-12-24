@@ -1,13 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Mail, Lock, User, ArrowRight, Leaf, Home, AlertCircle, UtensilsCrossed, Heart, BarChart2, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Playfair_Display } from "next/font/google";
 import WelcomeScreen from "@/components/WelcomeScreen";
-
-const playfair = Playfair_Display({ subsets: ["latin"] });
 
 export default function AuthPage() {
   const router = useRouter();
@@ -187,212 +184,48 @@ export default function AuthPage() {
     );
   }
 
+  const fields = [
+    ...(isLogin ? [] : [{ id: "name", label: "Nom complet", type: "text", auto: "name", value: name, set: setName, err: fieldErrors.name }]),
+    { id: "email", label: "Adresse e-mail", type: "email", auto: "email", value: email, set: setEmail, err: fieldErrors.email },
+    { id: "password", label: "Mot de passe", type: showPassword ? "text" : "password", auto: isLogin ? "current-password" : "new-password", value: password, set: setPassword, err: fieldErrors.password },
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-zinc-50 text-zinc-900 relative overflow-hidden">
-      {/* Subtle decorative elements */}
-      <div className="absolute top-20 left-10 w-64 h-64 bg-emerald-200/30 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-10 w-80 h-80 bg-emerald-300/20 rounded-full blur-3xl" />
-
-      {/* Main Content */}
-      <main className="relative z-10 min-h-screen flex items-center justify-center px-6 py-12">
-        {/* Accueil Link - Positionné en haut à gauche */}
-        <Link
-          href="/"
-          className="absolute top-6 left-6 flex items-center space-x-2 text-zinc-600 hover:text-emerald-700 transition-colors text-sm font-medium z-20"
-        >
-          <Home className="w-4 h-4" />
-          <span>Accueil</span>
-        </Link>
-
-        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-          {/* Left column — texte de bienvenue */}
-          <div className="hidden lg:flex flex-col justify-center space-y-8 pr-8">
-            <div>
-              <div className="flex items-center space-x-2 mb-6">
-                <Leaf className="w-6 h-6 text-emerald-600" />
-                <span className="text-emerald-600 font-semibold tracking-wide text-sm uppercase">Cuisinez mieux</span>
-              </div>
-              <h1 className={`${playfair.className} text-5xl xl:text-6xl text-zinc-900 leading-tight mb-6`}>
-                {isLogin ? (
-                  <>Connectez-<br /><span className="text-emerald-600">vous</span></>
-                ) : (
-                  <>Rejoignez-<br /><span className="text-emerald-600">nous</span></>
-                )}
-              </h1>
-              <p className="text-zinc-600 text-lg leading-relaxed">
-                {isLogin
-                  ? "Connectez-vous pour retrouver vos recettes favorites et continuer votre aventure culinaire."
-                  : "Créez votre compte et commencez à cuisiner. Découvrez des centaines de recettes, gérez vos favoris et bien plus encore."}
-              </p>
-            </div>
-
-            {/* Feature highlights */}
-            <div className="space-y-4">
-              {[
-                { icon: <UtensilsCrossed className="w-5 h-5 text-emerald-600" />, text: "Des centaines de recettes à explorer" },
-                { icon: <Heart className="w-5 h-5 text-emerald-600" />, text: "Sauvegardez vos plats favoris" },
-                { icon: <BarChart2 className="w-5 h-5 text-emerald-600" />, text: "Suivez vos apports nutritionnels" },
-              ].map((item) => (
-                <div key={item.text} className="flex items-center space-x-3">
-                  <span className="shrink-0">{item.icon}</span>
-                  <span className="text-zinc-600 text-sm">{item.text}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Decorative divider */}
-            <div className="w-16 h-1 bg-emerald-500 rounded-full" />
-          </div>
-
-          {/* Right column — formulaire */}
-          <div className="w-full">
-          {/* Glassmorphism Card */}
-          <div className={`bg-white/70 backdrop-blur-xl rounded-3xl border-2 border-emerald-200 shadow-2xl ${isLogin ? 'p-8' : 'p-6'}`}>
-            <header className={`${isLogin ? 'mb-8' : 'mb-5'} text-center lg:text-left`}>
-              {/* Titre visible uniquement sur mobile */}
-              <h1 className={`${playfair.className} text-3xl md:text-4xl text-zinc-900 mb-3 leading-tight lg:hidden`}>
-                {isLogin ? "Connectez-vous" : "Rejoignez-nous"}
-              </h1>
-              <p className="text-zinc-600 text-base">
-                {isLogin
-                  ? "Connectez-vous pour accéder à vos recettes"
-                  : "Créez votre compte et commencez à cuisiner"}
-              </p>
-            </header>
-
-            {error && (
-              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm font-medium animate-in fade-in flex items-start space-x-3">
-                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-                <span>{error}</span>
-              </div>
-            )}
-
-            {success && (
-              <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-700 text-sm font-medium animate-in fade-in">
-                {success}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className={`${isLogin ? 'space-y-5' : 'space-y-3'}`}>
-              {!isLogin && (
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Nom complet</label>
-                  <div className="relative">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => {
-                        setName(e.target.value);
-                        if (fieldErrors.name) setFieldErrors({ ...fieldErrors, name: undefined });
-                      }}
-                      placeholder="Votre nom"
-                      className={`w-full pl-12 pr-4 py-3 bg-white border-2 rounded-xl text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all ${fieldErrors.name ? 'border-red-300 focus:ring-red-500' : 'border-zinc-200 focus:ring-emerald-500 focus:border-emerald-500'}`}
-                    />
-                  </div>
-                  {fieldErrors.name && (
-                    <p className="text-red-600 text-xs mt-1 flex items-center space-x-1">
-                      <AlertCircle className="w-3 h-3" />
-                      <span>{fieldErrors.name}</span>
-                    </p>
-                  )}
-                </div>
-              )}
-
-              <div className="space-y-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Email</label>
-                <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      if (fieldErrors.email) setFieldErrors({ ...fieldErrors, email: undefined });
-                    }}
-                    placeholder="votre@email.com"
-                    className={`w-full pl-12 pr-4 py-3 bg-white border-2 rounded-xl text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all ${fieldErrors.email ? 'border-red-300 focus:ring-red-500' : 'border-zinc-200 focus:ring-emerald-500 focus:border-emerald-500'}`}
-                  />
-                </div>
-                {fieldErrors.email && (
-                  <p className="text-red-600 text-xs mt-1 flex items-center space-x-1">
-                    <AlertCircle className="w-3 h-3" />
-                    <span>{fieldErrors.email}</span>
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Mot de passe</label>
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    value={password}
-                    onChange={(e) => {
-                      setPassword(e.target.value);
-                      if (fieldErrors.password) setFieldErrors({ ...fieldErrors, password: undefined });
-                    }}
-                    placeholder="••••••••"
-                    className={`w-full pl-12 pr-12 py-3 bg-white border-2 rounded-xl text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:border-transparent transition-all ${fieldErrors.password ? 'border-red-300 focus:ring-red-500' : 'border-zinc-200 focus:ring-emerald-500 focus:border-emerald-500'}`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 transition-colors"
-                  >
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+    <div className="grid min-h-screen bg-[#f6f1e7] text-[#1f2a1f] md:grid-cols-2">
+      <aside className="hidden flex-col justify-between bg-[#173a2a] p-12 text-[#f6f1e7] md:flex">
+        <Link href="/" className="font-serif text-3xl">Naya Cuisine</Link>
+        <p className="max-w-md font-serif text-5xl leading-tight">La cuisine de chez nous, avec ses chiffres.</p>
+        <p className="border-t border-white/30 pt-4">Recettes, favoris et besoins nutritionnels au même endroit.</p>
+      </aside>
+      <main className="flex items-center justify-center px-6 py-10">
+        <form onSubmit={handleSubmit} noValidate className="w-full max-w-sm">
+          <Link href="/" className="font-serif text-2xl md:hidden">Naya Cuisine</Link>
+          <h1 className="mt-6 font-serif text-4xl">{isLogin ? "Connexion" : "Créer un compte"}</h1>
+          {error && <p role="alert" className="mt-4 border-l-4 border-[#b4471f] pl-3">{error}</p>}
+          {success && <p role="status" className="mt-4 border-l-4 border-[#173a2a] pl-3">{success}</p>}
+          {fields.map((f) => (
+            <div key={f.id} className="mt-5">
+              <label htmlFor={f.id} className="text-sm font-semibold">{f.label}</label>
+              <div className="flex border-b-2 border-[#1f2a1f]/40 focus-within:border-[#b4471f]">
+                <input id={f.id} type={f.type} autoComplete={f.auto} value={f.value} onChange={(e) => f.set(e.target.value)} aria-invalid={!!f.err} className="w-full bg-transparent py-2 outline-none" />
+                {f.id === "password" && (
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}>
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
-                </div>
-                {fieldErrors.password && (
-                  <p className="text-red-600 text-xs mt-1 flex items-center space-x-1">
-                    <AlertCircle className="w-3 h-3" />
-                    <span>{fieldErrors.password}</span>
-                  </p>
                 )}
               </div>
-
-              {isLogin && (
-                <div className="flex items-center justify-between text-sm">
-                  <label className="flex items-center space-x-2 cursor-pointer group">
-                    <span className="relative inline-flex items-center">
-                      <input type="checkbox" className="sr-only peer" />
-                      <span className="w-9 h-5 rounded-full bg-zinc-200 border-2 border-zinc-300 peer-checked:bg-emerald-600 peer-checked:border-emerald-600 transition-all duration-200 group-hover:border-zinc-400" />
-                      <span className="absolute left-0.5 top-0.5 w-4 h-4 rounded-full bg-white peer-checked:translate-x-4 transition-all duration-200 shadow-sm" />
-                    </span>
-                    <span className="text-zinc-600 group-hover:text-zinc-800 transition-colors">Se souvenir</span>
-                  </label>
-                  <Link href="/auth/reset-password" className="text-emerald-600 hover:text-emerald-700 transition-colors text-sm font-medium">
-                    Mot de passe oublié ?
-                  </Link>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all shadow-lg hover:shadow-emerald-600/30 flex items-center justify-center space-x-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <span>{loading ? "Chargement..." : isLogin ? "Se connecter" : "Créer un compte"}</span>
-                {!loading && <ArrowRight className="w-5 h-5" />}
-              </button>
-            </form>
-
-            <div className={`${isLogin ? 'mt-8 pt-6' : 'mt-4 pt-4'} border-t border-zinc-200 text-center`}>
-              <p className="text-zinc-600 text-sm mb-2">
-                {isLogin ? "Pas encore de compte ?" : "Déjà membre ?"}
-              </p>
-              <button
-                onClick={() => setIsLogin(!isLogin)}
-                className="text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
-              >
-                {isLogin ? "Créer un compte" : "Se connecter"}
-              </button>
+              {f.err && <p className="mt-1 text-sm text-[#9a3412]">{f.err}</p>}
             </div>
-          </div>
-          </div>
-        </div>
+          ))}
+          {!isLogin && <p className="mt-2 text-sm text-[#56604f]">Au moins 6 caractères.</p>}
+          {isLogin && <Link href="/auth/reset-password" className="mt-3 inline-block text-sm underline">Mot de passe oublié ?</Link>}
+          <button disabled={loading} className="mt-7 w-full bg-[#b4471f] py-3 font-semibold text-white disabled:opacity-60">
+            {loading ? "Patientez…" : isLogin ? "Se connecter" : "Créer mon compte"}
+          </button>
+          <button type="button" onClick={() => { setIsLogin(!isLogin); setError(""); setFieldErrors({}); }} className="mt-5 text-sm underline">
+            {isLogin ? "Pas encore de compte ? S’inscrire" : "Déjà inscrit ? Se connecter"}
+          </button>
+        </form>
       </main>
     </div>
   );

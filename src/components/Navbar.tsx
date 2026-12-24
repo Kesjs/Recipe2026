@@ -102,6 +102,7 @@ export default function Navbar({
   };
 
   const mobileLinks = [
+    { name: "Mon assiette", href: "/assiette" },
     { name: "Recettes", href: "/recettes" },
     { name: "Nutrition", href: "/nutrition" },
     { name: "Actualités", href: "/actualites" },

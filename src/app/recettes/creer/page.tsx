@@ -1,5 +1,7 @@
 "use client";
 
+import { getMeasurementsForIngredient } from "@/lib/local-measurements";
+
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2, ArrowLeft, Globe, Zap, Flame, Loader2 } from "lucide-react";
@@ -120,6 +122,12 @@ export default function CreateRecipePage() {
         return;
       }
 
+      if (new Set(filledRows.map((r) => r.ingredient_id)).size !== filledRows.length) {
+        showToast("warning", "Un même aliment figure deux fois. Regroupez les quantités.");
+        setLoading(false);
+        return;
+      }
+
       const { supabase } = await import("@/lib/supabase");
       if (!supabase) {
         throw new Error("Supabase is not configured");
@@ -141,36 +149,22 @@ export default function CreateRecipePage() {
         categoryId = categoryMap[category] || null;
       }
 
-      const { data: recipe, error: recipeError } = await supabase
-        .from("recipes")
-        .insert({
-          title,
-          instructions,
-          prep_time: parseInt(prepTime),
-          image_url: imageUrl || null,
-          created_by: user.id,
-          category_id: categoryId,
-          description,
-          difficulty,
-          country: country || 'Bénin',
-          servings: servingsCount,
-        })
-        .select()
-        .single();
+      // Recette et ingrédients enregistrés en une seule transaction
+      const { data: recipeId, error: recipeError } = await supabase.rpc("create_recipe_with_ingredients", {
+        p_title: title,
+        p_description: description,
+        p_instructions: instructions,
+        p_prep_time: parseInt(prepTime),
+        p_difficulty: difficulty,
+        p_country: country || "Bénin",
+        p_category_id: categoryId,
+        p_image_url: imageUrl || null,
+        p_servings: servingsCount,
+        p_ingredients: filledRows.map((r) => ({ ingredient_id: r.ingredient_id, amount_grams: r.amount_grams })),
+      });
 
       if (recipeError) throw recipeError;
-
-      for (const row of filledRows) {
-        const { error: linkError } = await supabase
-          .from("recipe_ingredients")
-          .insert({
-            recipe_id: recipe.id,
-            ingredient_id: row.ingredient_id,
-            amount_grams: row.amount_grams,
-          });
-
-        if (linkError) throw linkError;
-      }
+      const recipe = { id: recipeId as string, title };
 
       // Succès - Toast et redirection rapide
       showToast("success", "🎉 Recette créée avec succès!");
@@ -394,6 +388,12 @@ export default function CreateRecipePage() {
                             className={`px-3 py-2.5 rounded-lg border text-sm font-medium ${ing.amount === g ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white border-slate-300 text-slate-600 hover:border-emerald-400"}`}
                           >
                             {g} g
+                          </button>
+                        ))}
+
+                        {(getMeasurementsForIngredient(ing.name) ?? []).map((m) => (
+                          <button key={m.name} type="button" title={m.description} onClick={() => updateIngredient(ing.id, "amount", String(m.grams))} className="px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-600">
+                            {m.name} (≈ {m.grams} g)
                           </button>
                         ))}
 

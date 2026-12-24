@@ -1,21 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Search, Flame, Dumbbell, Wheat, Droplet } from "lucide-react";
-
-const foods = [
-  { name: "Manioc", kcal: 160, prot: "1.4g", carb: "38g", fat: "0.3g" },
-  { name: "Attiéké", kcal: 150, prot: "2g", carb: "35g", fat: "0.5g" },
-  { name: "Igname", kcal: 118, prot: "1.5g", carb: "28g", fat: "0.2g" },
-  { name: "Poisson grillé", kcal: 140, prot: "22g", carb: "0g", fat: "5g" },
-  { name: "Poulet", kcal: 165, prot: "31g", carb: "0g", fat: "3.6g" },
-  { name: "Gombo", kcal: 33, prot: "1.9g", carb: "7g", fat: "0.2g" },
-  { name: "Moringa", kcal: 64, prot: "9.4g", carb: "8.3g", fat: "1.4g" },
-  { name: "Bissap (sans sucre)", kcal: 37, prot: "0.3g", carb: "8.5g", fat: "0.1g" },
-  { name: "Plantain mûr", kcal: 122, prot: "1.3g", carb: "32g", fat: "0.4g" },
-  { name: "Arachides", kcal: 567, prot: "26g", carb: "16g", fat: "49g" },
-  { name: "Sorgho", kcal: 329, prot: "11g", carb: "72g", fat: "3.5g" },
-  { name: "Haricots noirs", kcal: 132, prot: "8.9g", carb: "24g", fat: "0.5g" },
-];
 
 export default function FoodDictionary({
   searchTerm,
@@ -24,6 +10,13 @@ export default function FoodDictionary({
   searchTerm: string;
   setSearchTerm: (v: string) => void;
 }) {
+  const [foods, setFoods] = useState<{ name: string; kcal: number; prot: string; carb: string; fat: string }[]>([]);
+  useEffect(() => {
+    import("@/lib/supabase").then(async ({ supabase }) => {
+      const { data } = (await supabase?.from("ingredients").select("*").order("name")) ?? { data: null };
+      setFoods((data ?? []).map((f) => ({ name: f.name, kcal: f.calories_per_100g, prot: `${f.proteins}g`, carb: `${f.carbs}g`, fat: `${f.lipids}g` })));
+    });
+  }, []);
   const filtered = foods.filter((f) =>
     f.name.toLowerCase().includes(searchTerm.toLowerCase())
   );

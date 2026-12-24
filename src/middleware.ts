@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
-const PROTECTED_PATHS = ['/dashboard', '/recettes/creer']
+const PROTECTED_PATHS = ['/dashboard', '/recettes/creer', '/profil', '/admin']
 const AUTH_PATHS = ['/auth']
 
 export async function middleware(req: NextRequest) {
@@ -21,7 +21,6 @@ export async function middleware(req: NextRequest) {
     cookies: {
       getAll() {
         const cookies = req.cookies.getAll()
-        console.log('[Middleware] Cookies available:', cookies.map(c => c.name))
         return cookies
       },
       setAll(cookiesToSet) {
@@ -32,7 +31,6 @@ export async function middleware(req: NextRequest) {
         res = NextResponse.next({ request: req })
 
         cookiesToSet.forEach(({ name, value, options }) => {
-          console.log(`[Middleware] Setting cookie: ${name}`)
           res.cookies.set(name, value, options)
         })
       },
@@ -41,11 +39,7 @@ export async function middleware(req: NextRequest) {
 
   const {
     data: { user },
-    error,
   } = await supabase.auth.getUser()
-
-  // Log sans exposer l'email pour la sécurité
-  console.log(`[Middleware] User check on ${req.nextUrl.pathname}:`, user ? `✓ User authenticated (ID: ${user.id})` : '✗ No user', error?.message)
 
   const { pathname } = req.nextUrl
 
@@ -57,6 +51,12 @@ export async function middleware(req: NextRequest) {
     url.pathname = '/auth'
     url.searchParams.set('redirect', pathname)
     return NextResponse.redirect(url)
+  }
+
+  // Administration : réservée aux comptes inscrits dans la table admins
+  if (user && pathname.startsWith('/admin')) {
+    const { data: isAdmin } = await supabase.rpc('is_admin')
+    if (isAdmin !== true) return NextResponse.redirect(new URL('/dashboard', req.url))
   }
 
   // Si utilisateur EST connecté et tente d'accéder à /auth
@@ -71,5 +71,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/recettes/creer/:path*', '/auth/:path*'],
+  matcher: ['/admin/:path*', '/profil/:path*', '/dashboard/:path*', '/recettes/creer/:path*', '/auth/:path*'],
 }

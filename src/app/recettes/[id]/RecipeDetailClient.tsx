@@ -8,6 +8,7 @@ import OptimizedImage from "@/components/OptimizedImage";
 import Navbar from "@/components/Navbar";
 import { calculatePerServing, DEFAULT_SERVINGS } from "@/lib/nutrition";
 import { Recipe, RecipeIngredient } from "@/lib/types";
+import RecipeCoverage from "@/components/RecipeCoverage";
 import CookingMode from "@/components/CookingMode";
 
 interface RecipeDetailClientProps {
@@ -299,6 +300,8 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
                   <p className="text-xs sm:text-sm font-bold text-[#71717a]">Valeurs par portion</p>
                 </div>
                 
+                <RecipeCoverage portion={nutrition} />
+
                 <NutritionDoughnut 
                   calories={nutrition.calories} 
                   protein={nutrition.proteins} 
