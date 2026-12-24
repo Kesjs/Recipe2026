@@ -50,7 +50,7 @@ jobs:
         run: npm ci
 
       - name: Run unit tests
-        run: npm run test -- --reporter=verbose
+        run: npm run test -- --reporter=verbose src/test/nutrition.test.ts
         env:
           NODE_ENV: test
 

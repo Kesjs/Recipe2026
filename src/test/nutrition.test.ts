@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { calculateNutrition, calculatePerServing } from "../lib/nutrition";
+import { 
+  calculateNutrition, 
+  calculatePerServing, 
+  calculateDailyNeeds, 
+  calculateCoveragePercentage 
+} from "../lib/nutrition";
 import type { RecipeIngredient } from "../lib/types";
 
 const row = (grams: number, kcal: number, proteins = 0, carbs = 0, lipids = 0): RecipeIngredient => ({
@@ -39,7 +44,6 @@ describe("calculatePerServing", () => {
 
 describe("calculateDailyNeeds", () => {
   it("should calculate BMR correctly for a male", () => {
-    const { calculateDailyNeeds } = require("../lib/nutrition");
     const profile = {
       id: "1",
       user_id: "1",
@@ -65,7 +69,6 @@ describe("calculateDailyNeeds", () => {
   });
 
   it("should calculate BMR correctly for a female", () => {
-    const { calculateDailyNeeds } = require("../lib/nutrition");
     const profile = {
       id: "2",
       user_id: "2",
@@ -88,7 +91,6 @@ describe("calculateDailyNeeds", () => {
   });
 
   it("should adjust calories for weight loss goal", () => {
-    const { calculateDailyNeeds } = require("../lib/nutrition");
     const profileMaintain = {
       id: "3",
       user_id: "3",
@@ -112,7 +114,6 @@ describe("calculateDailyNeeds", () => {
   });
 
   it("should respect macronutrient ratios (30-40-30)", () => {
-    const { calculateDailyNeeds } = require("../lib/nutrition");
     const profile = {
       id: "5",
       user_id: "5",
@@ -142,7 +143,6 @@ describe("calculateDailyNeeds", () => {
 
 describe("calculateCoveragePercentage", () => {
   it("should calculate correct percentage coverage", () => {
-    const { calculateCoveragePercentage } = require("../lib/nutrition");
     const portion = {
       calories: 500,
       proteins: 30,
@@ -166,7 +166,6 @@ describe("calculateCoveragePercentage", () => {
   });
 
   it("should handle portions exceeding daily needs", () => {
-    const { calculateCoveragePercentage } = require("../lib/nutrition");
     const portion = {
       calories: 2500,
       proteins: 200,
