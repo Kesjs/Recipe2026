@@ -13,6 +13,14 @@ const config: Config = {
         sans: ["var(--font-sans)", "sans-serif"],
       },
       colors: {
+        // Charte Naya Cuisine
+        naya: {
+          green: '#173a2a',      // Vert principal
+          terracotta: '#b4471f',  // Terre cuite (actions uniquement)
+          cream: '#f6f1e7',       // Crème (fond)
+          text: '#1f2a1f',        // Texte principal
+        },
+        // Conservé pour compatibilité existante
         zinc: {
           50: '#fafafa',
           100: '#f4f4f5',
@@ -39,6 +47,9 @@ const config: Config = {
           900: '#064e3b',
           950: '#022c22',
         },
+      },
+      borderRadius: {
+        'naya': '12px',  // Arrondi uniforme Naya
       },
       scale: {
         '102': '1.02',
