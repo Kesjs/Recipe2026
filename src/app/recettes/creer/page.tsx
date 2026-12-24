@@ -6,7 +6,8 @@ import { Plus, Trash2, ArrowLeft, Globe, Zap, Flame, Loader2 } from "lucide-reac
 import Link from "next/link";
 import IngredientSelector from "@/components/IngredientSelector";
 import SelectField from "@/components/SelectField";
-import { localFoodDictionary } from "@/lib/food-dictionary";
+import { calculatePerServing, DEFAULT_SERVINGS } from "@/lib/nutrition";
+import type { Ingredient, RecipeIngredient } from "@/lib/types";
 import { generateRecipeLink } from "@/lib/recipe-links";
 import { useToast } from "@/components/ToastContainer";
 
@@ -26,6 +27,9 @@ export default function CreateRecipePage() {
   const [difficulty, setDifficulty] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [instructions, setInstructions] = useState("");
+  const [servings, setServings] = useState(String(DEFAULT_SERVINGS));
+  const [foods, setFoods] = useState<Ingredient[]>([]);
+  const [foodsError, setFoodsError] = useState(false);
   const [ingredients, setIngredients] = useState<IngredientRow[]>([
     { id: "1", name: "", amount: "" },
   ]);
@@ -46,6 +50,11 @@ export default function CreateRecipePage() {
           router.push("/auth");
         } else {
           setIsAuthenticated(true);
+
+          // Les aliments viennent de la base : une seule source de valeurs
+          const { data, error } = await supabase.from("ingredients").select("*").order("name");
+          if (error || !data) setFoodsError(true);
+          else setFoods(data);
         }
       } catch (error) {
         console.error("Error checking auth:", error);
@@ -76,6 +85,17 @@ export default function CreateRecipePage() {
     );
   }
 
+  const servingsCount = Number(servings);
+  const validServings = Number.isInteger(servingsCount) && servingsCount >= 1 && servingsCount <= 20;
+
+  // Lignes complètes : aliment connu et quantité positive
+  const filledRows: RecipeIngredient[] = ingredients.flatMap((ing) => {
+    const food = foods.find((f) => f.name === ing.name);
+    const amount = parseFloat(ing.amount);
+    if (!food || !(amount > 0)) return [];
+    return [{ recipe_id: "", ingredient_id: food.id, amount_grams: amount, ingredients: food }];
+  });
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -87,8 +107,13 @@ export default function CreateRecipePage() {
         return;
       }
 
-      const validIngredients = ingredients.filter((ing) => ing.name && ing.amount);
-      if (validIngredients.length < 1) {
+      if (!validServings) {
+        showToast("warning", "Le nombre de portions doit être compris entre 1 et 20");
+        setLoading(false);
+        return;
+      }
+
+      if (filledRows.length < 1) {
         showToast("warning", "Veuillez ajouter au moins un ingrédient");
         setLoading(false);
         return;
@@ -127,47 +152,20 @@ export default function CreateRecipePage() {
           description,
           difficulty,
           country: 'Bénin',
+          servings: servingsCount,
         })
         .select()
         .single();
 
       if (recipeError) throw recipeError;
 
-      for (const ing of validIngredients) {
-        const { data: existingIngredient } = await supabase
-          .from("ingredients")
-          .select("id")
-          .ilike("name", ing.name)
-          .single();
-
-        let ingredientId: string;
-
-        if (existingIngredient) {
-          ingredientId = existingIngredient.id;
-        } else {
-          const food = localFoodDictionary.find((f) => f.name === ing.name);
-          const { data: newIngredient, error: ingError } = await supabase
-            .from("ingredients")
-            .insert({
-              name: ing.name,
-              calories_per_100g: food?.calories_per_100g || 100,
-              proteins: food?.proteins || 10,
-              carbs: food?.carbs || 20,
-              lipids: food?.lipids || 5,
-            })
-            .select()
-            .single();
-
-          if (ingError) throw ingError;
-          ingredientId = newIngredient.id;
-        }
-
+      for (const row of filledRows) {
         const { error: linkError } = await supabase
           .from("recipe_ingredients")
           .insert({
             recipe_id: recipe.id,
-            ingredient_id: ingredientId,
-            amount_grams: parseFloat(ing.amount),
+            ingredient_id: row.ingredient_id,
+            amount_grams: row.amount_grams,
           });
 
         if (linkError) throw linkError;
@@ -276,6 +274,23 @@ export default function CreateRecipePage() {
             </div>
 
             <div>
+              <label htmlFor="servings" className="block text-sm font-medium text-slate-700 mb-2">
+                Nombre de portions *
+              </label>
+              <input
+                id="servings"
+                type="number"
+                value={servings}
+                onChange={(e) => setServings(e.target.value)}
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-slate-900"
+                required
+                min="1"
+                max="20"
+                step="1"
+              />
+            </div>
+
+            <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
                 URL de l&apos;image (optionnel)
               </label>
@@ -290,8 +305,13 @@ export default function CreateRecipePage() {
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
-                Ingrédients *
+                Ingrédients * (pour toute la recette)
               </label>
+              {foodsError && (
+                <p role="alert" className="mb-3 text-sm text-red-600">
+                  Impossible de charger la liste des aliments. Rechargez la page.
+                </p>
+              )}
               <div className="space-y-3">
                 {ingredients.map((ing, index) => (
                   <div key={ing.id} className="flex flex-col gap-2 p-4 bg-slate-50 border border-slate-200 rounded-xl">
@@ -302,7 +322,7 @@ export default function CreateRecipePage() {
                         <IngredientSelector
                           value={ing.name}
                           onChange={(value) => updateIngredient(ing.id, "name", value)}
-                          options={localFoodDictionary}
+                          options={foods}
                           placeholder="Tapez un aliment : manioc, poisson…"
                         />
                       </div>
@@ -354,7 +374,7 @@ export default function CreateRecipePage() {
                     {ing.name && ing.amount && (
                       <div className="flex items-center gap-3 pt-2 border-t border-slate-200">
                         {(() => {
-                          const food = localFoodDictionary.find((f) => f.name === ing.name);
+                          const food = foods.find((f) => f.name === ing.name);
                           if (!food) return null;
                           const factor = parseFloat(ing.amount) / 100;
                           const calories = Math.round(food.calories_per_100g * factor);
@@ -389,45 +409,34 @@ export default function CreateRecipePage() {
                 </button>
               </div>
 
-              {/* Total nutrition summary */}
-              {ingredients.some(ing => ing.name && ing.amount) && (
+              {/* Valeurs par portion */}
+              {filledRows.length > 0 && validServings && (
                 <div className="mt-5 p-4 bg-gradient-to-r from-emerald-50 to-emerald-100 border border-emerald-200 rounded-xl">
+                  <p className="text-xs text-slate-600 font-semibold mb-3">Valeurs par portion</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {(() => {
-                      let totals = { calories: 0, proteins: 0, carbs: 0, lipids: 0 };
-                      ingredients.forEach((ing) => {
-                        if (ing.name && ing.amount) {
-                          const food = localFoodDictionary.find((f) => f.name === ing.name);
-                          if (food) {
-                            const factor = parseFloat(ing.amount) / 100;
-                            totals.calories += food.calories_per_100g * factor;
-                            totals.proteins += food.proteins * factor;
-                            totals.carbs += food.carbs * factor;
-                            totals.lipids += food.lipids * factor;
-                          }
-                        }
-                      });
-                      
+                      const totals = calculatePerServing(filledRows, servingsCount);
+
                       return (
                         <>
                           <div>
                             <div className="text-xs text-slate-600 font-medium">Calories</div>
-                            <div className="text-xl font-black text-emerald-700">{Math.round(totals.calories)}</div>
+                            <div className="text-xl font-black text-emerald-700">{totals.calories}</div>
                             <div className="text-[10px] text-slate-500">kcal</div>
                           </div>
                           <div>
                             <div className="text-xs text-slate-600 font-medium">Protéines</div>
-                            <div className="text-xl font-black text-blue-600">{(Math.round(totals.proteins * 10) / 10).toFixed(1)}</div>
+                            <div className="text-xl font-black text-blue-600">{totals.proteins.toFixed(1)}</div>
                             <div className="text-[10px] text-slate-500">g</div>
                           </div>
                           <div>
                             <div className="text-xs text-slate-600 font-medium">Glucides</div>
-                            <div className="text-xl font-black text-amber-600">{(Math.round(totals.carbs * 10) / 10).toFixed(1)}</div>
+                            <div className="text-xl font-black text-amber-600">{totals.carbs.toFixed(1)}</div>
                             <div className="text-[10px] text-slate-500">g</div>
                           </div>
                           <div>
                             <div className="text-xs text-slate-600 font-medium">Lipides</div>
-                            <div className="text-xl font-black text-orange-600">{(Math.round(totals.lipids * 10) / 10).toFixed(1)}</div>
+                            <div className="text-xl font-black text-orange-600">{totals.lipids.toFixed(1)}</div>
                             <div className="text-[10px] text-slate-500">g</div>
                           </div>
                         </>

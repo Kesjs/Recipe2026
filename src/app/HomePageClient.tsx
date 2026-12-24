@@ -54,7 +54,7 @@ function HeroFavoriteButton({ recipeId }: { recipeId: string }) {
 }
 import Image from "next/image";
 import Link from "next/link";
-import { calculateNutrition } from "@/lib/nutrition";
+import { calculatePerServing } from "@/lib/nutrition";
 import { generateRecipeLink } from "@/lib/recipe-links";
 
 interface Category {
@@ -217,7 +217,7 @@ export default function HomePageClient({ initialRecipes }: HomePageClientProps) 
   const heroRecipe = recipes.find(r => r.id === 'a4f5d6e7-f8a9-4b0c-2d3e-4f5a6b7c8d9e') || recipes[0];
   const trendingRecipes = recipes.filter(r => r.id !== 'a4f5d6e7-f8a9-4b0c-2d3e-4f5a6b7c8d9e');
   const heroNutrition = heroRecipe?.recipe_ingredients
-    ? calculateNutrition(heroRecipe.recipe_ingredients)
+    ? calculatePerServing(heroRecipe.recipe_ingredients, heroRecipe.servings)
     : null;
 
   const filteredTrendingRecipes = trendingRecipes.filter((recipe) =>
@@ -313,7 +313,7 @@ export default function HomePageClient({ initialRecipes }: HomePageClientProps) 
                       {heroNutrition && (
                         <div className="flex items-center space-x-1.5">
                           <Flame className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-                          <span>{heroNutrition.calories} kcal</span>
+                          <span>{heroNutrition.calories} kcal / portion</span>
                         </div>
                       )}
                     </div>

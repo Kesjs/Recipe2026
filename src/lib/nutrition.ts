@@ -21,3 +21,22 @@ export function calculateNutrition(recipeIngredients: RecipeIngredient[]) {
     lipids: Math.round(totalLipids * 10) / 10,
   };
 }
+
+export const DEFAULT_SERVINGS = 4;
+
+/** Valeurs d'une portion : total de la recette divisé par le nombre de portions. */
+export function calculatePerServing(
+  recipeIngredients: RecipeIngredient[],
+  servings: number = DEFAULT_SERVINGS
+) {
+  const divisor = servings > 0 ? servings : DEFAULT_SERVINGS;
+  const total = calculateNutrition(recipeIngredients);
+  const round1 = (value: number) => Math.round(value * 10) / 10;
+
+  return {
+    calories: Math.round(total.calories / divisor),
+    proteins: round1(total.proteins / divisor),
+    carbs: round1(total.carbs / divisor),
+    lipids: round1(total.lipids / divisor),
+  };
+}

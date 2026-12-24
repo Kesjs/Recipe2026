@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import OptimizedImage from "@/components/OptimizedImage";
 import Navbar from "@/components/Navbar";
-import { calculateNutrition } from "@/lib/nutrition";
+import { calculatePerServing, DEFAULT_SERVINGS } from "@/lib/nutrition";
 import { Recipe, RecipeIngredient } from "@/lib/types";
 import CookingMode from "@/components/CookingMode";
 
@@ -95,7 +95,8 @@ const NutritionDoughnut = ({ calories, protein, carbs, fat }: { calories: number
 };
 
 export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClientProps) {
-  const [servings, setServings] = useState(4);
+  const baseServings = initialRecipe?.servings || DEFAULT_SERVINGS;
+  const [servings, setServings] = useState(baseServings);
   const [cookingMode, setCookingMode] = useState(false);
   const recipe = initialRecipe;
 
@@ -103,22 +104,13 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
     if (!recipe.recipe_ingredients || recipe.recipe_ingredients.length === 0) {
       return null;
     }
-    const total = calculateNutrition(recipe.recipe_ingredients);
-    // Les quantités en base correspondent à 4 portions
-    return {
-      calories: Math.round(total.calories / 4),
-      proteins: Math.round((total.proteins / 4) * 10) / 10,
-      carbs: Math.round((total.carbs / 4) * 10) / 10,
-      lipids: Math.round((total.lipids / 4) * 10) / 10,
-    };
-  }, [recipe.recipe_ingredients]);
+    return calculatePerServing(recipe.recipe_ingredients, baseServings);
+  }, [recipe.recipe_ingredients, baseServings]);
 
   const instructions = useMemo(() => {
     if (!recipe.instructions) return [];
     return recipe.instructions.split('\n').filter((step: string) => step.trim());
   }, [recipe.instructions]);
-
-  const baseServings = 4; // Base servings for calculation
 
   if (!recipe) {
     return (

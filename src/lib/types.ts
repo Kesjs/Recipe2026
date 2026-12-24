@@ -41,6 +41,7 @@ export interface Recipe {
   country?: string;
   description?: string;
   difficulty?: string;
+  servings?: number;
   created_at?: string;
   recipe_ingredients?: RecipeIngredient[];
   categories?: Category;

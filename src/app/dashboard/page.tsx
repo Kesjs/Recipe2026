@@ -18,7 +18,7 @@ import Image from "next/image";
 import OptimizedImage from "@/components/OptimizedImage";
 import Link from "next/link";
 
-import { calculateNutrition } from "@/lib/nutrition";
+import { calculatePerServing } from "@/lib/nutrition";
 import { generateRecipeLink } from "@/lib/recipe-links";
 import { Playfair_Display } from "next/font/google";
 
@@ -30,6 +30,7 @@ interface Recipe {
   image_url?: string;
   prep_time: number;
   difficulty?: string;
+  servings?: number;
   country?: string;
   created_at?: string;
   recipe_ingredients?: any[];
@@ -37,7 +38,7 @@ interface Recipe {
 
 function RecipeMiniCard({ recipe, onNavigate }: { recipe: Recipe; onNavigate: (href: string) => void }) {
   const nutrition = recipe.recipe_ingredients
-    ? calculateNutrition(recipe.recipe_ingredients)
+    ? calculatePerServing(recipe.recipe_ingredients, recipe.servings)
     : null;
 
   const href = generateRecipeLink(recipe);
@@ -75,7 +76,7 @@ function RecipeMiniCard({ recipe, onNavigate }: { recipe: Recipe; onNavigate: (h
           {nutrition && (
             <span className="flex items-center gap-1">
               <Flame className="w-3 h-3 text-orange-400" aria-hidden="true" />
-              {nutrition.calories} kcal
+              {nutrition.calories} kcal / portion
             </span>
           )}
         </div>

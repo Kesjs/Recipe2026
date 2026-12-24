@@ -5,7 +5,7 @@ import Image from "next/image";
 import OptimizedImage from "@/components/OptimizedImage";
 import { Clock, Flame, Heart, MapPin, ChefHat } from "lucide-react";
 import { Recipe } from "@/lib/types";
-import { calculateNutrition } from "@/lib/nutrition";
+import { calculatePerServing } from "@/lib/nutrition";
 import { generateRecipeLink } from "@/lib/recipe-links";
 import { useState, useEffect } from "react";
 
@@ -34,7 +34,7 @@ export default function RecipeCard({
   const [showToast, setShowToast] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
   const nutrition = recipe.recipe_ingredients
-    ? calculateNutrition(recipe.recipe_ingredients)
+    ? calculatePerServing(recipe.recipe_ingredients, recipe.servings)
     : null;
 
   const difficulty = recipe.difficulty;
@@ -143,7 +143,7 @@ export default function RecipeCard({
               <div className="absolute bottom-3 left-3 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center space-x-1.5">
                 <Flame className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
                 <span className="text-xs font-bold text-white">
-                  {nutrition.calories} kcal
+                  {nutrition.calories} kcal / portion
                 </span>
               </div>
             )}
