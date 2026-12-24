@@ -316,7 +316,7 @@ export default function CreateRecipePage() {
               >
                 <option value="Bénin">Bénin 🇧🇯</option>
                 <option value="Sénégal">Sénégal 🇸🇳</option>
-                <option value="Côte d'Ivoire">Côte d'Ivoire 🇨🇮</option>
+                <option value="Côte d'Ivoire">Côte d&apos;Ivoire 🇨🇮</option>
                 <option value="Cameroun">Cameroun 🇨🇲</option>
                 <option value="Nigeria">Nigeria 🇳🇬</option>
                 <option value="Ghana">Ghana 🇬🇭</option>

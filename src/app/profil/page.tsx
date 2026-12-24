@@ -222,7 +222,7 @@ export default function ProfilePage() {
                 required
               >
                 <option value="">Sélectionner</option>
-                <option value="sedentary">Sédentaire (peu ou pas d'exercice)</option>
+                <option value="sedentary">Sédentaire (peu ou pas d&apos;exercice)</option>
                 <option value="light">Légèrement actif (1-3 jours/semaine)</option>
                 <option value="moderate">Modérément actif (3-5 jours/semaine)</option>
                 <option value="active">Très actif (6-7 jours/semaine)</option>
