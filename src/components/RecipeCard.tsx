@@ -74,119 +74,32 @@ export default function RecipeCard({
 
   const favoriteLabel = isFavorited ? "Retirer des favoris" : "Ajouter aux favoris";
 
+  const macros = nutrition ? [["Prot.", nutrition.proteins, "#173a2a"], ["Gluc.", nutrition.carbs, "#e8a35b"], ["Lip.", nutrition.lipids, "#b4471f"]] as const : [];
+  const sum = macros.reduce((t, m) => t + m[1], 0) || 1;
+
   return (
-    <>
-      <article className={`group flex flex-col ${className}`}>
-        <Link
-          href={generateRecipeLink(recipe)}
-          className="flex flex-col h-full focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200 rounded-[1.75rem]"
-        >
-          {/* Image container — hauteur fixe pour uniformité */}
-          <div className="relative w-full h-56 rounded-[1.75rem] overflow-hidden bg-zinc-100 shrink-0">
-            {/* Skeleton pendant le chargement */}
-            {isImageLoading && (
-              <div className="absolute inset-0 bg-gradient-to-br from-zinc-200 to-zinc-100 animate-pulse z-10" aria-hidden="true" />
-            )}
-
-            {recipe.image_url ? (
-              <OptimizedImage
-                src={recipe.image_url}
-                alt={recipe.title}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 33vw"
-                priority={priority}
-                loading={priority ? "eager" : "lazy"}
-                onLoadingComplete={() => setIsImageLoading(false)}
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-zinc-200">
-                <ChefHat className="w-10 h-10 text-zinc-300" aria-hidden="true" />
-              </div>
-            )}
-
-            {/* Overlay hover */}
-            <div
-              className="absolute inset-0 bg-zinc-950/0 group-hover:bg-zinc-950/25 transition-all duration-300 flex items-center justify-center"
-              aria-hidden="true"
-            >
-              <span className="opacity-0 group-hover:opacity-100 bg-white text-zinc-900 px-5 py-2 rounded-xl font-bold text-sm shadow-xl transition-all translate-y-2 group-hover:translate-y-0 duration-300">
-                Voir la recette
-              </span>
-            </div>
-
-            {/* Badge difficulté — haut gauche */}
-            {diffStyle && difficulty && (
-              <span
-                className={`absolute top-3 left-3 ${diffStyle.bg} ${diffStyle.text} text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full backdrop-blur-sm`}
-              >
-                {difficulty}
-              </span>
-            )}
-
-            {/* Bouton favori — haut droite */}
-            <button
-              type="button"
-              onClick={toggleFavorite}
-              aria-label={favoriteLabel}
-              aria-pressed={isFavorited}
-              className="absolute top-3 right-3 p-2.5 bg-white/85 backdrop-blur-sm rounded-xl shadow-sm hover:bg-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-            >
-              <Heart
-                className={`w-4 h-4 ${isFavorited ? "fill-red-500 text-red-500" : "text-zinc-400"}`}
-                aria-hidden="true"
-              />
-            </button>
-
-            {/* Badge calories — bas gauche */}
-            {nutrition && (
-              <div className="absolute bottom-3 left-3 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center space-x-1.5">
-                <Flame className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
-                <span className="text-xs font-bold text-white">
-                  {nutrition.calories} kcal / portion
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Contenu texte — hauteur fixe pour aligner toutes les cards */}
-          <div className="flex flex-col pt-4 pb-1 h-28">
-            {/* Catégorie + pays */}
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-emerald-600 font-bold text-[10px] uppercase tracking-widest">
-                {category}
-              </span>
-              {recipe.country && (
-                <span className="flex items-center space-x-1 text-zinc-400 text-[10px] font-medium">
-                  <MapPin className="w-3 h-3" aria-hidden="true" />
-                  <span>{recipe.country}</span>
-                </span>
-              )}
-            </div>
-
-            {/* Titre — 2 lignes max, occupe l'espace disponible */}
-            <h3 className="font-serif text-xl text-zinc-900 leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2 flex-1">
-              {recipe.title}
-            </h3>
-
-            {/* Méta — temps, toujours en bas */}
-            <div className="flex items-center space-x-1.5 mt-auto pt-2 text-zinc-400 text-sm font-medium">
-              <Clock className="w-4 h-4" aria-hidden="true" />
-              <span>{recipe.prep_time} min</span>
-            </div>
-          </div>
-        </Link>
-      </article>
-
-      {showToast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-4 right-4 bg-emerald-600 text-white px-4 py-2 rounded-lg shadow-lg z-50 text-sm font-medium"
-        >
-          {isFavorited ? "Ajouté aux favoris ❤" : "Retiré des favoris"}
+    <article className={`group relative flex flex-col overflow-hidden rounded-xl border border-[#1f2a1f]/10 bg-white transition hover:-translate-y-1 hover:shadow-xl ${className}`}>
+      <Link href={generateRecipeLink(recipe)} className="flex flex-1 flex-col">
+        <div className="relative aspect-[4/3] bg-[#e5dccb]">
+          {recipe.image_url && <OptimizedImage src={recipe.image_url} alt={recipe.title} fill priority={priority} loading={priority ? "eager" : "lazy"} quality={90} sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />}
+          {difficulty && <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold">{difficulty}</span>}
         </div>
-      )}
-    </>
+        <div className="flex flex-1 flex-col p-4">
+          <h3 className="font-serif text-xl text-[#1f2a1f]">{recipe.title}</h3>
+          <p className="mt-1 flex justify-between text-sm text-[#56604f]">
+            <span>{recipe.prep_time} min</span>
+            {nutrition && <strong className="text-[#b4471f]">{nutrition.calories} kcal / portion</strong>}
+          </p>
+          {nutrition && (
+            <div className="mt-auto pt-4">
+              <div className="flex h-2 overflow-hidden rounded-full">{macros.map(([l, v, c]) => <span key={l} style={{ width: `${(v / sum) * 100}%`, background: c }} />)}</div>
+              <div className="mt-2 flex justify-between text-xs text-[#56604f]">{macros.map(([l, v, c]) => <span key={l}><i className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: c }} />{l} {Math.round(v)} g</span>)}</div>
+            </div>
+          )}
+        </div>
+      </Link>
+      <button onClick={toggleFavorite} aria-pressed={isFavorited} aria-label="Favori" className="absolute right-3 top-3 rounded-full bg-white p-2 shadow"><Heart size={18} className={isFavorited ? "fill-[#b4471f] text-[#b4471f]" : "text-[#1f2a1f]"} /></button>
+      {showToast && <p role="status" className="absolute inset-x-3 top-14 rounded-md bg-[#173a2a] p-2 text-center text-sm text-white">Connectez-vous pour gérer vos favoris.</p>}
+    </article>
   );
 }

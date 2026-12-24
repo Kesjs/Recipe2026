@@ -8,7 +8,7 @@ import { useNutritionProfile } from "@/hooks/useNutritionProfile";
 import type { Ingredient } from "@/lib/types";
 
 type Values = ReturnType<typeof calculateNutrition>;
-type Option = { id: string; name: string; values: (size: number) => Values };
+type Option = { id: string; name: string; image?: string; hint?: string; values: (size: number) => Values };
 type Part = "base" | "sauce" | "side";
 
 const BASES = ["Riz blanc cuit", "Igname", "Attiéké", "Banane plantain"];
@@ -24,6 +24,7 @@ const MACROS = [["proteins", "Protéines"], ["carbs", "Glucides"], ["lipids", "L
 const fromFood = (food: Ingredient): Option => ({
   id: food.id,
   name: food.name,
+  hint: `${food.calories_per_100g} kcal / 100 g`,
   values: (grams) => calculateNutrition([{ recipe_id: "", ingredient_id: food.id, amount_grams: grams, ingredients: food }]),
 });
 
@@ -41,13 +42,15 @@ export default function PlatePage() {
       if (!supabase) return setFailed(true);
       const [foods, recipes] = await Promise.all([
         supabase.from("ingredients").select("*"),
-        supabase.from("recipes").select("id,title,servings,recipe_ingredients(recipe_id,ingredient_id,amount_grams,ingredients(*))"),
+        supabase.from("recipes").select("id,title,image_url,servings,recipe_ingredients(recipe_id,ingredient_id,amount_grams,ingredients(*))"),
       ]);
       if (foods.error || recipes.error) return setFailed(true);
       const pick = (names: string[]) => names.flatMap((n) => (foods.data as Ingredient[]).filter((f) => f.name === n).map(fromFood));
       const sauces: Option[] = (recipes.data as any[]).filter((r) => SAUCES.test(r.title)).map((r) => ({
         id: r.id,
         name: r.title,
+        image: r.image_url,
+        hint: `${calculatePerServing(r.recipe_ingredients, r.servings).calories} kcal / portion`,
         values: (portions) => {
           const one = calculatePerServing(r.recipe_ingredients, r.servings);
           return { calories: one.calories * portions, proteins: one.proteins * portions, carbs: one.carbs * portions, lipids: one.lipids * portions };
@@ -80,16 +83,18 @@ export default function PlatePage() {
         {options && (
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_22rem]">
             <div>
-              {PARTS.map(({ key, title, sizes, unit }) => (
-                <fieldset key={key} className="border-t border-[#1f2a1f]/25 py-7">
-                  <legend className="pr-4 font-serif text-2xl">{title}</legend>
-                  <div className="flex flex-wrap gap-x-6 gap-y-1">
-                    {[{ id: "", name: "Aucun" }, ...options[key]].map((o) => (
-                      <label key={o.id} className="cursor-pointer py-2">
-                        <input type="radio" name={key} className="peer sr-only" checked={choice[key].id === o.id}
-                          onChange={() => setChoice({ ...choice, [key]: { ...choice[key], id: o.id } })} />
-                        <span className="border-b-2 border-transparent pb-1 peer-checked:border-[#b4471f] peer-checked:font-semibold peer-focus-visible:outline">{o.name}</span>
-                      </label>
+              {PARTS.map(({ key, title, sizes, unit }, step) => (
+                <fieldset key={key} className="mb-6 rounded-xl bg-white p-5">
+                  <legend className="sr-only">{title}</legend>
+                  <h2 className="mb-4 flex items-center gap-3 font-serif text-2xl"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#b4471f] text-base text-white">{step + 1}</span>{title}</h2>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {options[key].map((o) => (
+                      <button key={o.id} type="button" aria-pressed={choice[key].id === o.id}
+                        onClick={() => setChoice({ ...choice, [key]: { ...choice[key], id: choice[key].id === o.id ? "" : o.id } })}
+                        className="overflow-hidden rounded-lg border-2 border-[#1f2a1f]/10 text-left aria-pressed:border-[#b4471f] aria-pressed:bg-[#fbeee3]">
+                        {o.image && <img src={o.image} alt="" className="aspect-[4/3] w-full object-cover" />}
+                        <span className="block p-3"><span className="block font-semibold">{o.name}</span><span className="text-xs text-[#56604f]">{o.hint}</span></span>
+                      </button>
                     ))}
                   </div>
                   {choice[key].id && (

@@ -144,24 +144,14 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
         />
       )}
       <main id="main-content">
-        <header className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] pt-16 sm:pt-20">
-          {recipe.image_url ? (
-            <OptimizedImage
-              src={recipe.image_url}
-              alt={recipe.title}
-              fill
-              className="object-cover"
-              priority
-              loading="eager"
-              sizes="100vw"
-            />
-          ) : (
-            <div className="w-full h-full bg-gradient-to-br from-emerald-100 to-emerald-200" />
+        <header className="bg-[#173a2a] pb-8 pt-32">
+          {recipe.image_url && (
+            <div className="relative mx-auto aspect-[4/3] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-xl">
+              <OptimizedImage src={recipe.image_url} alt={recipe.title} fill priority loading="eager" quality={90} sizes="(max-width: 640px) 100vw, 576px" className="object-cover" />
+            </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#fafafa]" />
-        
-        <div className="absolute bottom-0 left-0 w-full">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-[-80px] sm:mb-[-100px] relative z-20">
+        <div className="mt-8 w-full">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-20">
             <div className="bg-white p-6 sm:p-8 md:p-12 shadow-lg rounded-lg border-t-4 border-[#7D9D8A]">
               {recipe.categories && (
                 <div className="flex flex-wrap gap-2 mb-4 sm:mb-6">
