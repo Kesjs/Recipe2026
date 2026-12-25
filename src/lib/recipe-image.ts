@@ -1,6 +1,6 @@
 import type { Recipe } from "./types";
 
-const DEGUE_IMAGE = "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&q=85&w=1000";
+const DEGUE_IMAGE = "https://i.pinimg.com/736x/8d/e1/37/8de137e9f67401796e1b9893f4a2b541.jpg";
 
 /** Replaces the legacy Degué photo that contains a third-party watermark. */
 export function getRecipeImage(recipe: Pick<Recipe, "title" | "image_url">) {
