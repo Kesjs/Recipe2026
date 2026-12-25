@@ -148,8 +148,8 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
       <main id="main-content">
         <header className="border-b border-black/10 bg-white pb-10 pt-10 sm:pb-14 sm:pt-14">
           {getRecipeImage(recipe) && (
-            <div className="relative mx-auto aspect-[16/9] w-[calc(100%-2rem)] max-w-6xl overflow-hidden rounded-naya">
-              <OptimizedImage src={getRecipeImage(recipe)!} alt={recipe.title} fill priority loading="eager" quality={90} sizes="(max-width: 640px) 100vw, 1152px" className="object-cover" />
+            <div className="relative mx-auto aspect-[4/3] w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-naya bg-naya-cream">
+              <OptimizedImage src={getRecipeImage(recipe)!} alt={recipe.title} fill priority loading="eager" quality={90} sizes="(max-width: 640px) 100vw, 896px" className="object-contain" />
             </div>
           )}
         <div className="mt-8 w-full">
