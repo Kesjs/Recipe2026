@@ -87,7 +87,13 @@ export default function RecipeCard({
     <article className={`group relative flex flex-col overflow-hidden border-b border-black/15 bg-white pb-5 ${className}`}>
       <Link href={generateRecipeLink(recipe)} className="flex min-w-0 flex-1 flex-col">
         <div className="relative aspect-[4/3] overflow-hidden rounded-naya bg-naya-cream">
-          {getRecipeImage(recipe) && <OptimizedImage src={getRecipeImage(recipe)!} alt={recipe.title} fill priority={priority} loading={priority ? "eager" : "lazy"} quality={90} sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />}
+          {getRecipeImage(recipe) ? (
+            <OptimizedImage src={getRecipeImage(recipe)!} alt={recipe.title} fill priority={priority} loading={priority ? "eager" : "lazy"} quality={90} sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />
+          ) : (
+            <div className="flex h-full items-center justify-center bg-naya-cream px-6 text-center text-sm font-medium uppercase tracking-[0.16em] text-naya-green/60">
+              Image à ajouter
+            </div>
+          )}
         </div>
         <div className="flex min-w-0 flex-1 flex-col pt-4">
           <p className="text-xs uppercase tracking-[0.18em] text-black/50">{recipe.country || "Afrique"}</p>
