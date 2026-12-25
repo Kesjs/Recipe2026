@@ -6,10 +6,12 @@ import Link from "next/link";
 import Image from "next/image";
 import OptimizedImage from "@/components/OptimizedImage";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { calculatePerServing, DEFAULT_SERVINGS } from "@/lib/nutrition";
 import { Recipe, RecipeIngredient } from "@/lib/types";
 import RecipeCoverage from "@/components/RecipeCoverage";
 import CookingMode from "@/components/CookingMode";
+import { getRecipeImage } from "@/lib/recipe-image";
 
 interface RecipeDetailClientProps {
   initialRecipe: Recipe;
@@ -132,7 +134,7 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
   }
 
   return (
-    <div className="bg-naya-cream font-sans text-naya-text min-h-screen">
+    <div className="bg-white font-sans text-black min-h-screen">
       <Navbar />
 
       {/* Mode Cuisine — plein écran */}
@@ -144,18 +146,18 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
         />
       )}
       <main id="main-content">
-        <header className="bg-naya-green pb-8 pt-32">
-          {recipe.image_url && (
-            <div className="relative mx-auto aspect-[4/3] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-naya shadow-xl">
-              <OptimizedImage src={recipe.image_url} alt={recipe.title} fill priority loading="eager" quality={90} sizes="(max-width: 640px) 100vw, 576px" className="object-cover" />
+        <header className="border-b border-black/10 bg-white pb-10 pt-10 sm:pb-14 sm:pt-14">
+          {getRecipeImage(recipe) && (
+            <div className="relative mx-auto aspect-[16/9] w-[calc(100%-2rem)] max-w-6xl overflow-hidden rounded-naya">
+              <OptimizedImage src={getRecipeImage(recipe)!} alt={recipe.title} fill priority loading="eager" quality={90} sizes="(max-width: 640px) 100vw, 1152px" className="object-cover" />
             </div>
           )}
         <div className="mt-8 w-full">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-20">
-            <div className="bg-white p-6 sm:p-8 md:p-12 shadow-lg rounded-naya border-t-4 border-naya-terracotta">
+            <div className="bg-white p-6 sm:p-8 md:p-12 border-b border-black/15">
               {recipe.categories && (
                 <div className="flex flex-wrap gap-2 mb-4 sm:mb-6">
-                  <span className="px-3 py-1.5 bg-naya-green/10 text-naya-green text-[10px] sm:text-xs font-black tracking-[0.15em] uppercase rounded-full">
+                    <span className="px-3 py-1.5 bg-naya-cream text-naya-ochre text-[10px] sm:text-xs font-black tracking-[0.15em] uppercase rounded-full">
                     {recipe.categories.name}
                   </span>
                 </div>
@@ -163,7 +165,7 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
               
               <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 sm:gap-8">
                 <div className="flex-1">
-                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-naya-green tracking-tight leading-tight mb-4 sm:mb-6">
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-black tracking-tight leading-tight mb-4 sm:mb-6">
                     {recipe.title}
                   </h1>
                   <div className="flex flex-wrap gap-6 sm:gap-8 md:gap-12 border-t border-naya-green/10 pt-4 sm:pt-6">
@@ -191,7 +193,7 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
                 <button 
                   onClick={() => setCookingMode(true)}
                   disabled={instructions.length === 0}
-                  className="bg-naya-terracotta hover:bg-naya-terracotta/90 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-naya font-black tracking-[0.1em] uppercase text-sm sm:text-base transition-all shadow-lg hover:shadow-naya-terracotta/30 flex items-center gap-2 sm:gap-3 group disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
+                  className="bg-black hover:bg-naya-ochre text-white px-6 sm:px-8 py-3 sm:py-4 rounded-naya font-semibold transition-all flex items-center gap-2 sm:gap-3 group disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
                   aria-label="Commencer la préparation de cette recette"
                 >
                   Lancer la recette
@@ -203,19 +205,19 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
         </div>
       </header>
 
-      <div className="h-[100px] sm:h-[120px]" />
+      <div className="h-10 sm:h-16" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
         <div className="flex flex-col lg:flex-row gap-8 sm:gap-12 lg:gap-16">
           {/* Left Column: Ingredients and Prep */}
           <section className="lg:w-[60%]">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-4 pb-4 sm:pb-6 border-b-2 border-naya-green">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-4 pb-4 sm:pb-6 border-b border-black">
               <div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-naya-green mb-2">Ingrédients</h2>
                 <p className="text-sm sm:text-base text-naya-text/70 font-medium">Ajustez les quantités selon vos convives.</p>
               </div>
               
-              <div className="flex items-center gap-3 sm:gap-4 bg-white p-2 rounded-naya shadow-sm border border-naya-green/10">
+              <div className="flex items-center gap-3 sm:gap-4 bg-white p-2 rounded-naya border border-black/15">
                 <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-naya-text/60 pl-3 sm:pl-4">Portions</span>
                 <div className="flex items-center gap-1 sm:gap-2">
                   <button 
@@ -259,7 +261,7 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
               )}
             </div>
 
-            <div className="pb-4 sm:pb-6 border-b-2 border-naya-green mb-6 sm:mb-8">
+            <div className="pb-4 sm:pb-6 border-b border-black mb-6 sm:mb-8">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-naya-green">Préparation</h2>
             </div>
             <ol className="space-y-6 sm:space-y-8">
@@ -336,7 +338,7 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
             )}
 
             {/* Immersive Studio */}
-            <div className="bg-naya-green p-6 sm:p-8 rounded-naya shadow-xl relative overflow-hidden">
+              <div className="bg-black p-6 sm:p-8 rounded-naya relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-naya-terracotta/20 to-transparent" />
               
               <div className="relative z-10 flex flex-col items-center text-center">
@@ -348,7 +350,7 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
                 <button 
                   onClick={() => setCookingMode(true)}
                   disabled={instructions.length === 0}
-                  className="w-full bg-naya-terracotta hover:bg-naya-terracotta/90 text-white font-black py-3 sm:py-4 px-6 sm:px-8 rounded-naya transition-all uppercase tracking-[0.1em] text-[10px] sm:text-xs flex items-center justify-center gap-2 sm:gap-3 shadow-lg hover:shadow-naya-terracotta/20 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
+                    className="w-full bg-white hover:bg-naya-ochre hover:text-white text-black font-semibold py-3 sm:py-4 px-6 sm:px-8 rounded-naya transition-all flex items-center justify-center gap-2 sm:gap-3 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
                   aria-label="Démarrer le mode cuisine étape par étape"
                 >
                   Démarrer le mode cuisine
@@ -359,6 +361,7 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
         </div>
       </div>
       </main>
+      <Footer />
     </div>
   );
 }
