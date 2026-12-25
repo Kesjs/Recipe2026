@@ -123,7 +123,7 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
           {leadRecipe && (
             <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-6 mb-6">
               <Link href={`/recettes/${leadRecipe.id}`} className="group relative min-h-[420px] overflow-hidden rounded-naya bg-black text-white">
-                <Image src={leadRecipe.image_url!} alt={leadRecipe.title} fill priority unoptimized sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                <Image src={getRecipeImage(leadRecipe)!} alt={leadRecipe.title} fill priority unoptimized sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                   <p className="mb-3 text-xs uppercase tracking-[0.2em] text-white/70">À découvrir</p>

@@ -29,6 +29,32 @@ export default function NutritionPage() {
           </p>
         </section>
 
+        <section className="mb-12 grid gap-6 md:grid-cols-2">
+          <div className="rounded-naya bg-black p-7 text-white">
+            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-white/60">Exemple simple</p>
+            <h2 className="font-serif text-2xl font-bold">Un plat pour quatre personnes</h2>
+            <p className="mt-4 leading-relaxed text-white/75">
+              Si une recette contient 800 g de riz à 130 kcal pour 100 g, elle apporte 1 040 kcal au total. Divisée en 4 portions, elle apporte 260 kcal de riz par portion.
+            </p>
+          </div>
+          <div className="rounded-naya border border-black/15 bg-naya-cream p-7">
+            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-naya-ochre">Pourquoi c&apos;est utile</p>
+            <h2 className="font-serif text-2xl font-bold text-black">Comparer sans deviner</h2>
+            <p className="mt-4 leading-relaxed text-black/70">
+              Sur une fiche recette, ces chiffres permettent de comparer deux plats, d&apos;adapter les quantités et de comprendre ce que représente une portion, sans prétendre remplacer un avis médical.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-12 max-w-3xl border-y border-black/15 py-8">
+          <h2 className="font-serif text-2xl font-bold text-black">Comment lire une fiche recette</h2>
+          <ol className="mt-5 space-y-3 text-black/70">
+            <li><strong className="text-black">1.</strong> Regardez les calories par portion, et non seulement le total de la recette.</li>
+            <li><strong className="text-black">2.</strong> Comparez les protéines, glucides et lipides selon le plat choisi.</li>
+            <li><strong className="text-black">3.</strong> Tenez compte des limites : cuisson, huile absorbée, variété de l&apos;aliment et quantité réelle servie.</li>
+          </ol>
+        </section>
+
         {/* Dictionnaire des aliments */}
         <FoodDictionary searchTerm={search} setSearchTerm={setSearch} />
       </main>
