@@ -9,6 +9,7 @@ import type { Recipe } from "@/lib/types";
 import FAQ from "@/components/nutrition/FAQ";
 
 export default function HomePageClient({ initialRecipes }: { initialRecipes: Recipe[] }) {
+  const heroImage = "https://images.unsplash.com/photo-1665334217407-6688e6941a47?auto=format&fit=crop&fm=jpg&q=85&w=1400";
   const withImage = initialRecipes.filter((r) => r.image_url);
   const featured = withImage.slice(0, 7);
   const leadRecipe = featured[0];
@@ -36,16 +37,18 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
               </div>
             </div>
             <div className="block">
-              {featured[0] && (
+              <div className="relative">
                 <Image
-                  src={featured[0].image_url!}
-                  alt={featured[0].title}
+                  src={heroImage}
+                  alt="Plat ouest-africain servi avec du riz et des accompagnements"
                   width={600}
                   height={600}
                   unoptimized
-                  className="rounded-naya shadow-2xl object-cover aspect-square"
+                  priority
+                  className="rounded-naya shadow-2xl object-cover aspect-[4/3] md:aspect-square"
                 />
-              )}
+                <p className="absolute bottom-3 right-3 rounded bg-black/65 px-2 py-1 text-[10px] text-white/80">Photo : Keesha&apos;s Kitchen / Unsplash</p>
+              </div>
             </div>
           </div>
         </div>
