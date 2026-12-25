@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import PageHeader from "@/components/ui/PageHeader";
+import Shell from "@/components/Shell";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import RecipeCard from "@/components/RecipeCard";
@@ -60,33 +58,20 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-naya-cream">
-        <Navbar />
+      <Shell title="Tableau de bord">
         <div className="flex items-center justify-center min-h-[60vh]">
           <p className="text-naya-text/60">Chargement...</p>
         </div>
-      </div>
+      </Shell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-naya-cream">
-      <Navbar />
-
-      <PageHeader
-        title="Tableau de bord"
-        description={`Bienvenue ${user?.user_metadata?.name || user?.email}`}
-        action={
-          <Link href="/recettes/creer">
-            <Button variant="primary">
-              <Plus className="w-4 h-4 mr-2" />
-              Créer une recette
-            </Button>
-          </Link>
-        }
-      />
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <Shell title="Vue d’ensemble" actions={<Link href="/recettes/creer"><Button variant="primary"><Plus className="w-4 h-4 mr-2" />Créer une recette</Button></Link>}>
+      <div className="mb-8">
+        <p className="text-sm text-black/60">Bienvenue {user?.user_metadata?.name || user?.email}</p>
+      </div>
+      <main className="space-y-10">
         {/* Statistiques */}
         <div className="grid md:grid-cols-2 gap-6">
           <Card className="p-6">
@@ -182,8 +167,6 @@ export default function DashboardPage() {
           )}
         </section>
       </main>
-
-      <Footer />
-    </div>
+    </Shell>
   );
 }
