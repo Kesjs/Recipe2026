@@ -81,16 +81,16 @@ export default function RecipeCard({
 
   return (
     <article className={`group relative flex flex-col overflow-hidden border-b border-black/15 bg-white pb-5 ${className}`}>
-      <Link href={generateRecipeLink(recipe)} className="flex flex-1 flex-col">
+      <Link href={generateRecipeLink(recipe)} className="flex min-w-0 flex-1 flex-col">
         <div className="relative aspect-[4/3] overflow-hidden rounded-naya bg-naya-cream">
           {getRecipeImage(recipe) && <OptimizedImage src={getRecipeImage(recipe)!} alt={recipe.title} fill priority={priority} loading={priority ? "eager" : "lazy"} quality={90} sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />}
         </div>
-        <div className="flex flex-1 flex-col pt-4">
+        <div className="flex min-w-0 flex-1 flex-col pt-4">
           <p className="text-xs uppercase tracking-[0.18em] text-black/50">{recipe.country || "Afrique"}</p>
-          <h3 className="mt-2 font-serif text-2xl leading-tight text-black group-hover:text-naya-ochre">{recipe.title}</h3>
-          <p className="mt-2 flex justify-between text-sm text-black/60">
+          <h3 className="mt-2 break-words font-serif text-2xl leading-tight text-black group-hover:text-naya-ochre">{recipe.title}</h3>
+          <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm text-black/60">
             <span>{recipe.prep_time} min</span>
-            {nutrition && <strong className="font-medium text-black">{nutrition.calories} kcal / portion</strong>}
+            {nutrition && <strong className="min-w-0 text-right font-medium text-black">{nutrition.calories} kcal / portion</strong>}
           </p>
         </div>
       </Link>
