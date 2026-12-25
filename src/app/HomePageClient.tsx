@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
-import RecipeCard from "@/components/RecipeCard";
 import Footer from "@/components/Footer";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -11,7 +10,9 @@ import FAQ from "@/components/nutrition/FAQ";
 
 export default function HomePageClient({ initialRecipes }: { initialRecipes: Recipe[] }) {
   const withImage = initialRecipes.filter((r) => r.image_url);
-  const featured = withImage.slice(0, 6);
+  const featured = withImage.slice(0, 7);
+  const leadRecipe = featured[0];
+  const secondaryRecipes = featured.slice(1, 7);
 
   return (
     <div className="min-h-screen bg-white">
@@ -103,7 +104,7 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
 
         {/* Recettes à découvrir */}
         <section className="mb-16">
-          <div className="flex justify-between items-end mb-8">
+          <div className="flex flex-wrap justify-between items-end gap-4 mb-8 border-b border-black/15 pb-5">
             <div>
               <h2 className="font-serif text-3xl font-bold text-naya-text">
                 Recettes béninoises
@@ -117,11 +118,30 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
             </Link>
           </div>
           
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featured.map((recipe) => (
-              <RecipeCard key={recipe.id} recipe={recipe} />
-            ))}
-          </div>
+          {leadRecipe && (
+            <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-6 mb-6">
+              <Link href={`/recettes/${leadRecipe.id}`} className="group relative min-h-[420px] overflow-hidden rounded-naya bg-black text-white">
+                <Image src={leadRecipe.image_url!} alt={leadRecipe.title} fill priority sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                  <p className="mb-3 text-xs uppercase tracking-[0.2em] text-white/70">À découvrir</p>
+                  <h3 className="max-w-xl font-serif text-3xl md:text-4xl font-bold">{leadRecipe.title}</h3>
+                  <p className="mt-3 text-sm text-white/80">{leadRecipe.country || "Afrique"} · {leadRecipe.prep_time} min · {leadRecipe.servings || 1} portion{(leadRecipe.servings || 1) > 1 ? "s" : ""}</p>
+                </div>
+              </Link>
+              <div className="grid grid-cols-2 gap-4">
+                {secondaryRecipes.slice(0, 4).map((recipe) => (
+                  <Link key={recipe.id} href={`/recettes/${recipe.id}`} className="group border-b border-black/15 pb-3">
+                    <div className="relative aspect-square overflow-hidden rounded-naya bg-naya-cream">
+                      <Image src={recipe.image_url!} alt={recipe.title} fill sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover transition duration-500 group-hover:scale-105" />
+                    </div>
+                    <p className="mt-3 text-xs uppercase tracking-[0.12em] text-black/50">{recipe.country || "Afrique"}</p>
+                    <h3 className="mt-1 font-serif text-lg leading-tight text-black group-hover:text-naya-ochre">{recipe.title}</h3>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Comment ça marche */}
