@@ -8,6 +8,7 @@ import { Recipe } from "@/lib/types";
 import { calculatePerServing } from "@/lib/nutrition";
 import { generateRecipeLink } from "@/lib/recipe-links";
 import { useState, useEffect } from "react";
+import { getRecipeImage } from "@/lib/recipe-image";
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -81,7 +82,7 @@ export default function RecipeCard({
     <article className={`group relative flex flex-col overflow-hidden rounded-naya border border-gray-200 bg-white transition hover:shadow-lg ${className}`}>
       <Link href={generateRecipeLink(recipe)} className="flex flex-1 flex-col">
         <div className="relative aspect-[4/3] bg-naya-cream">
-          {recipe.image_url && <OptimizedImage src={recipe.image_url} alt={recipe.title} fill priority={priority} loading={priority ? "eager" : "lazy"} quality={90} sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />}
+          {getRecipeImage(recipe) && <OptimizedImage src={getRecipeImage(recipe)!} alt={recipe.title} fill priority={priority} loading={priority ? "eager" : "lazy"} quality={90} sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />}
           {difficulty && <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-naya-text">{difficulty}</span>}
         </div>
         <div className="flex flex-1 flex-col p-4">

@@ -7,10 +7,11 @@ import Card from "@/components/ui/Card";
 import { Heart, TrendingUp, Users, Award } from "lucide-react";
 import type { Recipe } from "@/lib/types";
 import FAQ from "@/components/nutrition/FAQ";
+import { getRecipeImage } from "@/lib/recipe-image";
 
 export default function HomePageClient({ initialRecipes }: { initialRecipes: Recipe[] }) {
   const heroImage = "https://images.unsplash.com/photo-1665334217407-6688e6941a47?auto=format&fit=crop&fm=jpg&q=85&w=1400";
-  const withImage = initialRecipes.filter((r) => r.image_url);
+  const withImage = initialRecipes.filter((r) => getRecipeImage(r));
   const featured = withImage.slice(0, 7);
   const leadRecipe = featured[0];
   const secondaryRecipes = featured.slice(1, 7);
@@ -47,7 +48,6 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
                   priority
                   className="rounded-naya shadow-2xl object-cover aspect-[4/3] md:aspect-square"
                 />
-                <p className="absolute bottom-3 right-3 rounded bg-black/65 px-2 py-1 text-[10px] text-white/80">Photo : Keesha&apos;s Kitchen / Unsplash</p>
               </div>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
                 {secondaryRecipes.slice(0, 4).map((recipe) => (
                   <Link key={recipe.id} href={`/recettes/${recipe.id}`} className="group border-b border-black/15 pb-3">
                     <div className="relative aspect-square overflow-hidden rounded-naya bg-naya-cream">
-                      <Image src={recipe.image_url!} alt={recipe.title} fill unoptimized sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover transition duration-500 group-hover:scale-105" />
+                      <Image src={getRecipeImage(recipe)!} alt={recipe.title} fill unoptimized sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover transition duration-500 group-hover:scale-105" />
                     </div>
                     <p className="mt-3 text-xs uppercase tracking-[0.12em] text-black/50">{recipe.country || "Afrique"}</p>
                     <h3 className="mt-1 font-serif text-lg leading-tight text-black group-hover:text-naya-ochre">{recipe.title}</h3>
