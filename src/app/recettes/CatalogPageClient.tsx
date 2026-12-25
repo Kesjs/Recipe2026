@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Search, SlidersHorizontal } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import RecipeCard from "@/components/RecipeCard";
 import Footer from "@/components/Footer";
@@ -14,33 +14,40 @@ interface CatalogPageClientProps {
 
 export default function CatalogPageClient({ initialRecipes }: CatalogPageClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
+  const [country, setCountry] = useState("Tous les pays");
+  const countries = Array.from(new Set(initialRecipes.map((r) => r.country).filter(Boolean))) as string[];
 
   const filteredRecipes = initialRecipes.filter((recipe) =>
-    recipe.title.toLowerCase().includes(searchQuery.toLowerCase())
+    recipe.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
+    (country === "Tous les pays" || recipe.country === country)
   );
 
   return (
-    <div className="min-h-screen bg-naya-cream">
+    <div className="min-h-screen bg-white">
       <Navbar />
       
-      <PageHeader
-        title="Catalogue de recettes"
-        description="Découvrez toutes les recettes béninoises disponibles"
-      />
+      <header className="border-b border-black/10 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <p className="mb-4 text-xs uppercase tracking-[0.24em] text-naya-ochre">Le catalogue Naya</p>
+          <h1 className="max-w-3xl font-serif text-5xl font-bold leading-tight text-black md:text-6xl">Des recettes africaines à raconter et à goûter.</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-black/65">Explorez les plats, leurs origines et leurs valeurs nutritionnelles par portion.</p>
+        </div>
+      </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Barre de recherche */}
-        <div className="mb-8">
-          <div className="relative max-w-md">
+        <div className="mb-10 flex flex-col gap-3 border-b border-black/10 pb-6 md:flex-row md:items-center">
+          <div className="relative max-w-xl flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-naya-text/40" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher une recette..."
-              className="w-full pl-12 pr-4 py-3 bg-white border border-gray-300 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-green"
+              className="w-full rounded-naya border border-black/20 bg-white py-3 pl-12 pr-4 text-black focus:border-black focus:outline-none"
             />
           </div>
+          <label className="flex items-center gap-2 text-sm text-black/60"><SlidersHorizontal className="h-4 w-4" /><span className="sr-only">Pays</span><select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-naya border border-black/20 bg-white px-3 py-3 text-black"><option>Tous les pays</option>{countries.map((item) => <option key={item}>{item}</option>)}</select></label>
         </div>
 
         {/* Résultats */}
@@ -50,7 +57,7 @@ export default function CatalogPageClient({ initialRecipes }: CatalogPageClientP
           </div>
         ) : (
           <>
-            <p className="text-sm text-naya-text/60 mb-6">
+            <p className="mb-6 text-sm text-black/55">
               {filteredRecipes.length} recette{filteredRecipes.length > 1 ? "s" : ""} trouvée{filteredRecipes.length > 1 ? "s" : ""}
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
