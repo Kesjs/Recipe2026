@@ -7,7 +7,7 @@ import Shell from "@/components/Shell";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import RecipeCard from "@/components/RecipeCard";
-import { BookOpen, Heart, TrendingUp, Plus } from "lucide-react";
+import { BookOpen, Heart } from "lucide-react";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -103,13 +103,6 @@ export default function DashboardPage() {
           </Card>
 
         </div>
-
-        {/* Profil nutritionnel */}
-        <Card className="p-6 bg-black text-white">
-          <h2 className="font-serif text-2xl font-bold mb-2">Votre espace de recettes</h2>
-          <p className="text-white/80 mb-4">Retrouvez vos créations et vos favoris au même endroit.</p>
-          <Link href="/recettes"><Button variant="secondary">Explorer le catalogue</Button></Link>
-        </Card>
 
         {/* Mes recettes */}
         <section>
