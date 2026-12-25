@@ -1,71 +1,33 @@
 "use client";
 
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/ui/PageHeader";
-import Card from "@/components/ui/Card";
-import Button from "@/components/ui/Button";
 import FoodDictionary from "@/components/nutrition/FoodDictionary";
 import { useState } from "react";
-import { useNutritionProfile } from "@/hooks/useNutritionProfile";
 
 export default function NutritionPage() {
-  const { dailyNeeds, loading } = useNutritionProfile();
   const [search, setSearch] = useState("");
 
   return (
-    <div className="min-h-screen bg-naya-cream">
+    <div className="min-h-screen bg-white">
       <Navbar />
       
       <PageHeader
-        title="Nutrition"
-        description="Calculez vos besoins quotidiens et composez des repas équilibrés"
+        title="Comment nous calculons"
+        description="Comprendre les valeurs nutritionnelles affichées pour chaque recette"
       />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Besoins quotidiens */}
-        <Card className="p-6 mb-8">
-          <h2 className="text-2xl font-serif font-bold text-naya-text mb-4">
-            Vos besoins quotidiens
-          </h2>
-          
-          {loading ? (
-            <p className="text-naya-text/60">Chargement...</p>
-          ) : dailyNeeds ? (
-            <>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
-                {[
-                  { label: "Calories", value: `${dailyNeeds.calories} kcal`, color: "text-naya-green" },
-                  { label: "Protéines", value: `${dailyNeeds.proteins} g`, color: "text-blue-600" },
-                  { label: "Glucides", value: `${dailyNeeds.carbs} g`, color: "text-amber-600" },
-                  { label: "Lipides", value: `${dailyNeeds.lipids} g`, color: "text-purple-600" },
-                ].map(({ label, value, color }) => (
-                  <div key={label}>
-                    <p className="text-sm text-naya-text/60 mb-1">{label}</p>
-                    <p className={`text-2xl font-serif font-bold ${color}`}>{value}</p>
-                  </div>
-                ))}
-              </div>
-              <Link href="/assiette">
-                <Button variant="primary">Composer mon assiette</Button>
-              </Link>
-            </>
-          ) : (
-            <div>
-              <p className="text-naya-text/70 mb-4">
-                Renseignez votre profil pour calculer vos besoins personnalisés.
-              </p>
-              <Link href="/profil">
-                <Button variant="secondary">Créer mon profil</Button>
-              </Link>
-            </div>
-          )}
-
-          <p className="text-sm text-naya-text/50 mt-6">
-            Besoins estimés avec la formule de Mifflin-St Jeor. Cette estimation ne remplace pas un avis médical.
+        <section className="mb-10 max-w-3xl">
+          <h2 className="text-2xl font-serif font-bold text-black mb-4">Calcul par portion</h2>
+          <p className="text-black/70 leading-relaxed">
+            Pour chaque recette, nous additionnons les apports de ses ingrédients puis nous divisons le total par le nombre de portions. Les calories, protéines, glucides et lipides sont indiqués par portion, avec un arrondi lisible.
           </p>
-        </Card>
+          <p className="text-black/70 leading-relaxed mt-4">
+            Ces valeurs sont des estimations fondées sur les données de composition retenues pour chaque aliment. Elles peuvent varier selon la variété, la cuisson, les pertes d&apos;eau et la quantité d&apos;huile réellement absorbée.
+          </p>
+        </section>
 
         {/* Dictionnaire des aliments */}
         <FoodDictionary searchTerm={search} setSearchTerm={setSearch} />

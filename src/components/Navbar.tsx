@@ -55,7 +55,6 @@ export default function Navbar() {
   const navLinks = [
     { name: "Accueil", href: "/" },
     { name: "Recettes", href: "/recettes" },
-    { name: "Mon assiette", href: "/assiette" },
     { name: "Nutrition", href: "/nutrition" },
   ];
 
@@ -79,8 +78,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
                   isActive(link.href)
-                    ? "text-naya-green"
-                    : "text-naya-text/70 hover:text-naya-green"
+                    ? "text-naya-ochre underline underline-offset-8"
+                    : "text-black hover:text-naya-ochre"
                 }`}
               >
                 {link.name}
@@ -132,7 +131,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/auth"
-                className="px-4 py-2 bg-naya-green text-white text-sm font-medium rounded-naya hover:opacity-90"
+                    className="px-4 py-2 bg-black text-white text-sm font-medium rounded-naya hover:bg-naya-ochre"
               >
                 Se connecter
               </Link>
@@ -161,8 +160,8 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`block px-3 py-2 rounded-naya text-sm font-medium ${
                   isActive(link.href)
-                    ? "bg-naya-cream text-naya-green"
-                    : "text-naya-text/70 hover:bg-naya-cream"
+                    ? "bg-naya-cream text-naya-ochre"
+                    : "text-black hover:bg-naya-cream"
                 }`}
               >
                 {link.name}
@@ -202,7 +201,7 @@ export default function Navbar() {
                 <Link
                   href="/auth"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-3 py-2 bg-naya-green text-white text-sm font-medium rounded-naya text-center"
+                  className="block px-3 py-2 bg-black text-white text-sm font-medium rounded-naya text-center"
                 >
                   Se connecter
                 </Link>

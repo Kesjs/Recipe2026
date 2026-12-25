@@ -19,6 +19,7 @@ const config: Config = {
           terracotta: '#b4471f',  // Terre cuite (actions uniquement)
           cream: '#f6f1e7',       // Crème (fond)
           text: '#1f2a1f',        // Texte principal
+          ochre: '#a16207',       // Accent unique
         },
         // Conservé pour compatibilité existante
         zinc: {

@@ -13,30 +13,27 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
   const featured = withImage.slice(0, 6);
 
   return (
-    <div className="min-h-screen bg-naya-cream">
+    <div className="min-h-screen bg-white">
       <Navbar />
       
       {/* Hero Section */}
-      <section className="bg-naya-green text-white">
+      <section className="bg-white text-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="font-serif text-4xl md:text-6xl font-bold leading-tight">
-                Mangez mieux, vivez mieux
+                La cuisine africaine, racontée et partagée
               </h1>
-              <p className="mt-6 text-lg text-white/90">
-                Découvrez les recettes béninoises, composez votre assiette et calculez sa valeur nutritionnelle en temps réel.
+              <p className="mt-6 text-lg text-black/70">
+                Découvrez des recettes africaines, leur histoire et leurs apports nutritionnels par portion.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/assiette">
-                  <Button variant="primary">Composer mon assiette</Button>
-                </Link>
                 <Link href="/recettes">
-                  <Button variant="secondary">Voir les recettes</Button>
+                  <Button variant="primary">Découvrir les recettes</Button>
                 </Link>
               </div>
             </div>
-            <div className="hidden md:block">
+            <div className="block">
               {featured[0] && (
                 <Image
                   src={featured[0].image_url!}
@@ -52,14 +49,13 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
       </section>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Pourquoi Naya */}
         <section className="mb-16">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-naya-text mb-4">
-              Pourquoi Naya ?
+              Une cuisine à découvrir
             </h2>
             <p className="text-naya-text/70 max-w-2xl mx-auto">
-              La première plateforme qui combine recettes africaines authentiques et analyse nutritionnelle personnalisée.
+              Naya Cuisine rassemble des recettes africaines et explique simplement leur composition nutritionnelle.
             </p>
           </div>
           
@@ -72,7 +68,7 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
                 Recettes authentiques
               </h3>
               <p className="text-naya-text/70">
-                Plus de 30 recettes béninoises traditionnelles avec leurs valeurs nutritionnelles détaillées.
+                Des recettes africaines sélectionnées et documentées.
               </p>
             </Card>
 
@@ -93,10 +89,10 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
                 <Users className="w-8 h-8 text-naya-green" />
               </div>
               <h3 className="font-serif text-xl font-bold text-naya-text mb-2">
-                Profil personnalisé
+                Une culture vivante
               </h3>
               <p className="text-naya-text/70">
-                Obtenez vos besoins nutritionnels quotidiens selon votre profil et vos objectifs.
+                Chaque plat est présenté avec son origine et son histoire lorsqu&apos;elle est documentée.
               </p>
             </Card>
           </div>
@@ -148,10 +144,10 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
                   2
                 </div>
                 <h3 className="font-serif text-xl font-bold text-naya-text mb-2">
-                  Composez votre assiette
+                  Comprenez le calcul
                 </h3>
                 <p className="text-naya-text/70">
-                  Ajoutez les portions que vous souhaitez manger. L&apos;analyse nutritionnelle se met à jour automatiquement.
+                  Les valeurs sont calculées à partir des quantités d&apos;ingrédients et du nombre de portions.
                 </p>
               </div>
               <div>
@@ -162,7 +158,7 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
                   Analysez la nutrition
                 </h3>
                 <p className="text-naya-text/70">
-                  Visualisez la répartition des macronutriments et comparez avec vos besoins quotidiens.
+                  Retrouvez les calories, protéines, glucides et lipides par portion.
                 </p>
               </div>
             </div>
@@ -171,10 +167,10 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
 
         {/* Statistiques */}
         <section className="mb-16">
-          <Card className="p-8 bg-gradient-to-br from-naya-green to-naya-green/90 text-white">
+          <Card className="p-8 bg-black text-white">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
-                <div className="font-serif text-4xl font-bold mb-2">30+</div>
+                <div className="font-serif text-4xl font-bold mb-2">28</div>
                 <div className="text-white/80 text-sm">Recettes</div>
               </div>
               <div>
@@ -200,12 +196,12 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
               <Award className="w-8 h-8 text-white" />
             </div>
             <h2 className="font-serif text-3xl font-bold text-naya-text mb-4">
-              Prêt à composer votre première assiette ?
+              Une recette vous attend
             </h2>
             <p className="text-naya-text/70 mb-6 max-w-xl mx-auto">
-              Découvrez ce que contient vraiment votre repas et atteignez vos objectifs nutritionnels.
+              Explorez le catalogue et découvrez les saveurs africaines.
             </p>
-            <Link href="/assiette">
+            <Link href="/recettes">
               <Button variant="primary" className="text-lg px-8 py-4">
                 Commencer maintenant
               </Button>

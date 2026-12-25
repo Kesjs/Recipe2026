@@ -19,7 +19,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-naya-green text-white/70 py-16 px-6 border-t border-white/10">
+    <footer className="bg-black text-white/70 py-16 px-6 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div>
@@ -36,7 +36,6 @@ export default function Footer() {
             <h4 className="text-white font-bold mb-4 text-sm">Navigation</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/recettes" className="hover:text-white transition-colors">Recettes</Link></li>
-              <li><Link href="/assiette" className="hover:text-white transition-colors">Mon assiette</Link></li>
               <li><Link href="/nutrition" className="hover:text-white transition-colors">Nutrition</Link></li>
             </ul>
           </div>

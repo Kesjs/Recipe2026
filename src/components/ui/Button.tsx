@@ -15,9 +15,9 @@ export default function Button({
     "px-6 py-3 rounded-naya font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variants = {
-    primary: "bg-naya-terracotta text-white hover:opacity-90",
-    secondary: "bg-naya-green text-white hover:opacity-90",
-    text: "text-naya-green hover:underline",
+    primary: "bg-black text-white hover:bg-naya-ochre",
+    secondary: "bg-white text-black border border-black hover:bg-black hover:text-white",
+    text: "text-black hover:text-naya-ochre hover:underline",
   };
 
   return (
