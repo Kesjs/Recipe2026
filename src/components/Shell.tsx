@@ -2,11 +2,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Utensils, PlusCircle, User, BookOpen, ShieldCheck, LogOut, PanelLeftClose, PanelLeftOpen, Menu, X } from "lucide-react";
+import { LayoutDashboard, PlusCircle, User, BookOpen, ShieldCheck, LogOut, PanelLeftClose, PanelLeftOpen, Menu, X } from "lucide-react";
 
 const NAV = [
   { href: "/dashboard", label: "Vue d’ensemble", Icon: LayoutDashboard },
-  { href: "/assiette", label: "Mon assiette", Icon: Utensils },
   { href: "/recettes/creer", label: "Créer une recette", Icon: PlusCircle },
   { href: "/profil", label: "Profil nutritionnel", Icon: User },
   { href: "/recettes", label: "Catalogue", Icon: BookOpen },

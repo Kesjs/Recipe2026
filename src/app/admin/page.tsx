@@ -1,11 +1,13 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Shell from "@/components/Shell";
 
 const FIELDS = [["name", "Nom"], ["calories_per_100g", "kcal / 100 g"], ["proteins", "Protéines"], ["carbs", "Glucides"], ["lipids", "Lipides"]] as const;
 const EMPTY: Record<string, string> = { id: "", name: "", calories_per_100g: "", proteins: "", carbs: "", lipids: "" };
 
 export default function Admin() {
+  const router = useRouter();
   const [foods, setFoods] = useState<any[]>([]);
   const [recipes, setRecipes] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
@@ -26,7 +28,18 @@ export default function Admin() {
     const c = await supabase.from("categories").select("id,name,title").order("title");
     setCategories(c.data ?? []);
   }, []);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    (async () => {
+      const { supabase } = await import("@/lib/supabase");
+      if (!supabase) return router.push("/auth");
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || (await supabase.rpc("is_admin")).data !== true) {
+        router.push("/dashboard");
+        return;
+      }
+      load();
+    })();
+  }, [load, router]);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();

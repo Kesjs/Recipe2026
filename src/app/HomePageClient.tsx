@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import { Heart, TrendingUp, Users, Award } from "lucide-react";
 import type { Recipe } from "@/lib/types";
+import FAQ from "@/components/nutrition/FAQ";
 
 export default function HomePageClient({ initialRecipes }: { initialRecipes: Recipe[] }) {
   const withImage = initialRecipes.filter((r) => r.image_url);
@@ -97,6 +98,8 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
             </Card>
           </div>
         </section>
+
+        <FAQ />
 
         {/* Recettes à découvrir */}
         <section className="mb-16">
