@@ -1,8 +1,11 @@
 "use client";
+
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SuggestedDishes from "@/components/nutrition/SuggestedDishes";
+import PageHeader from "@/components/ui/PageHeader";
+import Card from "@/components/ui/Card";
+import Button from "@/components/ui/Button";
 import FoodDictionary from "@/components/nutrition/FoodDictionary";
 import { useState } from "react";
 import { useNutritionProfile } from "@/hooks/useNutritionProfile";
@@ -10,25 +13,64 @@ import { useNutritionProfile } from "@/hooks/useNutritionProfile";
 export default function NutritionPage() {
   const { dailyNeeds, loading } = useNutritionProfile();
   const [search, setSearch] = useState("");
+
   return (
-    <div className="min-h-screen bg-[#f6f1e7] text-[#1f2a1f]">
+    <div className="min-h-screen bg-naya-cream">
       <Navbar />
-      <main className="mx-auto max-w-6xl px-5 pt-28 pb-16">
-        <h1 className="font-serif text-4xl md:text-6xl">Vos besoins, vos plats</h1>
-        <section className="mt-10 bg-[#173a2a] p-7 text-[#f6f1e7]">
-          {loading ? <p>Chargement…</p> : dailyNeeds ? (
-            <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
-              {[["Calories", `${dailyNeeds.calories} kcal`], ["Protéines", `${dailyNeeds.proteins} g`], ["Glucides", `${dailyNeeds.carbs} g`], ["Lipides", `${dailyNeeds.lipids} g`]].map(([l, v]) => (
-                <div key={l}><dt className="text-sm">{l} par jour</dt><dd className="font-serif text-3xl">{v}</dd></div>
-              ))}
-            </dl>
-          ) : <p><Link href="/profil" className="underline">Renseignez votre profil</Link> pour calculer vos besoins (compte nécessaire).</p>}
-          <Link href="/assiette" className="mt-6 inline-block bg-[#b4471f] px-5 py-3 font-semibold text-white">Composer mon assiette</Link>
-        </section>
-        <p className="mt-6 max-w-2xl text-[#56604f]">Besoins estimés avec la formule de Mifflin-St Jeor, selon votre activité et votre objectif. Cette estimation ne remplace pas un avis médical.</p>
-        <SuggestedDishes daily={dailyNeeds?.calories} />
-        <div className="mt-12"><FoodDictionary searchTerm={search} setSearchTerm={setSearch} /></div>
+      
+      <PageHeader
+        title="Nutrition"
+        description="Calculez vos besoins quotidiens et composez des repas équilibrés"
+      />
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Besoins quotidiens */}
+        <Card className="p-6 mb-8">
+          <h2 className="text-2xl font-serif font-bold text-naya-text mb-4">
+            Vos besoins quotidiens
+          </h2>
+          
+          {loading ? (
+            <p className="text-naya-text/60">Chargement...</p>
+          ) : dailyNeeds ? (
+            <>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+                {[
+                  { label: "Calories", value: `${dailyNeeds.calories} kcal`, color: "text-naya-green" },
+                  { label: "Protéines", value: `${dailyNeeds.proteins} g`, color: "text-blue-600" },
+                  { label: "Glucides", value: `${dailyNeeds.carbs} g`, color: "text-amber-600" },
+                  { label: "Lipides", value: `${dailyNeeds.lipids} g`, color: "text-purple-600" },
+                ].map(({ label, value, color }) => (
+                  <div key={label}>
+                    <p className="text-sm text-naya-text/60 mb-1">{label}</p>
+                    <p className={`text-2xl font-serif font-bold ${color}`}>{value}</p>
+                  </div>
+                ))}
+              </div>
+              <Link href="/assiette">
+                <Button variant="primary">Composer mon assiette</Button>
+              </Link>
+            </>
+          ) : (
+            <div>
+              <p className="text-naya-text/70 mb-4">
+                Renseignez votre profil pour calculer vos besoins personnalisés.
+              </p>
+              <Link href="/profil">
+                <Button variant="secondary">Créer mon profil</Button>
+              </Link>
+            </div>
+          )}
+
+          <p className="text-sm text-naya-text/50 mt-6">
+            Besoins estimés avec la formule de Mifflin-St Jeor. Cette estimation ne remplace pas un avis médical.
+          </p>
+        </Card>
+
+        {/* Dictionnaire des aliments */}
+        <FoodDictionary searchTerm={search} setSearchTerm={setSearch} />
       </main>
+
       <Footer />
     </div>
   );

@@ -1,50 +1,19 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { Search, Menu, X } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
-import Logo from "./navbar/Logo";
-import NavLinks from "./navbar/NavLinks";
-import MorphingSearchBar from "./navbar/MorphingSearchBar";
-import UserActions from "./navbar/UserActions";
 import Link from "next/link";
+import Image from "next/image";
+import { useRouter, usePathname } from "next/navigation";
+import { Menu, X, User } from "lucide-react";
+import { useState, useEffect } from "react";
 
-interface NavbarProps {
-  searchQuery?: string;
-  setSearchQuery?: (query: string) => void;
-}
-
-export default function Navbar({
-  searchQuery: externalSearchQuery = "",
-  setSearchQuery: externalSetSearchQuery,
-}: NavbarProps = {}) {
+export default function Navbar() {
   const router = useRouter();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isSearchExpanded, setIsSearchExpanded] = useState(false);
+  const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [internalSearchQuery, setInternalSearchQuery] = useState("");
   const [user, setUser] = useState<any>(null);
 
-  const tickingRef = useRef(false);
-
-  const searchQuery = externalSearchQuery || internalSearchQuery;
-  const setSearchQuery = externalSetSearchQuery || setInternalSearchQuery;
-
   useEffect(() => {
-    const handleScroll = () => {
-      if (tickingRef.current) return;
-      tickingRef.current = true;
-      window.requestAnimationFrame(() => {
-        setIsScrolled(window.scrollY > 60);
-        tickingRef.current = false;
-      });
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const timer = setTimeout(async () => {
+    const checkUser = async () => {
       try {
         const { supabase } = await import("@/lib/supabase");
         if (!supabase) return;
@@ -53,46 +22,14 @@ export default function Navbar({
       } catch (error) {
         console.error("Error checking auth:", error);
       }
-    }, 0);
-    return () => clearTimeout(timer);
+    };
+    checkUser();
   }, []);
 
-  // Bloquer le scroll body quand le menu mobile est ouvert
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => { document.body.style.overflow = ""; };
-  }, [isMobileMenuOpen]);
-
-  const handleLogoClick = () => {
-    setSearchQuery("");
-    setIsSearchExpanded(false);
-    setIsMobileMenuOpen(false);
-    router.push("/");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleCreateRecipe = async () => {
-    setIsMobileMenuOpen(false);
-    try {
-      const { supabase } = await import("@/lib/supabase");
-      if (!supabase) { router.push("/auth"); return; }
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user) router.push("/recettes/creer");
-      else router.push("/auth");
-    } catch (error) {
-      router.push("/auth");
-    }
-  };
-
   const handleLogout = async () => {
-    setIsMobileMenuOpen(false);
     try {
       const { supabase } = await import("@/lib/supabase");
-      if (!supabase) { setUser(null); router.push("/"); return; }
+      if (!supabase) return;
       await supabase.auth.signOut();
       setUser(null);
       router.push("/");
@@ -101,142 +38,115 @@ export default function Navbar({
     }
   };
 
-  const mobileLinks = [
-    { name: "Mon assiette", href: "/assiette" },
+  const navLinks = [
+    { name: "Accueil", href: "/" },
     { name: "Recettes", href: "/recettes" },
+    { name: "Mon assiette", href: "/assiette" },
     { name: "Nutrition", href: "/nutrition" },
-    { name: "Actualités", href: "/actualites" },
   ];
 
+  const isActive = (href: string) => pathname === href;
+
   return (
-    <>
-      <nav
-        className="fixed top-0 z-[100] w-full px-4 sm:px-6 py-4 sm:py-6 transition-all duration-300"
-        role="navigation"
-        aria-label="Navigation principale"
-      >
-        <div
-          className={`max-w-7xl mx-auto flex items-center justify-between glass rounded-[2rem] sm:rounded-[2.5rem] px-5 sm:px-10 shadow-xl shadow-zinc-200/20 ring-1 ring-white/20 transition-all ${
-            isScrolled ? "py-3" : "py-3 sm:py-4"
-          }`}
-        >
-          <Logo onLogoClick={handleLogoClick} />
+    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2">
+            <Image src="/logo.png" alt="Naya Cuisine" width={40} height={40} className="w-10 h-10" />
+            <span className="font-serif text-xl font-bold text-naya-green">Naya</span>
+          </Link>
 
-          {/* Nav links — desktop uniquement */}
-          <NavLinks isScrolled={isScrolled} isSearchExpanded={isSearchExpanded} />
-
-          {/* Actions droite */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            {/* Bouton search */}
-            {!isSearchExpanded && (
-              <button
-                onClick={() => setIsSearchExpanded(true)}
-                aria-label="Ouvrir la recherche"
-                aria-expanded={isSearchExpanded}
-                className="p-2.5 rounded-full hover:bg-emerald-50 text-zinc-600 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
+          {/* Nav links desktop */}
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`text-sm font-medium transition-colors ${
+                  isActive(link.href)
+                    ? "text-naya-green"
+                    : "text-naya-text/70 hover:text-naya-green"
+                }`}
               >
-                <Search className="w-5 h-5" aria-hidden="true" />
-              </button>
-            )}
-
-            {/* UserActions — desktop uniquement */}
-            <div className="hidden md:block">
-              <UserActions
-                user={user}
-                isScrolled={isScrolled}
-                isSearchExpanded={isSearchExpanded}
-                onLogout={handleLogout}
-                onCreateRecipe={handleCreateRecipe}
-              />
-            </div>
-
-            {/* Hamburger — mobile uniquement */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-              aria-expanded={isMobileMenuOpen}
-              className="md:hidden p-2.5 rounded-full hover:bg-emerald-50 text-zinc-700 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
-            >
-              {isMobileMenuOpen
-                ? <X className="w-5 h-5" aria-hidden="true" />
-                : <Menu className="w-5 h-5" aria-hidden="true" />
-              }
-            </button>
+                {link.name}
+              </Link>
+            ))}
           </div>
-        </div>
 
-        <MorphingSearchBar
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          isScrolled={isScrolled}
-          isSearchExpanded={isSearchExpanded}
-          setIsSearchExpanded={setIsSearchExpanded}
-        />
-      </nav>
-
-      {/* Menu mobile — drawer depuis la droite */}
-      {isMobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-[99] md:hidden"
-          aria-modal="true"
-          role="dialog"
-          aria-label="Menu de navigation"
-        >
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-            onClick={() => setIsMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
-
-          {/* Drawer */}
-          <div className="absolute top-0 right-0 h-full w-72 bg-white shadow-2xl flex flex-col">
-            {/* Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-zinc-100">
-              <span className="font-bold text-lg text-emerald-900">Menu</span>
-              <button
-                onClick={() => setIsMobileMenuOpen(false)}
-                aria-label="Fermer le menu"
-                className="p-2 rounded-full hover:bg-zinc-100 text-zinc-500 transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Liens */}
-            <nav className="flex-1 px-4 py-6 space-y-1" aria-label="Navigation mobile">
-              {mobileLinks.map((link) => (
+          {/* User actions desktop */}
+          <div className="hidden md:flex items-center gap-3">
+            {user ? (
+              <>
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center px-4 py-3.5 rounded-2xl text-zinc-700 font-semibold hover:bg-emerald-50 hover:text-emerald-900 transition-colors text-base"
+                  href="/dashboard"
+                  className="text-sm text-naya-text/70 hover:text-naya-green flex items-center gap-1"
                 >
-                  {link.name}
+                  <User className="w-4 h-4" />
+                  Tableau de bord
                 </Link>
-              ))}
-            </nav>
+                <button
+                  onClick={handleLogout}
+                  className="text-sm text-naya-text/70 hover:text-red-600"
+                >
+                  Déconnexion
+                </button>
+              </>
+            ) : (
+              <Link
+                href="/auth"
+                className="px-4 py-2 bg-naya-green text-white text-sm font-medium rounded-naya hover:opacity-90"
+              >
+                Se connecter
+              </Link>
+            )}
+          </div>
 
-            {/* Auth */}
-            <div className="px-4 py-6 border-t border-zinc-100 space-y-3">
+          {/* Mobile menu button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-2 text-naya-text"
+            aria-label="Menu"
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden border-t border-gray-200 bg-white">
+          <div className="px-4 py-4 space-y-3">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block px-3 py-2 rounded-naya text-sm font-medium ${
+                  isActive(link.href)
+                    ? "bg-naya-cream text-naya-green"
+                    : "text-naya-text/70 hover:bg-naya-cream"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
+            <div className="border-t border-gray-200 pt-3 mt-3">
               {user ? (
                 <>
                   <Link
                     href="/dashboard"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center justify-center w-full px-4 py-3 rounded-2xl bg-emerald-50 text-emerald-900 font-semibold hover:bg-emerald-100 transition-colors"
+                    className="block px-3 py-2 rounded-naya text-sm font-medium text-naya-text/70 hover:bg-naya-cream"
                   >
-                    Dashboard
+                    Tableau de bord
                   </Link>
                   <button
-                    onClick={handleCreateRecipe}
-                    className="flex items-center justify-center w-full px-4 py-3 rounded-2xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
-                  >
-                    Créer une recette
-                  </button>
-                  <button
-                    onClick={handleLogout}
-                    className="flex items-center justify-center w-full px-4 py-3 rounded-2xl text-zinc-500 hover:text-red-600 hover:bg-red-50 font-semibold transition-colors"
+                    onClick={() => {
+                      handleLogout();
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="block w-full text-left px-3 py-2 rounded-naya text-sm font-medium text-red-600 hover:bg-red-50"
                   >
                     Déconnexion
                   </button>
@@ -245,7 +155,7 @@ export default function Navbar({
                 <Link
                   href="/auth"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-center w-full px-4 py-3 rounded-2xl bg-zinc-900 text-white font-bold hover:bg-emerald-900 transition-colors"
+                  className="block px-3 py-2 bg-naya-green text-white text-sm font-medium rounded-naya text-center"
                 >
                   Se connecter
                 </Link>
@@ -254,6 +164,6 @@ export default function Navbar({
           </div>
         </div>
       )}
-    </>
+    </nav>
   );
 }
