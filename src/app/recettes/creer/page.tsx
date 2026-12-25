@@ -199,7 +199,7 @@ export default function CreateRecipePage() {
           <h1 className="font-serif text-3xl font-bold text-black mb-2">Créer une nouvelle recette</h1>
           <p className="text-black/60 mb-8">Partagez votre création culinaire avec la communauté Naya.</p>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} noValidate className="space-y-6">
             <div>
               <label className="block text-sm font-medium text-naya-green mb-2">
                 Titre de la recette *
@@ -269,7 +269,6 @@ export default function CreateRecipePage() {
                 ]}
               />
             </div>
-
             <div>
               <label htmlFor="servings" className="block text-sm font-medium text-naya-green mb-2">
                 Nombre de portions *
@@ -286,7 +285,6 @@ export default function CreateRecipePage() {
                 step="1"
               />
             </div>
-
             <div>
               <label className="block text-sm font-medium text-naya-green mb-2">
                 URL de l&apos;image (optionnel)
@@ -518,6 +516,7 @@ export default function CreateRecipePage() {
                 "Publier la recette"
               )}
             </button>
+
           </form>
         </div>
       </main>
