@@ -15,6 +15,7 @@ interface RecipeCardProps {
   priority?: boolean;
   variant?: "default" | "editorial";
   className?: string;
+  onFavoriteChange?: (recipeId: string, favorited: boolean) => void;
 }
 
 const DIFFICULTY_STYLES: Record<string, { bg: string; text: string }> = {
@@ -29,6 +30,7 @@ export default function RecipeCard({
   priority = false,
   variant = "default",
   className = "",
+  onFavoriteChange,
 }: RecipeCardProps) {
   const [isFavorited, setIsFavorited] = useState(false);
   const [showToast, setShowToast] = useState(false);
@@ -67,6 +69,8 @@ export default function RecipeCard({
         "@/lib/actions/favorites"
       );
       const result = await toggleFavoriteAction(recipe.id);
+      setIsFavorited(result.favorited);
+      onFavoriteChange?.(recipe.id, result.favorited);
       setShowToast(true);
       setTimeout(() => setShowToast(false), 2000);
     } catch (error) {
@@ -95,7 +99,7 @@ export default function RecipeCard({
         </div>
       </Link>
       <button onClick={toggleFavorite} disabled={favoritePending} aria-pressed={isFavorited} aria-label={favoriteLabel} className="absolute right-3 top-3 rounded-full bg-white p-2 shadow hover:shadow-md transition-shadow disabled:cursor-wait"><Heart size={18} className={isFavorited ? "fill-naya-terracotta text-naya-terracotta" : "text-naya-text"} /></button>
-      {showToast && <p role="status" className="absolute inset-x-3 top-14 rounded-md bg-naya-green p-2 text-center text-sm text-white">Connectez-vous pour gérer vos favoris.</p>}
+      {showToast && <p role="status" className="absolute inset-x-3 top-14 rounded-md bg-naya-green p-2 text-center text-sm text-white">{isFavorited ? "Ajoutée aux favoris." : "Retirée des favoris."}</p>}
     </article>
   );
 }

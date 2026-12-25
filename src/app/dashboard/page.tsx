@@ -161,7 +161,7 @@ export default function DashboardPage() {
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {favorites.map((recipe) => (
-                <RecipeCard key={recipe.id} recipe={recipe} />
+                <RecipeCard key={recipe.id} recipe={recipe} onFavoriteChange={(recipeId, favorited) => { if (!favorited) setFavorites((current) => current.filter((item) => item.id !== recipeId)); }} />
               ))}
             </div>
           )}
