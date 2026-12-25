@@ -25,7 +25,7 @@ export default function NutritionPage() {
             Pour chaque recette, nous additionnons les apports de ses ingrédients puis nous divisons le total par le nombre de portions. Les calories, protéines, glucides et lipides sont indiqués par portion, avec un arrondi lisible.
           </p>
           <p className="text-black/70 leading-relaxed mt-4">
-            Ces valeurs sont des estimations fondées sur les données de composition retenues pour chaque aliment. Elles peuvent varier selon la variété, la cuisson, les pertes d&apos;eau et la quantité d&apos;huile réellement absorbée.
+            Ces valeurs sont des estimations calculées à partir des ingrédients et des quantités renseignés. Elles peuvent varier selon les produits, la cuisson, les pertes d&apos;eau et la quantité d&apos;huile réellement absorbée.
           </p>
         </section>
 

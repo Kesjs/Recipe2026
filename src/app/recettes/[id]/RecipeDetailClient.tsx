@@ -290,6 +290,7 @@ export default function RecipeDetailClient({ initialRecipe }: RecipeDetailClient
                 <div className="text-center mb-6 sm:mb-8">
                   <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.25em] text-naya-text/60 mb-2">Profil nutritionnel</h3>
                   <p className="text-xs sm:text-sm font-bold text-naya-text/60">Valeurs par portion</p>
+                  <p className="mt-2 text-[11px] leading-relaxed text-naya-text/55">Estimations calculées à partir des ingrédients et quantités renseignés.</p>
                 </div>
                 
                 <RecipeCoverage portion={nutrition} />

@@ -38,7 +38,7 @@ const faqGroups = [
       },
       {
         q: "Qui valide les informations nutritionnelles ?",
-        a: "Les valeurs de notre bibliothèque sont basées sur les tables de composition nutritionnelle de la FAO pour les aliments africains. Les recettes sont calculées automatiquement à partir de ces données de référence.",
+        a: "Les valeurs sont des estimations calculées à partir des ingrédients et des quantités renseignés pour chaque recette. Elles peuvent varier selon les produits, la cuisson et les quantités réellement utilisées.",
       },
       {
         q: "Puis-je modifier une recette après publication ?",
