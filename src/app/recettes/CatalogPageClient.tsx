@@ -15,6 +15,7 @@ interface CatalogPageClientProps {
 export default function CatalogPageClient({ initialRecipes }: CatalogPageClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [country, setCountry] = useState("Tous les pays");
+  const [countryOpen, setCountryOpen] = useState(false);
   const countries = Array.from(new Set(initialRecipes.map((r) => r.country).filter(Boolean))) as string[];
 
   const filteredRecipes = initialRecipes.filter((recipe) =>
@@ -47,7 +48,20 @@ export default function CatalogPageClient({ initialRecipes }: CatalogPageClientP
               className="w-full rounded-naya border border-black/20 bg-white py-3 pl-12 pr-4 text-black focus:border-black focus:outline-none"
             />
           </div>
-          <label className="flex items-center gap-2 text-sm text-black/60"><SlidersHorizontal className="h-4 w-4" /><span className="sr-only">Pays</span><select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-naya border border-black/20 bg-white px-3 py-3 text-black"><option>Tous les pays</option>{countries.map((item) => <option key={item}>{item}</option>)}</select></label>
+          <div className="relative flex items-center gap-2 text-sm text-black/60">
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">Filtrer par pays</span>
+            <button type="button" aria-haspopup="listbox" aria-expanded={countryOpen} onClick={() => setCountryOpen(!countryOpen)} className="flex min-w-48 items-center justify-between gap-5 rounded-naya border border-black/20 bg-white px-4 py-3 text-left text-black hover:border-black">
+              <span>{country}</span><span className="text-black/40">⌄</span>
+            </button>
+            {countryOpen && (
+              <div role="listbox" className="absolute right-0 top-full z-20 mt-2 min-w-48 overflow-hidden rounded-naya border border-black/15 bg-white p-1 shadow-xl">
+                {["Tous les pays", ...countries].map((item) => (
+                  <button key={item} type="button" role="option" aria-selected={country === item} onClick={() => { setCountry(item); setCountryOpen(false); }} className={`block w-full rounded px-3 py-2 text-left text-sm ${country === item ? "bg-black text-white" : "text-black hover:bg-naya-cream"}`}>{item}</button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Résultats */}
