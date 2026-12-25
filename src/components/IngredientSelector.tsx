@@ -25,7 +25,10 @@ export default function IngredientSelector({
   const [search, setSearch] = useState("");
   const [active, setActive] = useState(0);
 
-  const results = options.filter((o) => normalize(o.name).includes(normalize(search)));
+  const normalizedSearch = normalize(search);
+  const results = normalizedSearch
+    ? options.filter((o) => normalize(o.name).includes(normalizedSearch)).slice(0, 8)
+    : [];
   const selected = options.find((o) => o.name === value);
 
   const select = (name: string) => {
@@ -88,7 +91,7 @@ export default function IngredientSelector({
         aria-label="Chercher un aliment"
         className="w-full pl-9 pr-3 py-3 bg-white border border-slate-300 rounded-sm text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent"
       />
-      {isOpen && (
+      {isOpen && normalizedSearch && (
         <div className="absolute top-full left-0 right-0 mt-2 max-h-64 overflow-y-auto bg-white border border-slate-300 rounded-sm z-50">
           {results.map((o, i) => (
             <button
