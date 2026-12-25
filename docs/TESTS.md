@@ -61,16 +61,18 @@ Résultats fournis après exécution dans Supabase. La transaction de test a ét
 
 Les tests F1 à F8 doivent être exécutés sur le site avec un compte de test. Une capture d’écran doit être conservée pour chaque résultat. Aucun verdict n’est inventé avant observation du site.
 
+F8 exécuté le 25 décembre 2026 par requête HTTP sur le site en ligne.
+
 | N° | Cas testé | Résultat attendu | Résultat obtenu | Verdict |
 | --- | --- | --- | --- | --- |
-| F1 | Créer une recette avec 2 portions | Recette enregistrée et valeurs par portion affichées | À exécuter | À exécuter |
-| F2 | Vérifier les ingrédients sur la fiche | Ingrédients identiques à la saisie | À exécuter | À exécuter |
-| F3 | Ajouter aux favoris puis recharger | Favori conservé après rechargement | À exécuter | À exécuter |
+| F1 | Créer une recette avec 2 portions | Recette enregistrée et valeurs par portion affichées | Recette `TEST` créée ; 130 kcal, 2,7 g de protéines, 28,2 g de glucides et 0,3 g de lipides par portion | Réussi |
+| F2 | Vérifier les ingrédients sur la fiche | Ingrédients identiques à la saisie | `Riz blanc cuit`, 200 g, et instructions affichées sur la fiche `TEST` | Réussi |
+| F3 | Ajouter aux favoris puis recharger | Favori conservé après rechargement | Favori conservé ; compteur dashboard passé à 2 après rechargement | Réussi |
 | F4 | Retirer le favori puis recharger | Favori absent après rechargement | À exécuter | À exécuter |
-| F5 | Ouvrir le dashboard | Recette affichée dans « Mes recettes » | À exécuter | À exécuter |
+| F5 | Ouvrir le dashboard | Recette affichée dans « Mes recettes » | `TEST` affichée dans « Mes recettes » avec 20 min et 130 kcal / portion | Réussi |
 | F6 | Ouvrir `/admin` avec un compte ordinaire | Redirection vers le dashboard | À exécuter | À exécuter |
 | F7 | Ouvrir `/admin` avec un compte administrateur | Page d’administration affichée | À exécuter | À exécuter |
-| F8 | Ouvrir `/dashboard` déconnecté | Redirection vers la connexion | À exécuter | À exécuter |
+| F8 | Ouvrir `/dashboard` déconnecté | Redirection vers la connexion | Page de connexion affichée | Réussi |
 
 ## 7. Limites
 
