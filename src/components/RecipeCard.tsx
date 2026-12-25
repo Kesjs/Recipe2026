@@ -95,10 +95,10 @@ export default function RecipeCard({
             </div>
           )}
         </div>
-        <div className="flex min-w-0 flex-1 flex-col pt-4">
+        <div className="flex min-w-0 flex-1 flex-col items-center px-4 pt-4 text-center">
           <p className="text-xs uppercase tracking-[0.18em] text-black/50">{recipe.country || "Afrique"}</p>
           <h3 className="mt-2 break-words font-serif text-xl leading-snug text-black group-hover:text-naya-ochre">{recipe.title}</h3>
-          <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm text-black/60">
+          <p className="mt-2 flex w-full flex-wrap items-baseline justify-center gap-x-4 gap-y-1 text-sm text-black/60">
             <span>{recipe.prep_time} min</span>
             {nutrition && <strong className="min-w-0 text-right font-medium text-black">{nutrition.calories} kcal / portion</strong>}
           </p>
