@@ -84,7 +84,7 @@ export default function RecipeCard({
   const favoriteLabel = isFavorited ? "Retirer des favoris" : "Ajouter aux favoris";
 
   return (
-    <article className={`group relative flex flex-col overflow-hidden border-b border-black/15 bg-white pb-5 ${className}`}>
+    <article className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-naya border border-black/10 bg-white pb-5 shadow-sm ${className}`}>
       <Link href={generateRecipeLink(recipe)} className="flex min-w-0 flex-1 flex-col">
         <div className="relative aspect-[4/3] overflow-hidden rounded-naya bg-naya-cream">
           {getRecipeImage(recipe) ? (
