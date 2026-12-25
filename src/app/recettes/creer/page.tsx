@@ -186,41 +186,41 @@ export default function CreateRecipePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fffaf0]">
+    <div className="min-h-screen bg-naya-cream">
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Link href="/" className="inline-flex items-center text-slate-600 hover:text-slate-900 mb-6">
+        <Link href="/" className="inline-flex items-center text-naya-text/60 hover:text-naya-green mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Retour
         </Link>
 
-        <div className="bg-white rounded-sm border border-slate-200 shadow-sm p-8">
-          <h1 className="text-2xl font-semibold text-slate-900 mb-2 tracking-tight">Créer une nouvelle recette</h1>
-          <p className="text-slate-500 mb-8">Partagez votre création avec la communauté</p>
+        <div className="bg-white rounded-naya border border-naya-green/10 shadow-sm p-8">
+          <h1 className="text-3xl font-bold text-naya-green mb-2">Créer une nouvelle recette</h1>
+          <p className="text-naya-text/70 mb-8">Partagez votre création culinaire avec la communauté Naya</p>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-naya-green mb-2">
                 Titre de la recette *
               </label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900 placeholder-slate-400"
+                className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text placeholder-naya-text/40"
                 placeholder="Ex: Amiwo au Poulet"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-naya-green mb-2">
                 Description *
               </label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
-                className="w-full px-4 py-3 bg-[#fffaf0] border border-zinc-200/80 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-zinc-900 placeholder-zinc-400 resize-none"
+                className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text placeholder-naya-text/40 resize-none"
                 placeholder="Décrivez votre recette en quelques mots..."
                 required
               />
@@ -240,14 +240,14 @@ export default function CreateRecipePage() {
               />
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-naya-green mb-2">
                   Temps (min) *
                 </label>
                 <input
                   type="number"
                   value={prepTime}
                   onChange={(e) => setPrepTime(e.target.value)}
-                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900 placeholder-slate-400"
+                  className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text placeholder-naya-text/40"
                   placeholder="30"
                   required
                   min="1"
@@ -269,7 +269,7 @@ export default function CreateRecipePage() {
             </div>
 
             <div>
-              <label htmlFor="servings" className="block text-sm font-medium text-slate-700 mb-2">
+              <label htmlFor="servings" className="block text-sm font-medium text-naya-green mb-2">
                 Nombre de portions *
               </label>
               <input
@@ -277,7 +277,7 @@ export default function CreateRecipePage() {
                 type="number"
                 value={servings}
                 onChange={(e) => setServings(e.target.value)}
-                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900"
+                className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text"
                 required
                 min="1"
                 max="20"
@@ -286,26 +286,26 @@ export default function CreateRecipePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-naya-green mb-2">
                 URL de l&apos;image (optionnel)
               </label>
               <input
                 type="url"
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
-                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900 placeholder-slate-400"
+                className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text placeholder-naya-text/40"
                 placeholder="https://example.com/image.jpg"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-naya-green mb-2">
                 Pays d&apos;origine *
               </label>
               <select
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900"
+                className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text"
                 required
               >
                 <option value="Bénin">Bénin 🇧🇯</option>
@@ -339,21 +339,21 @@ export default function CreateRecipePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-naya-green mb-2">
                 Ingrédients * (pour toute la recette)
               </label>
               {foodsError && (
-                <p role="alert" className="mb-3 text-sm text-red-600">
+                <p role="alert" className="mb-3 text-sm text-naya-terracotta">
                   Impossible de charger la liste des aliments. Rechargez la page.
                 </p>
               )}
               <div className="space-y-3">
                 {ingredients.map((ing, index) => (
-                  <div key={ing.id} className="flex flex-col gap-2 p-4 bg-[#fffaf0] border border-slate-200 rounded-sm">
+                  <div key={ing.id} className="flex flex-col gap-2 p-4 bg-naya-cream border border-naya-green/20 rounded-naya">
                     {/* Row 1: Ingredient selector */}
                     <div className="flex flex-col gap-3">
                       <div>
-                        <label className="text-xs text-slate-500 font-medium mb-1 block">Aliment</label>
+                        <label className="text-xs text-naya-text/60 font-medium mb-1 block">Aliment</label>
                         <IngredientSelector
                           value={ing.name}
                           onChange={(value) => updateIngredient(ing.id, "name", value)}
@@ -365,18 +365,18 @@ export default function CreateRecipePage() {
                       {/* Amount input */}
                       <div className="flex flex-wrap items-end gap-2">
                         <div>
-                          <label className="text-xs text-slate-500 font-medium mb-1 block">Quantité</label>
+                          <label className="text-xs text-naya-text/60 font-medium mb-1 block">Quantité</label>
                           <div className="flex items-center gap-1">
                             <input
                               type="number"
                               value={ing.amount}
                               onChange={(e) => updateIngredient(ing.id, "amount", e.target.value)}
-                              className="w-20 px-2.5 py-2.5 bg-white border border-slate-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-slate-900 text-sm font-medium"
+                              className="w-20 px-2.5 py-2.5 bg-white border border-naya-green/30 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text text-sm font-medium"
                               placeholder="Ex. 150"
                               min="0"
                               step="any"
                             />
-                            <span className="text-slate-500 text-sm font-medium">g</span>
+                            <span className="text-naya-text/60 text-sm font-medium">g</span>
                           </div>
                         </div>
                         
@@ -385,14 +385,14 @@ export default function CreateRecipePage() {
                             key={g}
                             type="button"
                             onClick={() => updateIngredient(ing.id, "amount", g)}
-                            className={`px-3 py-2.5 rounded-sm border text-sm font-medium ${ing.amount === g ? "bg-[#173a2a] border-[#b4471f] text-white" : "bg-white border-slate-300 text-slate-600 hover:border-[#b4471f]"}`}
+                            className={`px-3 py-2.5 rounded-naya border text-sm font-medium transition-colors ${ing.amount === g ? "bg-naya-green border-naya-terracotta text-white" : "bg-white border-naya-green/30 text-naya-text hover:border-naya-terracotta"}`}
                           >
                             {g} g
                           </button>
                         ))}
 
                         {(getMeasurementsForIngredient(ing.name) ?? []).map((m) => (
-                          <button key={m.name} type="button" title={m.description} onClick={() => updateIngredient(ing.id, "amount", String(m.grams))} className="px-3 py-2.5 rounded-sm border border-slate-300 bg-white text-sm text-slate-600">
+                          <button key={m.name} type="button" title={m.description} onClick={() => updateIngredient(ing.id, "amount", String(m.grams))} className="px-3 py-2.5 rounded-naya border border-naya-green/30 bg-white text-sm text-naya-text hover:border-naya-terracotta transition-colors">
                             {m.name} (≈ {m.grams} g)
                           </button>
                         ))}
@@ -402,7 +402,7 @@ export default function CreateRecipePage() {
                           <button
                             type="button"
                             onClick={() => removeIngredient(ing.id)}
-                            className="p-2.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-sm transition-colors"
+                            className="p-2.5 text-naya-text/40 hover:text-naya-terracotta hover:bg-naya-terracotta/10 rounded-naya transition-colors"
                             title="Supprimer cet ingrédient"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -413,7 +413,7 @@ export default function CreateRecipePage() {
 
                     {/* Row 2: Nutritional info preview */}
                     {ing.name && ing.amount && (
-                      <div className="flex items-center gap-3 pt-2 border-t border-slate-200">
+                      <div className="flex items-center gap-3 pt-2 border-t border-naya-green/10">
                         {(() => {
                           const food = foods.find((f) => f.name === ing.name);
                           if (!food) return null;
@@ -426,8 +426,8 @@ export default function CreateRecipePage() {
                           return (
                             <>
                               <div className="text-xs flex-1">
-                                <div className="font-semibold text-[#b4471f]">{calories} kcal</div>
-                                <div className="text-slate-500 text-[11px]">
+                                <div className="font-semibold text-naya-terracotta">{calories} kcal</div>
+                                <div className="text-naya-text/60 text-[11px]">
                                   Protéines {proteins} g · Glucides {carbs} g · Lipides {lipids} g
                                 </div>
                               </div>
@@ -443,7 +443,7 @@ export default function CreateRecipePage() {
                 <button
                   type="button"
                   onClick={addIngredient}
-                  className="flex items-center justify-center gap-2 w-full py-3 border-2 border-dashed border-emerald-300 bg-[#efe6d4] text-[#b4471f] hover:bg-[#efe6d4] hover:border-[#b4471f] font-semibold rounded-sm transition-colors"
+                  className="flex items-center justify-center gap-2 w-full py-3 border-2 border-dashed border-naya-green/30 bg-naya-cream text-naya-green hover:bg-white hover:border-naya-green font-semibold rounded-naya transition-colors"
                 >
                   <Plus className="w-5 h-5" />
                   <span>Ajouter un ingrédient</span>
@@ -452,8 +452,8 @@ export default function CreateRecipePage() {
 
               {/* Valeurs par portion */}
               {filledRows.length > 0 && validServings && (
-                <div className="mt-5 p-4 bg-[#f6f1e7] border border-emerald-200 rounded-sm">
-                  <p className="text-xs text-slate-600 font-semibold mb-3">Valeurs par portion</p>
+                <div className="mt-5 p-4 bg-white border border-naya-green/20 rounded-naya">
+                  <p className="text-xs text-naya-green font-semibold mb-3">Valeurs nutritionnelles par portion</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {(() => {
                       const totals = calculatePerServing(filledRows, servingsCount);
@@ -461,24 +461,24 @@ export default function CreateRecipePage() {
                       return (
                         <>
                           <div>
-                            <div className="text-xs text-slate-600 font-medium">Calories</div>
-                            <div className="text-xl font-black text-[#b4471f]">{totals.calories}</div>
-                            <div className="text-[10px] text-slate-500">kcal</div>
+                            <div className="text-xs text-naya-text/60 font-medium">Calories</div>
+                            <div className="text-xl font-black text-naya-terracotta">{totals.calories}</div>
+                            <div className="text-[10px] text-naya-text/50">kcal</div>
                           </div>
                           <div>
-                            <div className="text-xs text-slate-600 font-medium">Protéines</div>
+                            <div className="text-xs text-naya-text/60 font-medium">Protéines</div>
                             <div className="text-xl font-black text-blue-600">{totals.proteins.toFixed(1)}</div>
-                            <div className="text-[10px] text-slate-500">g</div>
+                            <div className="text-[10px] text-naya-text/50">g</div>
                           </div>
                           <div>
-                            <div className="text-xs text-slate-600 font-medium">Glucides</div>
+                            <div className="text-xs text-naya-text/60 font-medium">Glucides</div>
                             <div className="text-xl font-black text-amber-600">{totals.carbs.toFixed(1)}</div>
-                            <div className="text-[10px] text-slate-500">g</div>
+                            <div className="text-[10px] text-naya-text/50">g</div>
                           </div>
                           <div>
-                            <div className="text-xs text-slate-600 font-medium">Lipides</div>
+                            <div className="text-xs text-naya-text/60 font-medium">Lipides</div>
                             <div className="text-xl font-black text-orange-600">{totals.lipids.toFixed(1)}</div>
-                            <div className="text-[10px] text-slate-500">g</div>
+                            <div className="text-[10px] text-naya-text/50">g</div>
                           </div>
                         </>
                       );
@@ -489,14 +489,14 @@ export default function CreateRecipePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium text-naya-green mb-2">
                 Instructions de préparation *
               </label>
               <textarea
                 value={instructions}
                 onChange={(e) => setInstructions(e.target.value)}
                 rows={8}
-                className="w-full px-4 py-3 bg-[#fffaf0] border border-zinc-200/80 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-transparent text-zinc-900 placeholder-zinc-400 resize-none"
+                className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text placeholder-naya-text/40 resize-none"
                 placeholder="1. Première étape&#10;2. Deuxième étape&#10;3. Troisième étape"
                 required
               />
@@ -505,7 +505,7 @@ export default function CreateRecipePage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#173a2a] text-white font-medium rounded-sm hover:bg-[#173a2a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-4 bg-naya-green text-white font-semibold rounded-naya hover:bg-naya-green/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
