@@ -24,8 +24,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div>
             <div className="flex items-center gap-2 mb-6">
-              <Image src="/logo.png" alt="Naya" width={40} height={40} className="w-10 h-10" />
-              <span className="font-serif text-2xl font-bold text-white">Naya</span>
+              <Image src="/Naya_cuisine.png" alt="Naya Cuisine" width={40} height={40} className="w-10 h-10 object-contain" />
+              <span className="font-serif text-2xl font-bold text-white">Naya Cuisine</span>
             </div>
             <p className="text-sm leading-relaxed">
               Découvrez les recettes béninoises et leur valeur nutritionnelle.
@@ -50,10 +50,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-4 text-sm">Contact</h4>
-            <p className="text-sm">
-              Une question? Contactez-nous via le formulaire de la page Aide.
-            </p>
+            <h4 className="text-white font-bold mb-4 text-sm">Recevoir les nouveautés</h4>
+            <p className="text-sm mb-4">Nouvelles recettes et histoires culinaires africaines.</p>
+            <form onSubmit={handleSubmit} className="flex gap-2">
+              <label htmlFor="footer-email" className="sr-only">Adresse e-mail</label>
+              <input id="footer-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Votre e-mail" className="min-w-0 flex-1 rounded-naya border border-white/30 bg-white px-3 py-2 text-sm text-black placeholder:text-black/50" />
+              <button type="submit" className="rounded-naya bg-white px-3 py-2 text-sm font-semibold text-black hover:bg-naya-ochre hover:text-white">S&apos;inscrire</button>
+            </form>
+            {submitted && <p role="status" className="mt-2 text-xs text-white">Merci, votre inscription est enregistrée.</p>}
           </div>
         </div>
 

@@ -66,8 +66,8 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/logo.png" alt="Naya Cuisine" width={48} height={48} className="w-12 h-12" />
-            <span className="font-serif text-2xl font-bold text-naya-green">Naya</span>
+            <Image src="/Naya_cuisine.png" alt="Naya Cuisine" width={48} height={48} className="w-12 h-12 object-contain" />
+            <span className="font-serif text-2xl font-bold text-naya-green">Naya Cuisine</span>
           </Link>
 
           {/* Nav links desktop */}

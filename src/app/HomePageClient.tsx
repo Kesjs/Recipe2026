@@ -42,6 +42,7 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
                   alt={featured[0].title}
                   width={600}
                   height={600}
+                  unoptimized
                   className="rounded-naya shadow-2xl object-cover aspect-square"
                 />
               )}
@@ -100,8 +101,6 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
           </div>
         </section>
 
-        <FAQ />
-
         {/* Recettes à découvrir */}
         <section className="mb-16">
           <div className="flex flex-wrap justify-between items-end gap-4 mb-8 border-b border-black/15 pb-5">
@@ -121,7 +120,7 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
           {leadRecipe && (
             <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-6 mb-6">
               <Link href={`/recettes/${leadRecipe.id}`} className="group relative min-h-[420px] overflow-hidden rounded-naya bg-black text-white">
-                <Image src={leadRecipe.image_url!} alt={leadRecipe.title} fill priority sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                <Image src={leadRecipe.image_url!} alt={leadRecipe.title} fill priority unoptimized sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                   <p className="mb-3 text-xs uppercase tracking-[0.2em] text-white/70">À découvrir</p>
@@ -133,7 +132,7 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
                 {secondaryRecipes.slice(0, 4).map((recipe) => (
                   <Link key={recipe.id} href={`/recettes/${recipe.id}`} className="group border-b border-black/15 pb-3">
                     <div className="relative aspect-square overflow-hidden rounded-naya bg-naya-cream">
-                      <Image src={recipe.image_url!} alt={recipe.title} fill sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover transition duration-500 group-hover:scale-105" />
+                      <Image src={recipe.image_url!} alt={recipe.title} fill unoptimized sizes="(max-width: 1024px) 50vw, 20vw" className="object-cover transition duration-500 group-hover:scale-105" />
                     </div>
                     <p className="mt-3 text-xs uppercase tracking-[0.12em] text-black/50">{recipe.country || "Afrique"}</p>
                     <h3 className="mt-1 font-serif text-lg leading-tight text-black group-hover:text-naya-ochre">{recipe.title}</h3>
@@ -143,6 +142,8 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
             </div>
           )}
         </section>
+
+        <FAQ />
 
         {/* Comment ça marche */}
         <section className="mb-16">
