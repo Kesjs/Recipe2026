@@ -65,11 +65,11 @@ F8 exécuté le 25 décembre 2026 par requête HTTP sur le site en ligne.
 
 | N° | Cas testé | Résultat attendu | Résultat obtenu | Verdict |
 | --- | --- | --- | --- | --- |
-| F1 | Créer une recette avec 2 portions | Recette enregistrée et valeurs par portion affichées | À exécuter avec une recette réelle | À exécuter |
-| F2 | Vérifier les ingrédients sur la fiche | Ingrédients identiques à la saisie | À exécuter avec une recette réelle | À exécuter |
-| F3 | Ajouter aux favoris puis recharger | Favori conservé après rechargement | À exécuter avec une recette existante | À exécuter |
+| F1 | Créer une recette avec 2 portions | Recette enregistrée et valeurs par portion affichées | « Amiwo au Poulet maison » créée avec 2 portions ; 165 kcal, 31 g de protéines, 0 g de glucides et 3,6 g de lipides par portion | Réussi |
+| F2 | Vérifier les ingrédients sur la fiche | Ingrédients identiques à la saisie | « Poulet entier », 200 g, et les instructions affichées sur la fiche | Réussi |
+| F3 | Ajouter aux favoris puis recharger | Favori conservé après rechargement | Favori conservé après rechargement ; compteur dashboard passé à 1 | Réussi |
 | F4 | Retirer le favori puis recharger | Favori absent après rechargement | « Tajine de Poulet aux Amandes » retiré ; compteur passé à 0 après rechargement | Réussi |
-| F5 | Ouvrir le dashboard | Recette affichée dans « Mes favoris » | À exécuter avec une recette existante | À exécuter |
+| F5 | Ouvrir le dashboard | Recette affichée dans « Mes recettes » et « Mes favoris » | « Amiwo au Poulet maison » affichée dans les deux sections ; compteur « Mes recettes » = 1 et « Favoris » = 1 | Réussi |
 | F6 | Ouvrir `/admin` avec un compte ordinaire | Redirection vers le dashboard | À exécuter | À exécuter |
 | F7 | Ouvrir `/admin` avec un compte administrateur | Page d’administration affichée | À exécuter | À exécuter |
 | F8 | Ouvrir `/dashboard` déconnecté | Redirection vers la connexion | Page de connexion affichée | Réussi |
@@ -77,7 +77,7 @@ F8 exécuté le 25 décembre 2026 par requête HTTP sur le site en ligne.
 ## 7. Limites
 
 - Les tests fonctionnels ne sont pas automatisés.
-- F1 et F2 nécessitent une création réelle dans Supabase ; aucune recette fictive `TEST` n’est conservée.
+- La recette créée pour la campagne est une recette réelle renseignée avec des ingrédients et des étapes culinaires ; aucune recette fictive `TEST` n’est conservée.
 - Aucun test de charge n’a été réalisé.
 - Les tests vérifient les formules, mais pas l’exactitude nutritionnelle de chaque aliment.
 - Les résultats BD1–BD9 sont reportés d’après la campagne Supabase fournie ; ils doivent être accompagnés des captures SQL dans le mémoire.
@@ -88,6 +88,9 @@ F8 exécuté le 25 décembre 2026 par requête HTTP sur le site en ligne.
 - résultat ESLint sans erreur ;
 - création d’une recette ;
 - fiche recette et valeurs par portion ;
+- favori ajouté puis conservé après rechargement ;
+- dashboard montrant la recette dans « Mes recettes » et « Mes favoris » ;
+- retrait d’un favori réel et dashboard vide après rechargement.
 - ajout puis retrait d’un favori ;
 - dashboard utilisateur ;
 - accès refusé à `/admin` pour un compte ordinaire ;
