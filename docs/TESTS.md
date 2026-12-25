@@ -65,11 +65,11 @@ F8 exécuté le 25 décembre 2026 par requête HTTP sur le site en ligne.
 
 | N° | Cas testé | Résultat attendu | Résultat obtenu | Verdict |
 | --- | --- | --- | --- | --- |
-| F1 | Créer une recette avec 2 portions | Recette enregistrée et valeurs par portion affichées | Recette `TEST` créée ; 130 kcal, 2,7 g de protéines, 28,2 g de glucides et 0,3 g de lipides par portion | Réussi |
-| F2 | Vérifier les ingrédients sur la fiche | Ingrédients identiques à la saisie | `Riz blanc cuit`, 200 g, et instructions affichées sur la fiche `TEST` | Réussi |
-| F3 | Ajouter aux favoris puis recharger | Favori conservé après rechargement | Favori conservé ; compteur dashboard passé à 2 après rechargement | Réussi |
-| F4 | Retirer le favori puis recharger | Favori absent après rechargement | À exécuter | À exécuter |
-| F5 | Ouvrir le dashboard | Recette affichée dans « Mes recettes » | `TEST` affichée dans « Mes recettes » avec 20 min et 130 kcal / portion | Réussi |
+| F1 | Créer une recette avec 2 portions | Recette enregistrée et valeurs par portion affichées | À exécuter avec une recette réelle | À exécuter |
+| F2 | Vérifier les ingrédients sur la fiche | Ingrédients identiques à la saisie | À exécuter avec une recette réelle | À exécuter |
+| F3 | Ajouter aux favoris puis recharger | Favori conservé après rechargement | À exécuter avec une recette existante | À exécuter |
+| F4 | Retirer le favori puis recharger | Favori absent après rechargement | « Tajine de Poulet aux Amandes » retiré ; compteur passé à 0 après rechargement | Réussi |
+| F5 | Ouvrir le dashboard | Recette affichée dans « Mes favoris » | À exécuter avec une recette existante | À exécuter |
 | F6 | Ouvrir `/admin` avec un compte ordinaire | Redirection vers le dashboard | À exécuter | À exécuter |
 | F7 | Ouvrir `/admin` avec un compte administrateur | Page d’administration affichée | À exécuter | À exécuter |
 | F8 | Ouvrir `/dashboard` déconnecté | Redirection vers la connexion | Page de connexion affichée | Réussi |
@@ -77,7 +77,7 @@ F8 exécuté le 25 décembre 2026 par requête HTTP sur le site en ligne.
 ## 7. Limites
 
 - Les tests fonctionnels ne sont pas automatisés.
-- F1 et F2 nécessitent une création réelle dans Supabase ; cette action n’a pas été lancée sans validation de la gestion de la donnée de test.
+- F1 et F2 nécessitent une création réelle dans Supabase ; aucune recette fictive `TEST` n’est conservée.
 - Aucun test de charge n’a été réalisé.
 - Les tests vérifient les formules, mais pas l’exactitude nutritionnelle de chaque aliment.
 - Les résultats BD1–BD9 sont reportés d’après la campagne Supabase fournie ; ils doivent être accompagnés des captures SQL dans le mémoire.
