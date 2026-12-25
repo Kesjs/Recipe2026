@@ -151,7 +151,7 @@ export default function HomePageClient({ initialRecipes }: { initialRecipes: Rec
                   Composez votre assiette
                 </h3>
                 <p className="text-naya-text/70">
-                  Ajoutez les portions que vous souhaitez manger. L'analyse nutritionnelle se met à jour automatiquement.
+                  Ajoutez les portions que vous souhaitez manger. L&apos;analyse nutritionnelle se met à jour automatiquement.
                 </p>
               </div>
               <div>

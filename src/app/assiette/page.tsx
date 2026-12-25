@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import { calculateNutrition, calculatePerServing, calculateCoveragePercentage } from "@/lib/nutrition";
 import { useNutritionProfile } from "@/hooks/useNutritionProfile";
@@ -95,7 +96,7 @@ export default function PlatePage() {
                       <button key={o.id} type="button" aria-pressed={choice[key].id === o.id}
                         onClick={() => setChoice({ ...choice, [key]: { ...choice[key], id: choice[key].id === o.id ? "" : o.id } })}
                         className="overflow-hidden rounded-naya border-2 border-naya-green/10 text-left aria-pressed:border-naya-terracotta aria-pressed:bg-naya-terracotta/5 transition-colors">
-                        {o.image && <img src={o.image} alt="" className="aspect-[4/3] w-full object-cover" />}
+                        {o.image && <Image src={o.image} alt={o.name} width={400} height={300} className="aspect-[4/3] w-full object-cover" />}
                         <span className="block p-3">
                           <span className="block font-semibold text-naya-green">{o.name}</span>
                           <span className="text-xs text-naya-text/60">{o.hint}</span>
