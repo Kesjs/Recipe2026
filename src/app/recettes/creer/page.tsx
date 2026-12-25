@@ -20,6 +20,8 @@ interface IngredientRow {
   amount: string;
 }
 
+const COUNTRY_OPTIONS = ["Bénin", "Sénégal", "Côte d'Ivoire", "Cameroun", "Nigeria", "Ghana", "Mali", "Burkina Faso", "Togo", "Niger", "Guinée", "Congo", "Gabon", "Madagascar", "Maroc", "Algérie", "Tunisie", "Égypte", "Afrique du Sud", "France", "Italie", "Chine", "Japon", "Inde", "Mexique", "Brésil"];
+
 export default function CreateRecipePage() {
   const router = useRouter();
   const { showToast } = useToast();
@@ -39,6 +41,7 @@ export default function CreateRecipePage() {
   ]);
   const [loading, setLoading] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [countrySuggestionsOpen, setCountrySuggestionsOpen] = useState(false);
 
   useEffect(() => {
     async function checkAuth() {
@@ -88,6 +91,17 @@ export default function CreateRecipePage() {
         ing.id === id ? { ...ing, [field]: value } : ing
       )
     );
+  }
+
+  function handleImageFile(file?: File) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("warning", "Choisissez un fichier image.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => setImageUrl(String(reader.result || ""));
+    reader.readAsDataURL(file);
   }
 
   const servingsCount = Number(servings);
@@ -296,46 +310,27 @@ export default function CreateRecipePage() {
                 className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text placeholder-naya-text/40"
                 placeholder="https://example.com/image.jpg"
               />
+              <label className="mt-3 flex cursor-pointer items-center justify-center rounded-naya border border-dashed border-naya-green/30 bg-white px-4 py-3 text-sm font-medium text-naya-green hover:border-naya-terracotta">
+                Choisir une image depuis l&apos;appareil
+                <input type="file" accept="image/*" className="sr-only" onChange={(e) => handleImageFile(e.target.files?.[0])} />
+              </label>
+              {imageUrl.startsWith("data:image/") && <p className="mt-2 text-xs text-naya-text/60">Image sélectionnée et prête à être enregistrée.</p>}
             </div>
 
             <div>
               <label className="block text-sm font-medium text-naya-green mb-2">
                 Pays d&apos;origine *
               </label>
-              <select
-                value={country}
-                onChange={(e) => setCountry(e.target.value)}
-                className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text"
-                required
-              >
-                <option value="Bénin">Bénin 🇧🇯</option>
-                <option value="Sénégal">Sénégal 🇸🇳</option>
-                <option value="Côte d'Ivoire">Côte d&apos;Ivoire 🇨🇮</option>
-                <option value="Cameroun">Cameroun 🇨🇲</option>
-                <option value="Nigeria">Nigeria 🇳🇬</option>
-                <option value="Ghana">Ghana 🇬🇭</option>
-                <option value="Mali">Mali 🇲🇱</option>
-                <option value="Burkina Faso">Burkina Faso 🇧🇫</option>
-                <option value="Togo">Togo 🇹🇬</option>
-                <option value="Niger">Niger 🇳🇪</option>
-                <option value="Guinée">Guinée 🇬🇳</option>
-                <option value="Congo">Congo 🇨🇬</option>
-                <option value="Gabon">Gabon 🇬🇦</option>
-                <option value="Madagascar">Madagascar 🇲🇬</option>
-                <option value="Maroc">Maroc 🇲🇦</option>
-                <option value="Algérie">Algérie 🇩🇿</option>
-                <option value="Tunisie">Tunisie 🇹🇳</option>
-                <option value="Égypte">Égypte 🇪🇬</option>
-                <option value="Afrique du Sud">Afrique du Sud 🇿🇦</option>
-                <option value="France">France 🇫🇷</option>
-                <option value="Italie">Italie 🇮🇹</option>
-                <option value="Chine">Chine 🇨🇳</option>
-                <option value="Japon">Japon 🇯🇵</option>
-                <option value="Inde">Inde 🇮🇳</option>
-                <option value="Mexique">Mexique 🇲🇽</option>
-                <option value="Brésil">Brésil 🇧🇷</option>
-                <option value="Autre">Autre 🌍</option>
-              </select>
+              <div className="relative">
+                <input value={country} onChange={(e) => { setCountry(e.target.value); setCountrySuggestionsOpen(true); }} onFocus={() => setCountrySuggestionsOpen(true)} onBlur={() => setTimeout(() => setCountrySuggestionsOpen(false), 150)} placeholder="Tapez le pays…" className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta text-naya-text" required />
+                {countrySuggestionsOpen && country.trim() && (
+                  <div className="absolute z-20 mt-2 max-h-48 w-full overflow-auto rounded-naya border border-black/10 bg-white p-1 shadow-lg">
+                    {COUNTRY_OPTIONS.filter((item) => item.toLowerCase().includes(country.toLowerCase())).map((item) => (
+                      <button key={item} type="button" className="block w-full rounded px-3 py-2 text-left text-sm hover:bg-naya-cream" onMouseDown={() => { setCountry(item); setCountrySuggestionsOpen(false); }}>{item}</button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
 
             <div>
