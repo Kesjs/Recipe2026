@@ -78,28 +78,28 @@ export default function RecipeCard({
   const sum = macros.reduce((t, m) => t + m[1], 0) || 1;
 
   return (
-    <article className={`group relative flex flex-col overflow-hidden rounded-xl border border-[#1f2a1f]/10 bg-white transition hover:-translate-y-1 hover:shadow-xl ${className}`}>
+    <article className={`group relative flex flex-col overflow-hidden rounded-naya border border-gray-200 bg-white transition hover:shadow-lg ${className}`}>
       <Link href={generateRecipeLink(recipe)} className="flex flex-1 flex-col">
-        <div className="relative aspect-[4/3] bg-[#e5dccb]">
+        <div className="relative aspect-[4/3] bg-naya-cream">
           {recipe.image_url && <OptimizedImage src={recipe.image_url} alt={recipe.title} fill priority={priority} loading={priority ? "eager" : "lazy"} quality={90} sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />}
-          {difficulty && <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold">{difficulty}</span>}
+          {difficulty && <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-naya-text">{difficulty}</span>}
         </div>
         <div className="flex flex-1 flex-col p-4">
-          <h3 className="font-serif text-xl text-[#1f2a1f]">{recipe.title}</h3>
-          <p className="mt-1 flex justify-between text-sm text-[#56604f]">
+          <h3 className="font-serif text-xl text-naya-text">{recipe.title}</h3>
+          <p className="mt-1 flex justify-between text-sm text-naya-text/70">
             <span>{recipe.prep_time} min</span>
-            {nutrition && <strong className="text-[#b4471f]">{nutrition.calories} kcal / portion</strong>}
+            {nutrition && <strong className="text-naya-terracotta">{nutrition.calories} kcal / portion</strong>}
           </p>
           {nutrition && (
             <div className="mt-auto pt-4">
               <div className="flex h-2 overflow-hidden rounded-full">{macros.map(([l, v, c]) => <span key={l} style={{ width: `${(v / sum) * 100}%`, background: c }} />)}</div>
-              <div className="mt-2 flex justify-between text-xs text-[#56604f]">{macros.map(([l, v, c]) => <span key={l}><i className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: c }} />{l} {Math.round(v)} g</span>)}</div>
+              <div className="mt-2 flex justify-between text-xs text-naya-text/60">{macros.map(([l, v, c]) => <span key={l}><i className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: c }} />{l} {Math.round(v)} g</span>)}</div>
             </div>
           )}
         </div>
       </Link>
-      <button onClick={toggleFavorite} aria-pressed={isFavorited} aria-label="Favori" className="absolute right-3 top-3 rounded-full bg-white p-2 shadow"><Heart size={18} className={isFavorited ? "fill-[#b4471f] text-[#b4471f]" : "text-[#1f2a1f]"} /></button>
-      {showToast && <p role="status" className="absolute inset-x-3 top-14 rounded-md bg-[#173a2a] p-2 text-center text-sm text-white">Connectez-vous pour gérer vos favoris.</p>}
+      <button onClick={toggleFavorite} aria-pressed={isFavorited} aria-label={favoriteLabel} className="absolute right-3 top-3 rounded-full bg-white p-2 shadow hover:shadow-md transition-shadow"><Heart size={18} className={isFavorited ? "fill-naya-terracotta text-naya-terracotta" : "text-naya-text"} /></button>
+      {showToast && <p role="status" className="absolute inset-x-3 top-14 rounded-md bg-naya-green p-2 text-center text-sm text-white">Connectez-vous pour gérer vos favoris.</p>}
     </article>
   );
 }
