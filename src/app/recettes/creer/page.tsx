@@ -12,6 +12,7 @@ import { calculatePerServing, DEFAULT_SERVINGS } from "@/lib/nutrition";
 import type { Ingredient, RecipeIngredient } from "@/lib/types";
 import { generateRecipeLink } from "@/lib/recipe-links";
 import { useToast } from "@/components/ToastContainer";
+import Shell from "@/components/Shell";
 
 interface IngredientRow {
   id: string;
@@ -52,6 +53,7 @@ export default function CreateRecipePage() {
         if (!user) {
           router.push("/auth");
         } else {
+          // Afficher immédiatement le formulaire ; les aliments peuvent se charger ensuite.
           setIsAuthenticated(true);
 
           // Les aliments viennent de la base : une seule source de valeurs
@@ -186,16 +188,16 @@ export default function CreateRecipePage() {
   }
 
   return (
-    <div className="min-h-screen bg-naya-cream">
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Link href="/" className="inline-flex items-center text-naya-text/60 hover:text-naya-green mb-6 transition-colors">
+    <Shell title="Créer une recette">
+      <main className="max-w-4xl mx-auto">
+        <Link href="/dashboard" className="inline-flex items-center text-black/60 hover:text-naya-ochre mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Retour
         </Link>
 
-        <div className="bg-white rounded-naya border border-naya-green/10 shadow-sm p-8">
-          <h1 className="text-3xl font-bold text-naya-green mb-2">Créer une nouvelle recette</h1>
-          <p className="text-naya-text/70 mb-8">Partagez votre création culinaire avec la communauté Naya</p>
+        <div className="bg-white rounded-naya border border-black/10 p-8">
+          <h1 className="font-serif text-3xl font-bold text-black mb-2">Créer une nouvelle recette</h1>
+          <p className="text-black/60 mb-8">Partagez votre création culinaire avec la communauté Naya.</p>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
@@ -519,6 +521,6 @@ export default function CreateRecipePage() {
           </form>
         </div>
       </main>
-    </div>
+    </Shell>
   );
 }

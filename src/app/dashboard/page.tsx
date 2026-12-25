@@ -67,7 +67,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <Shell title="Vue d’ensemble" actions={<Link href="/recettes/creer"><Button variant="primary"><Plus className="w-4 h-4 mr-2" />Créer une recette</Button></Link>}>
+    <Shell title="Vue d’ensemble">
       <div className="mb-8">
         <p className="text-sm text-black/60">Bienvenue {user?.user_metadata?.name || user?.email}</p>
       </div>
