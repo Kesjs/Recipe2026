@@ -32,6 +32,7 @@ export default function RecipeCard({
 }: RecipeCardProps) {
   const [isFavorited, setIsFavorited] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const [favoritePending, setFavoritePending] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(true);
   const nutrition = recipe.recipe_ingredients
     ? calculatePerServing(recipe.recipe_ingredients, recipe.servings)
@@ -57,16 +58,22 @@ export default function RecipeCard({
   const toggleFavorite = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (favoritePending) return;
+    const previous = isFavorited;
+    setIsFavorited(!previous);
+    setFavoritePending(true);
     try {
       const { toggleFavorite: toggleFavoriteAction } = await import(
         "@/lib/actions/favorites"
       );
       const result = await toggleFavoriteAction(recipe.id);
-      setIsFavorited(result.favorited);
       setShowToast(true);
       setTimeout(() => setShowToast(false), 2000);
     } catch (error) {
+      setIsFavorited(previous);
       console.error("Error toggling favorite:", error);
+    } finally {
+      setFavoritePending(false);
     }
   };
 
@@ -87,7 +94,7 @@ export default function RecipeCard({
           </p>
         </div>
       </Link>
-      <button onClick={toggleFavorite} aria-pressed={isFavorited} aria-label={favoriteLabel} className="absolute right-3 top-3 rounded-full bg-white p-2 shadow hover:shadow-md transition-shadow"><Heart size={18} className={isFavorited ? "fill-naya-terracotta text-naya-terracotta" : "text-naya-text"} /></button>
+      <button onClick={toggleFavorite} disabled={favoritePending} aria-pressed={isFavorited} aria-label={favoriteLabel} className="absolute right-3 top-3 rounded-full bg-white p-2 shadow hover:shadow-md transition-shadow disabled:cursor-wait"><Heart size={18} className={isFavorited ? "fill-naya-terracotta text-naya-terracotta" : "text-naya-text"} /></button>
       {showToast && <p role="status" className="absolute inset-x-3 top-14 rounded-md bg-naya-green p-2 text-center text-sm text-white">Connectez-vous pour gérer vos favoris.</p>}
     </article>
   );
