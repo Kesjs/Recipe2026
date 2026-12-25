@@ -116,35 +116,35 @@ export default function ProfilePage() {
 
   if (!isAuthenticated || loading) {
     return (
-      <div className="min-h-screen bg-[#f6f1e7] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-[#b4471f] animate-spin" />
+      <div className="min-h-screen bg-naya-cream flex items-center justify-center">
+        <Loader2 className="w-12 h-12 text-naya-terracotta animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#fffaf0]">
+    <div className="min-h-screen bg-naya-cream">
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Link href="/dashboard" className="inline-flex items-center text-slate-600 hover:text-slate-900 mb-6">
+        <Link href="/dashboard" className="inline-flex items-center text-naya-text/60 hover:text-naya-green mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Retour
         </Link>
 
-        <div className="bg-white rounded-sm border border-slate-200 shadow-sm p-8">
+        <div className="bg-white rounded-naya border border-naya-green/10 shadow-sm p-8">
           <div className="flex items-center gap-3 mb-2">
-            <User className="w-6 h-6 text-[#b4471f]" />
-            <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+            <User className="w-6 h-6 text-naya-terracotta" />
+            <h1 className="text-3xl font-bold text-naya-green">
               Mon profil nutritionnel
             </h1>
           </div>
-          <p className="text-slate-500 mb-8">
+          <p className="text-naya-text/70 mb-8">
             Configurez vos informations pour obtenir des recommandations personnalisées
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-naya-green mb-2">
                   Âge (années) *
                 </label>
                 <input
@@ -153,20 +153,20 @@ export default function ProfilePage() {
                   onChange={(e) => setAge(e.target.value)}
                   min="10"
                   max="120"
-                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
+                  className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta text-naya-text"
                   placeholder="30"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-naya-green mb-2">
                   Sexe *
                 </label>
                 <select
                   value={gender}
                   onChange={(e) => setGender(e.target.value as Gender)}
-                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
+                  className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta text-naya-text"
                   required
                 >
                   <option value="">Sélectionner</option>
@@ -176,7 +176,7 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-naya-green mb-2">
                   Poids (kg) *
                 </label>
                 <input
@@ -186,14 +186,14 @@ export default function ProfilePage() {
                   min="30"
                   max="300"
                   step="0.1"
-                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
+                  className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta text-naya-text"
                   placeholder="70"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-naya-green mb-2">
                   Taille (cm) *
                 </label>
                 <input
@@ -203,7 +203,7 @@ export default function ProfilePage() {
                   min="100"
                   max="250"
                   step="0.1"
-                  className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
+                  className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta text-naya-text"
                   placeholder="175"
                   required
                 />
@@ -211,14 +211,14 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2 flex items-center gap-2">
+              <label className="block text-sm font-medium text-naya-green mb-2 flex items-center gap-2">
                 <Activity className="w-4 h-4" />
                 Niveau d&apos;activité *
               </label>
               <select
                 value={activityLevel}
                 onChange={(e) => setActivityLevel(e.target.value as ActivityLevel)}
-                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
+                className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta text-naya-text"
                 required
               >
                 <option value="">Sélectionner</option>
@@ -231,14 +231,14 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2 flex items-center gap-2">
+              <label className="block text-sm font-medium text-naya-green mb-2 flex items-center gap-2">
                 <Target className="w-4 h-4" />
                 Objectif *
               </label>
               <select
                 value={goal}
                 onChange={(e) => setGoal(e.target.value as Goal)}
-                className="w-full px-4 py-3 bg-[#fffaf0] border border-slate-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#b4471f] text-slate-900"
+                className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta text-naya-text"
                 required
               >
                 <option value="">Sélectionner</option>
@@ -248,8 +248,8 @@ export default function ProfilePage() {
               </select>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-sm p-4">
-              <p className="text-sm text-blue-800">
+            <div className="bg-naya-green/5 border border-naya-green/20 rounded-naya p-4">
+              <p className="text-sm text-naya-text/80">
                 <strong>Note :</strong> Ces calculs sont des estimations basées sur la formule de
                 Mifflin-St Jeor. Consultez un professionnel de santé pour un suivi personnalisé.
               </p>
@@ -258,7 +258,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full py-3 bg-[#173a2a] text-white font-medium rounded-sm hover:bg-[#173a2a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-4 bg-naya-green text-white font-semibold rounded-naya hover:bg-naya-green/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {saving ? (
                 <>

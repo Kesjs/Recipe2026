@@ -72,28 +72,34 @@ export default function PlatePage() {
   const coverage = dailyNeeds ? calculateCoveragePercentage(total, dailyNeeds) : null;
 
   return (
-    <div className="min-h-screen bg-[#f6f1e7] text-[#1f2a1f]">
+    <div className="min-h-screen bg-naya-cream text-naya-text">
       <Navbar />
       <main className="mx-auto max-w-6xl px-5 pt-28 pb-20">
-        <h1 className="font-serif text-4xl md:text-6xl">Composez votre assiette</h1>
-        <p className="mt-3 max-w-xl text-lg text-[#56604f]">Une base, une sauce, un accompagnement. Voyez ce que votre repas apporte avant de le servir.</p>
-        {failed && <p role="alert" className="mt-8 text-red-700">Impossible de charger les aliments. Rechargez la page.</p>}
-        {!options && !failed && <p className="mt-8">Chargement…</p>}
+        <h1 className="text-4xl md:text-5xl font-bold text-naya-green">Composez votre assiette</h1>
+        <p className="mt-3 max-w-xl text-lg text-naya-text/70">Une base, une sauce, un accompagnement. Voyez ce que votre repas apporte avant de le servir.</p>
+        {failed && <p role="alert" className="mt-8 text-naya-terracotta">Impossible de charger les aliments. Rechargez la page.</p>}
+        {!options && !failed && <p className="mt-8 text-naya-text/70">Chargement…</p>}
 
         {options && (
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_22rem]">
             <div>
               {PARTS.map(({ key, title, sizes, unit }, step) => (
-                <fieldset key={key} className="mb-6 rounded-xl bg-white p-5">
+                <fieldset key={key} className="mb-6 rounded-naya bg-white p-5 border border-naya-green/10">
                   <legend className="sr-only">{title}</legend>
-                  <h2 className="mb-4 flex items-center gap-3 font-serif text-2xl"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#b4471f] text-base text-white">{step + 1}</span>{title}</h2>
+                  <h2 className="mb-4 flex items-center gap-3 text-2xl font-bold text-naya-green">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-naya-terracotta text-base text-white font-black">{step + 1}</span>
+                    {title}
+                  </h2>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {options[key].map((o) => (
                       <button key={o.id} type="button" aria-pressed={choice[key].id === o.id}
                         onClick={() => setChoice({ ...choice, [key]: { ...choice[key], id: choice[key].id === o.id ? "" : o.id } })}
-                        className="overflow-hidden rounded-lg border-2 border-[#1f2a1f]/10 text-left aria-pressed:border-[#b4471f] aria-pressed:bg-[#fbeee3]">
+                        className="overflow-hidden rounded-naya border-2 border-naya-green/10 text-left aria-pressed:border-naya-terracotta aria-pressed:bg-naya-terracotta/5 transition-colors">
                         {o.image && <img src={o.image} alt="" className="aspect-[4/3] w-full object-cover" />}
-                        <span className="block p-3"><span className="block font-semibold">{o.name}</span><span className="text-xs text-[#56604f]">{o.hint}</span></span>
+                        <span className="block p-3">
+                          <span className="block font-semibold text-naya-green">{o.name}</span>
+                          <span className="text-xs text-naya-text/60">{o.hint}</span>
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -102,7 +108,7 @@ export default function PlatePage() {
                       {sizes.map((size) => (
                         <button key={size} type="button" aria-pressed={choice[key].size === size}
                           onClick={() => setChoice({ ...choice, [key]: { ...choice[key], size } })}
-                          className="border border-[#1f2a1f]/30 px-4 py-2 text-sm aria-pressed:bg-[#1f2a1f] aria-pressed:text-white">
+                          className="border border-naya-green/30 px-4 py-2 text-sm rounded-naya aria-pressed:bg-naya-green aria-pressed:text-white transition-colors font-medium">
                           {size.toLocaleString("fr-FR")} {unit}
                         </button>
                       ))}
@@ -112,22 +118,22 @@ export default function PlatePage() {
               ))}
             </div>
 
-            <aside aria-live="polite" className="h-fit bg-[#173a2a] p-7 text-[#f6f1e7] lg:sticky lg:top-28">
-              <p className="text-sm">{chosen.length ? chosen.map((c) => c.name).join(" + ") : "Votre assiette est vide"}</p>
-              <p className="mt-3 font-serif text-6xl">{Math.round(total.calories)} <span className="text-2xl">kcal</span></p>
-              {coverage && <p className="mt-1">{coverage.calories} % de vos besoins du jour</p>}
+            <aside aria-live="polite" className="h-fit bg-naya-green p-7 text-white rounded-naya lg:sticky lg:top-28 shadow-lg">
+              <p className="text-sm opacity-90">{chosen.length ? chosen.map((c) => c.name).join(" + ") : "Votre assiette est vide"}</p>
+              <p className="mt-3 text-6xl font-black">{Math.round(total.calories)} <span className="text-2xl font-normal">kcal</span></p>
+              {coverage && <p className="mt-1 opacity-90">{coverage.calories} % de vos besoins du jour</p>}
               <dl className="mt-6">
                 {MACROS.map(([k, label]) => (
                   <div key={k} className="flex justify-between border-t border-white/20 py-3">
-                    <dt>{label}</dt>
-                    <dd>{total[k].toFixed(1)} g{coverage ? ` · ${coverage[k]} %` : ""}</dd>
+                    <dt className="font-medium">{label}</dt>
+                    <dd className="font-semibold">{total[k].toFixed(1)} g{coverage ? ` · ${coverage[k]} %` : ""}</dd>
                   </div>
                 ))}
               </dl>
               {!loading && !dailyNeeds && (
-                <Link href="/profil" className="mt-3 inline-block underline">Renseigner mon profil pour voir ma part des besoins</Link>
+                <Link href="/profil" className="mt-3 inline-block underline opacity-90 hover:opacity-100">Renseigner mon profil pour voir ma part des besoins</Link>
               )}
-              <p className="mt-5 text-xs text-white/70">Estimation à partir de poids en grammes. Ne remplace pas un avis médical.</p>
+              <p className="mt-5 text-xs opacity-70">Estimation à partir de poids en grammes. Ne remplace pas un avis médical.</p>
             </aside>
           </div>
         )}
