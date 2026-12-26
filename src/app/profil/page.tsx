@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, User, Activity, Target, Save, Loader2 } from "lucide-react";
-import Link from "next/link";
+import { User, Activity, Target, Save, Loader2 } from "lucide-react";
+import Shell from "@/components/Shell";
+import { calculateDailyNeeds } from "@/lib/nutrition";
+import type { DailyNutritionNeeds } from "@/lib/types";
 import { useToast } from "@/components/ToastContainer";
 import type { ActivityLevel, Goal, Gender, UserNutritionProfile } from "@/lib/types";
 
@@ -13,6 +15,7 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [dailyNeeds, setDailyNeeds] = useState<DailyNutritionNeeds | null>(null);
 
   const [age, setAge] = useState("");
   const [gender, setGender] = useState<Gender | "">("");
@@ -54,6 +57,7 @@ export default function ProfilePage() {
           setHeight(profile.height_cm.toString());
           setActivityLevel(profile.activity_level);
           setGoal(profile.goal);
+          setDailyNeeds(calculateDailyNeeds(profile));
         }
 
         setLoading(false);
@@ -103,10 +107,7 @@ export default function ProfilePage() {
       if (error) throw error;
 
       showToast("success", "✅ Profil nutritionnel enregistré !");
-      
-      setTimeout(() => {
-        router.push("/nutrition");
-      }, 1000);
+      setDailyNeeds(calculateDailyNeeds(profileData as any));
     } catch (err: any) {
       showToast("error", err.message || "Erreur lors de l'enregistrement");
     } finally {
@@ -123,14 +124,20 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-naya-cream">
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Link href="/dashboard" className="inline-flex items-center text-naya-text/60 hover:text-naya-green mb-6 transition-colors">
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Retour
-        </Link>
+    <Shell title="Profil nutritionnel">
+        <div className="mx-auto max-w-3xl">
+        {dailyNeeds && (
+          <div className="mb-6 rounded-naya border border-naya-green/15 bg-white p-6 shadow-sm">
+            <p className="mb-4 text-sm font-semibold text-naya-green">Mes besoins quotidiens estimés</p>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {[["Calories", `${dailyNeeds.calories} kcal`], ["Protéines", `${dailyNeeds.proteins} g`], ["Glucides", `${dailyNeeds.carbs} g`], ["Lipides", `${dailyNeeds.lipids} g`]].map(([label, value]) => (
+                <div key={label} className="rounded-naya bg-naya-cream p-4"><p className="text-xs text-naya-text/60">{label}</p><p className="mt-1 text-xl font-bold text-naya-green">{value}</p></div>
+              ))}
+            </div>
+          </div>
+        )}
 
-        <div className="bg-white rounded-naya border border-naya-green/10 shadow-sm p-8">
+        <div className="rounded-naya border border-naya-green/10 bg-white p-8 shadow-sm">
           <div className="flex items-center gap-3 mb-2">
             <User className="w-6 h-6 text-naya-terracotta" />
             <h1 className="text-3xl font-bold text-naya-green">
@@ -274,7 +281,7 @@ export default function ProfilePage() {
             </button>
           </form>
         </div>
-      </main>
-    </div>
+        </div>
+    </Shell>
   );
 }

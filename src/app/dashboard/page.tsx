@@ -8,6 +8,7 @@ import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import RecipeCard from "@/components/RecipeCard";
 import { BookOpen, Heart } from "lucide-react";
+import { useNutritionProfile } from "@/hooks/useNutritionProfile";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -15,6 +16,7 @@ export default function DashboardPage() {
   const [myRecipes, setMyRecipes] = useState<any[]>([]);
   const [favorites, setFavorites] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const { dailyNeeds, loading: profileLoading } = useNutritionProfile();
 
   useEffect(() => {
     async function loadData() {
@@ -72,6 +74,22 @@ export default function DashboardPage() {
         <p className="text-sm text-black/60">Bienvenue {user?.user_metadata?.name || user?.email}</p>
       </div>
       <main className="space-y-10">
+        <section>
+          {profileLoading ? null : dailyNeeds ? (
+            <Card className="p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div><h2 className="font-serif text-2xl font-bold text-naya-text">Mes besoins nutritionnels</h2><p className="mt-1 text-sm text-naya-text/60">Votre estimation quotidienne selon votre profil.</p></div>
+                <Link href="/profil"><Button variant="secondary">Modifier mon profil</Button></Link>
+              </div>
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {[["Calories", `${dailyNeeds.calories} kcal`], ["Protéines", `${dailyNeeds.proteins} g`], ["Glucides", `${dailyNeeds.carbs} g`], ["Lipides", `${dailyNeeds.lipids} g`]].map(([label, value]) => <div key={label} className="rounded-naya bg-naya-cream p-4"><p className="text-xs text-naya-text/60">{label}</p><p className="mt-1 text-xl font-bold text-naya-green">{value}</p></div>)}
+              </div>
+            </Card>
+          ) : (
+            <Card className="flex flex-wrap items-center justify-between gap-4 border border-naya-terracotta/20 bg-naya-terracotta/5 p-6"><div><h2 className="font-serif text-2xl font-bold text-naya-text">Votre profil nutritionnel</h2><p className="mt-1 text-sm text-naya-text/60">Créez votre profil pour connaître vos besoins quotidiens.</p></div><Link href="/profil"><Button variant="primary">Créer mon profil</Button></Link></Card>
+          )}
+        </section>
+
         {/* Statistiques */}
         <div className="grid md:grid-cols-2 gap-6">
           <Card className="p-6">

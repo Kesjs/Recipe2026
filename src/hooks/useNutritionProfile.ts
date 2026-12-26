@@ -6,6 +6,7 @@ export function useNutritionProfile() {
   const [profile, setProfile] = useState<UserNutritionProfile | null>(null);
   const [dailyNeeds, setDailyNeeds] = useState<DailyNutritionNeeds | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
     async function loadProfile() {
@@ -24,6 +25,7 @@ export function useNutritionProfile() {
           setLoading(false);
           return;
         }
+        setIsAuthenticated(true);
 
         const { data, error } = await supabase
           .from("user_nutrition_profiles")
@@ -46,5 +48,5 @@ export function useNutritionProfile() {
     loadProfile();
   }, []);
 
-  return { profile, dailyNeeds, loading };
+  return { profile, dailyNeeds, loading, isAuthenticated };
 }

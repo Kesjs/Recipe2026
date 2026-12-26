@@ -4,47 +4,38 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/ui/PageHeader";
 import FoodDictionary from "@/components/nutrition/FoodDictionary";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useNutritionProfile } from "@/hooks/useNutritionProfile";
+import { calculatePerServing } from "@/lib/nutrition";
 
 export default function NutritionPage() {
   const [search, setSearch] = useState("");
+  const { dailyNeeds, loading: profileLoading, isAuthenticated } = useNutritionProfile();
+  const [example, setExample] = useState<any>(null);
+
+  useEffect(() => {
+    import("@/lib/supabase").then(async ({ supabase }) => {
+      const { data } = await supabase?.from("recipes").select("title, servings, recipe_ingredients(*, ingredients(*))").limit(1).maybeSingle() ?? {};
+      if (data?.recipe_ingredients?.length) setExample({ ...data, nutrition: calculatePerServing(data.recipe_ingredients, data.servings || 4) });
+    });
+  }, []);
 
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
       
-      <PageHeader
-        title="Comment nous calculons"
-        description="Comprendre les valeurs nutritionnelles affichées pour chaque recette"
-      />
+      <PageHeader title="Que contiennent vos aliments ?" description="Consultez les valeurs estimées pour 100 g et comprenez le calcul par portion." />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <section className="mb-10 max-w-3xl">
-          <h2 className="text-2xl font-serif font-bold text-black mb-4">Calcul par portion</h2>
-          <p className="text-black/70 leading-relaxed">
-            Pour chaque recette, nous additionnons les apports de ses ingrédients puis nous divisons le total par le nombre de portions. Les calories, protéines, glucides et lipides sont indiqués par portion, avec un arrondi lisible.
-          </p>
-          <p className="text-black/70 leading-relaxed mt-4">
-            Ces valeurs sont des estimations calculées à partir des ingrédients et des quantités renseignés. Elles peuvent varier selon les produits, la cuisson, les pertes d&apos;eau et la quantité d&apos;huile réellement absorbée.
-          </p>
+        <FoodDictionary searchTerm={search} setSearchTerm={setSearch} />
+
+        <section className="my-10 rounded-naya border border-naya-green/10 bg-white p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="font-serif text-2xl font-bold text-black">Mes besoins</h2><p className="mt-1 text-sm text-black/60">Une estimation quotidienne calculée à partir de votre profil.</p></div>{!profileLoading && !dailyNeeds && <Link href={isAuthenticated ? "/profil" : "/auth"} className="rounded-naya bg-naya-green px-5 py-3 text-sm font-semibold text-white">{isAuthenticated ? "Créer mon profil" : "Se connecter"}</Link>}</div>
+          {dailyNeeds ? <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">{[["Calories", `${dailyNeeds.calories} kcal`], ["Protéines", `${dailyNeeds.proteins} g`], ["Glucides", `${dailyNeeds.carbs} g`], ["Lipides", `${dailyNeeds.lipids} g`]].map(([label, value]) => <div key={label} className="rounded-naya bg-naya-cream p-4"><p className="text-xs text-black/60">{label}</p><p className="mt-1 text-xl font-bold text-naya-green">{value}</p></div>)}</div> : !profileLoading && <p className="mt-5 text-sm text-black/65">{isAuthenticated ? "Complétez votre profil pour enregistrer vos besoins personnels." : "Connectez-vous pour enregistrer vos besoins personnels et les retrouver ici."} <Link href={isAuthenticated ? "/profil" : "/auth"} className="font-semibold text-naya-terracotta underline">{isAuthenticated ? "Créer mon profil" : "Se connecter"}</Link></p>}
         </section>
 
-        <section className="mb-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-naya bg-black p-7 text-white">
-            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-white/60">Exemple simple</p>
-            <h2 className="font-serif text-2xl font-bold">Un plat pour quatre personnes</h2>
-            <p className="mt-4 leading-relaxed text-white/75">
-              Si une recette contient 800 g de riz à 130 kcal pour 100 g, elle apporte 1 040 kcal au total. Divisée en 4 portions, elle apporte 260 kcal de riz par portion.
-            </p>
-          </div>
-          <div className="rounded-naya border border-black/15 bg-naya-cream p-7">
-            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-naya-ochre">Pourquoi c&apos;est utile</p>
-            <h2 className="font-serif text-2xl font-bold text-black">Comparer sans deviner</h2>
-            <p className="mt-4 leading-relaxed text-black/70">
-              Sur une fiche recette, ces chiffres permettent de comparer deux plats, d&apos;adapter les quantités et de comprendre ce que représente une portion, sans prétendre remplacer un avis médical.
-            </p>
-          </div>
-        </section>
+        <section className="mb-10 rounded-naya bg-naya-cream p-6"><h2 className="font-serif text-2xl font-bold text-black">Comment le calcul fonctionne</h2><p className="mt-3 text-black/70">Ingrédients (g) → total de la recette → ÷ nombre de portions.</p>{example && <p className="mt-3 text-sm text-black/65">Exemple avec <strong>{example.title}</strong> : {example.nutrition.calories} kcal, {example.nutrition.proteins} g de protéines, {example.nutrition.carbs} g de glucides et {example.nutrition.lipids} g de lipides par portion.</p>}<p className="mt-3 text-sm text-black/60">Les valeurs sont des estimations fondées sur les ingrédients et quantités renseignés.</p><p className="mt-1 text-sm text-black/60">Elles peuvent varier selon le produit, la cuisson et la quantité réellement servie.</p></section>
 
         <section className="mb-12 max-w-3xl border-y border-black/15 py-8">
           <h2 className="font-serif text-2xl font-bold text-black">Comment lire une fiche recette</h2>
@@ -55,8 +46,6 @@ export default function NutritionPage() {
           </ol>
         </section>
 
-        {/* Dictionnaire des aliments */}
-        <FoodDictionary searchTerm={search} setSearchTerm={setSearch} />
       </main>
 
       <Footer />

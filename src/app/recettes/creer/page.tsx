@@ -210,7 +210,6 @@ export default function CreateRecipePage() {
         </Link>
 
         <div className="bg-white rounded-naya border border-black/10 p-8">
-          <h1 className="font-serif text-3xl font-bold text-black mb-2">Créer une nouvelle recette</h1>
           <p className="text-black/60 mb-8">Partagez votre création culinaire avec la communauté Naya.</p>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-6">

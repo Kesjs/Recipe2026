@@ -20,6 +20,7 @@ export default function FoodDictionary({
   setSearchTerm: (v: string) => void;
 }) {
   const [foods, setFoods] = useState<Food[]>([]);
+  const [selected, setSelected] = useState<Food | null>(null);
 
   useEffect(() => {
     import("@/lib/supabase").then(async ({ supabase }) => {
@@ -33,6 +34,13 @@ export default function FoodDictionary({
         .filter((f) => f.name.toLowerCase().includes(searchTerm.trim().toLowerCase()))
         .slice(0, 10)
     : [];
+
+  useEffect(() => {
+    const next = searchTerm.trim()
+      ? foods.filter((f) => f.name.toLowerCase().includes(searchTerm.trim().toLowerCase())).slice(0, 10)[0]
+      : undefined;
+    setSelected(next ?? null);
+  }, [searchTerm, foods]);
 
   return (
     <Card className="p-6">
@@ -55,8 +63,10 @@ export default function FoodDictionary({
       {found.length > 0 && (
         <div className="mt-6 space-y-3">
           {found.map((f) => (
-            <div
+            <button
               key={f.id}
+              type="button"
+              onClick={() => setSelected(f)}
               className="flex flex-col sm:flex-row sm:justify-between gap-2 p-3 bg-naya-cream rounded-naya"
             >
               <span className="font-medium text-naya-text">{f.name}</span>
@@ -64,8 +74,13 @@ export default function FoodDictionary({
                 100g: {f.calories_per_100g} kcal · P {f.proteins}g · G {f.carbs}g · L{" "}
                 {f.lipids}g
               </span>
-            </div>
+            </button>
           ))}
+        </div>
+      )}
+      {selected && (
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {[["Calories", `${selected.calories_per_100g} kcal`], ["Protéines", `${selected.proteins} g`], ["Glucides", `${selected.carbs} g`], ["Lipides", `${selected.lipids} g`]].map(([label, value]) => <div key={label} className="rounded-naya bg-naya-green p-4 text-white"><p className="text-xs text-white/70">{label} / 100 g</p><p className="mt-1 text-2xl font-bold">{value}</p></div>)}
         </div>
       )}
     </Card>
