@@ -60,6 +60,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "saveursdeoumy.com",
       },
+      {
+        protocol: "https",
+        hostname: "**.mm.bing.net",
+      },
     ],
 
     // ✅ Tailles d'images adaptées aux breakpoints du projet
