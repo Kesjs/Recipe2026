@@ -1,12 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, ArrowLeft, Leaf, Home, AlertCircle, KeyRound, ShieldCheck, Zap, Clock, UtensilsCrossed, Heart, BarChart2 } from "lucide-react";
+import { Mail, ArrowLeft, AlertCircle, KeyRound, ShieldCheck, Zap, Clock } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
-import { Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({ subsets: ["latin"] });
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState("");
@@ -39,32 +35,18 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fffaf0] text-zinc-900 relative overflow-hidden">
-      {/* Main Content */}
-      <main className="relative z-10 min-h-screen flex items-center justify-center px-6 py-12">
-        {/* Accueil Link */}
-        <Link
-          href="/"
-          className="absolute top-6 left-6 flex items-center space-x-2 text-zinc-600 hover:text-zinc-900 transition-colors text-sm font-medium z-20"
-        >
-          <Home className="w-4 h-4" />
-          <span>Accueil</span>
-        </Link>
-
-        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div className="min-h-[100dvh] bg-naya-cream text-naya-text">
+      <main className="grid min-h-[100dvh] lg:grid-cols-[minmax(0,1.05fr)_minmax(460px,0.95fr)]">
 
           {/* Left column */}
           <div className="hidden lg:flex flex-col justify-center space-y-8 pr-8">
             <div>
-              <div className="flex items-center space-x-2 mb-6">
-                <Leaf className="w-6 h-6 text-[#b4471f]" />
-                <span className="text-[#b4471f] font-semibold tracking-wide text-sm uppercase">Cuisinez mieux</span>
-              </div>
-              <h1 className={`${playfair.className} text-5xl xl:text-6xl text-zinc-900 leading-tight mb-6`}>
-                Mot de passe<br /><span className="text-[#b4471f]">oublié ?</span>
+              <span className="text-naya-terracotta font-semibold tracking-[0.22em] text-xs uppercase">Votre espace personnel</span>
+              <h1 className="font-serif text-5xl xl:text-6xl text-naya-text leading-tight mt-5 mb-6">
+                Mot de passe<br /><span className="text-naya-terracotta">oublié ?</span>
               </h1>
-              <p className="text-zinc-600 text-lg leading-relaxed">
-                Pas de panique. Entrez votre adresse email et nous vous enverrons un lien pour créer un nouveau mot de passe.
+              <p className="text-naya-text/65 text-lg leading-relaxed">
+                Entrez votre adresse e-mail et recevez un lien sécurisé pour choisir un nouveau mot de passe.
               </p>
             </div>
 
@@ -76,35 +58,35 @@ export default function ResetPasswordPage() {
               ].map((item) => (
                 <div key={item.text} className="flex items-center space-x-3">
                   <span className="shrink-0">{item.icon}</span>
-                  <span className="text-zinc-600 text-sm">{item.text}</span>
+                  <span className="text-naya-text/65 text-sm">{item.text}</span>
                 </div>
               ))}
             </div>
 
             {/* Decorative divider */}
-            <div className="w-16 h-1 bg-[#173a2a] rounded-full" />
+            <div className="w-16 h-1 bg-naya-green rounded-full" />
           </div>
 
           {/* Right column — formulaire */}
           <div className="w-full">
             {/* Glassmorphism Card */}
-            <div className="bg-white/70 backdrop-blur-xl rounded-sm border-2 border-emerald-200 p-8">
+            <div className="rounded-naya border border-naya-text/10 bg-white/75 p-8 shadow-[0_20px_60px_rgba(23,58,42,0.08)] backdrop-blur-xl sm:p-10">
 
               {/* Retour */}
               <Link
                 href="/auth"
-                className="inline-flex items-center space-x-2 text-zinc-600 hover:text-zinc-900 transition-colors text-sm mb-6"
+                className="inline-flex items-center space-x-2 text-naya-text/60 hover:text-naya-green transition-colors text-sm mb-8"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Retour à la connexion</span>
               </Link>
 
-              <header className="mb-8 text-center lg:text-left">
+                <header className="mb-8 text-center lg:text-left">
                 {/* Titre visible uniquement sur mobile */}
-                <h1 className={`${playfair.className} text-3xl md:text-4xl text-zinc-900 mb-3 leading-tight lg:hidden`}>
+                <h1 className="font-serif text-3xl md:text-4xl text-naya-text mb-3 leading-tight lg:hidden">
                   Mot de passe oublié ?
                 </h1>
-                <p className="text-zinc-600 text-base">
+                <p className="text-naya-text/65 text-base">
                   Entrez votre email pour recevoir un lien de réinitialisation.
                 </p>
               </header>
@@ -137,7 +119,7 @@ export default function ResetPasswordPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Email</label>
+                    <label className="text-sm font-semibold text-naya-text">Adresse e-mail</label>
                     <div className="relative">
                       <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
                       <input
@@ -146,7 +128,7 @@ export default function ResetPasswordPage() {
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="votre@email.com"
                         required
-                        className="w-full pl-12 pr-4 py-3 bg-white border-2 border-zinc-200 rounded-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#b4471f] focus:border-[#b4471f] transition-all"
+                        className="w-full rounded-naya border border-naya-text/15 bg-white/70 py-3.5 pl-12 pr-4 text-sm text-naya-text shadow-sm outline-none transition focus:border-naya-terracotta focus:ring-4 focus:ring-naya-terracotta/10"
                       />
                     </div>
                   </div>
@@ -154,7 +136,7 @@ export default function ResetPasswordPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 bg-[#173a2a] hover:bg-[#173a2a] text-white font-bold rounded-sm transition-all hover:shadow-emerald-600/30 flex items-center justify-center space-x-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full rounded-naya bg-naya-terracotta py-3.5 font-semibold text-white shadow-[0_10px_24px_rgba(180,71,31,0.18)] transition hover:-translate-y-0.5 hover:bg-[#9f3d1c] flex items-center justify-center space-x-2 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <KeyRound className="w-5 h-5" />
                     <span>{loading ? "Envoi en cours..." : "Envoyer le lien"}</span>
@@ -163,8 +145,8 @@ export default function ResetPasswordPage() {
               )}
 
               {!success && (
-                <div className="mt-8 pt-6 border-t border-zinc-200 text-center">
-                  <p className="text-zinc-600 text-sm mb-2">Vous vous souvenez de votre mot de passe ?</p>
+                <div className="mt-8 pt-6 border-t border-naya-text/10 text-center">
+                  <p className="text-naya-text/60 text-sm mb-2">Vous vous souvenez de votre mot de passe ?</p>
                   <Link
                     href="/auth"
                     className="text-[#b4471f] hover:text-[#b4471f] font-semibold transition-colors"

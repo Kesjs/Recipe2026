@@ -86,7 +86,7 @@ export default function AuthPage() {
             <div className="max-w-xl">
               <p className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-white/65">Le goût, en toute simplicité</p>
               <h2 className="font-serif text-4xl leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
-                La cuisine de chez nous, avec ses chiffres.
+                La cuisine de chez nous, simplement.
               </h2>
               <p className="mt-8 max-w-md border-t border-white/25 pt-5 text-sm leading-6 text-white/75 sm:text-base">
                 Recettes, favoris et besoins nutritionnels au même endroit.
