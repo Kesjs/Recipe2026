@@ -21,6 +21,7 @@ interface IngredientRow {
 }
 
 const COUNTRY_OPTIONS = ["Bénin", "Sénégal", "Côte d'Ivoire", "Cameroun", "Nigeria", "Ghana", "Mali", "Burkina Faso", "Togo", "Niger", "Guinée", "Congo", "Gabon", "Madagascar", "Maroc", "Algérie", "Tunisie", "Égypte", "Afrique du Sud", "France", "Italie", "Chine", "Japon", "Inde", "Mexique", "Brésil"];
+const RECIPE_DRAFT_KEY = "naya-create-recipe-draft";
 
 export default function CreateRecipePage() {
   const router = useRouter();
@@ -44,6 +45,38 @@ export default function CreateRecipePage() {
   const [loading, setLoading] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [countrySuggestionsOpen, setCountrySuggestionsOpen] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      const draft = JSON.parse(localStorage.getItem(RECIPE_DRAFT_KEY) || "null");
+      if (draft) {
+        setTitle(draft.title || "");
+        setDescription(draft.description || "");
+        setCategory(draft.category || "");
+        setPrepTime(draft.prepTime || "");
+        setDifficulty(draft.difficulty || "");
+        setCountry(draft.country || "Bénin");
+        setImageUrl(draft.imageUrl || "");
+        setInstructions(draft.instructions || "");
+        setServings(draft.servings || String(DEFAULT_SERVINGS));
+        if (Array.isArray(draft.ingredients) && draft.ingredients.length) setIngredients(draft.ingredients);
+      }
+    } catch (error) {
+      console.warn("Impossible de restaurer le brouillon de recette", error);
+    } finally {
+      setDraftReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!draftReady) return;
+    try {
+      localStorage.setItem(RECIPE_DRAFT_KEY, JSON.stringify({ title, description, category, prepTime, difficulty, country, imageUrl, instructions, servings, ingredients }));
+    } catch (error) {
+      console.warn("Impossible de sauvegarder le brouillon de recette", error);
+    }
+  }, [draftReady, title, description, category, prepTime, difficulty, country, imageUrl, instructions, servings, ingredients]);
 
   useEffect(() => {
     async function checkAuth() {
@@ -179,6 +212,7 @@ export default function CreateRecipePage() {
 
       // Succès - Toast et redirection rapide
       showToast("success", "🎉 Recette créée avec succès!");
+      localStorage.removeItem(RECIPE_DRAFT_KEY);
       
       // Redirection après 300ms (permet au toast d'être visible)
       setTimeout(() => {
