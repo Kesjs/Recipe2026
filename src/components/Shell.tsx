@@ -10,13 +10,18 @@ const NAV = [
   { href: "/profil", label: "Profil nutritionnel", Icon: User },
   { href: "/recettes", label: "Catalogue", Icon: BookOpen },
 ];
+const ADMIN_NAV = [
+  { href: "/admin", label: "Vue d’ensemble", Icon: LayoutDashboard },
+  { href: "/admin#recettes", label: "Recettes", Icon: BookOpen },
+  { href: "/admin#aliments", label: "Aliments", Icon: PlusCircle },
+  { href: "/admin#categories", label: "Catégories", Icon: ShieldCheck },
+];
 
-export default function Shell({ title, actions, children }: { title: string; admin?: boolean; actions?: React.ReactNode; children: React.ReactNode }) {
+export default function Shell({ title, admin = false, actions, children }: { title: string; admin?: boolean; actions?: React.ReactNode; children: React.ReactNode }) {
   const path = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
-  const [admin, setAdmin] = useState(false);
 
   useEffect(() => {
     try { setCollapsed(localStorage.getItem("naya-sidebar") === "1"); } catch {}
@@ -24,7 +29,6 @@ export default function Shell({ title, actions, children }: { title: string; adm
       if (!supabase) return;
       const { data } = await supabase.auth.getUser();
       setEmail(data.user?.email ?? "");
-      setAdmin((await supabase.rpc("is_admin")).data === true);
     });
   }, []);
 
@@ -38,7 +42,7 @@ export default function Shell({ title, actions, children }: { title: string; adm
     window.location.href = "/";
   }
 
-  const items = admin ? [...NAV, { href: "/admin", label: "Administration", Icon: ShieldCheck }] : NAV;
+  const items = admin ? ADMIN_NAV : NAV;
   const item = "flex min-h-11 items-center gap-3 rounded-md px-3 text-sm transition-colors hover:bg-white/10 aria-[current=page]:bg-[#f6f1e7] aria-[current=page]:font-semibold aria-[current=page]:text-[#173a2a]";
   const hide = collapsed ? "md:sr-only" : "";
 
