@@ -64,14 +64,6 @@ const nextConfig = {
         protocol: "https",
         hostname: "**.mm.bing.net",
       },
-      {
-        protocol: "https",
-        hostname: "upload.wikimedia.org",
-      },
-      {
-        protocol: "https",
-        hostname: "slgspmthpchlplszqqdl.supabase.co",
-      },
     ],
 
     // ✅ Tailles d'images adaptées aux breakpoints du projet
