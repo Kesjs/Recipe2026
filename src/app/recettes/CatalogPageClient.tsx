@@ -15,12 +15,15 @@ interface CatalogPageClientProps {
 export default function CatalogPageClient({ initialRecipes }: CatalogPageClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [country, setCountry] = useState("Tous les pays");
+  const [category, setCategory] = useState("Toutes les catégories");
   const [countryOpen, setCountryOpen] = useState(false);
   const countries = Array.from(new Set(initialRecipes.map((r) => r.country).filter(Boolean))) as string[];
+  const categories = Array.from(new Map(initialRecipes.map((r) => r.categories).filter(Boolean).map((c) => [c!.id, c!])).values());
 
   const filteredRecipes = initialRecipes.filter((recipe) =>
     recipe.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
-    (country === "Tous les pays" || recipe.country === country)
+    (country === "Tous les pays" || recipe.country === country) &&
+    (category === "Toutes les catégories" || recipe.categories?.id === category)
   );
 
   return (
@@ -47,6 +50,13 @@ export default function CatalogPageClient({ initialRecipes }: CatalogPageClientP
               placeholder="Rechercher une recette..."
               className="w-full rounded-naya border border-black/20 bg-white py-3 pl-12 pr-4 text-black focus:border-black focus:outline-none"
             />
+          </div>
+          <div className="relative flex items-center gap-2 text-sm text-black/60">
+            <span className="sr-only">Filtrer par catégorie</span>
+            <select value={category} onChange={(e) => setCategory(e.target.value)} className="min-w-52 rounded-naya border border-black/20 bg-white px-4 py-3 text-black hover:border-black">
+              <option value="Toutes les catégories">Toutes les catégories</option>
+              {categories.map((item) => <option key={item.id} value={item.id}>{item.title || item.name}</option>)}
+            </select>
           </div>
           <div className="relative flex items-center gap-2 text-sm text-black/60">
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />

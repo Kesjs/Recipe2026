@@ -10,6 +10,7 @@ export async function fetchRecipes() {
       .from("recipes")
       .select(`
         *,
+        categories (id, name, title),
         recipe_ingredients (
           ingredient_id,
           amount_grams,
@@ -40,6 +41,7 @@ export async function fetchRecipeById(id: string) {
       .from("recipes")
       .select(`
         *,
+        categories (id, name, title),
         recipe_ingredients (
           ingredient_id,
           amount_grams,

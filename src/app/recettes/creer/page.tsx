@@ -9,7 +9,7 @@ import Link from "next/link";
 import IngredientSelector from "@/components/IngredientSelector";
 import SelectField from "@/components/SelectField";
 import { calculatePerServing, DEFAULT_SERVINGS } from "@/lib/nutrition";
-import type { Ingredient, RecipeIngredient } from "@/lib/types";
+import type { Category, Ingredient, RecipeIngredient } from "@/lib/types";
 import { generateRecipeLink } from "@/lib/recipe-links";
 import { useToast } from "@/components/ToastContainer";
 import Shell from "@/components/Shell";
@@ -32,9 +32,11 @@ export default function CreateRecipePage() {
   const [difficulty, setDifficulty] = useState("");
   const [country, setCountry] = useState("Bénin");
   const [imageUrl, setImageUrl] = useState("");
+  const [imagePreviewError, setImagePreviewError] = useState(false);
   const [instructions, setInstructions] = useState("");
   const [servings, setServings] = useState(String(DEFAULT_SERVINGS));
   const [foods, setFoods] = useState<Ingredient[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [foodsError, setFoodsError] = useState(false);
   const [ingredients, setIngredients] = useState<IngredientRow[]>([
     { id: "1", name: "", amount: "" },
@@ -60,9 +62,13 @@ export default function CreateRecipePage() {
           setIsAuthenticated(true);
 
           // Les aliments viennent de la base : une seule source de valeurs
-          const { data, error } = await supabase.from("ingredients").select("*").order("name");
+          const [{ data, error }, { data: categoryData }] = await Promise.all([
+            supabase.from("ingredients").select("*").order("name"),
+            supabase.from("categories").select("id,name,title").neq("name", "Tout").order("title"),
+          ]);
           if (error || !data) setFoodsError(true);
           else setFoods(data);
+          setCategories(categoryData ?? []);
         }
       } catch (error) {
         console.error("Error checking auth:", error);
@@ -154,17 +160,6 @@ export default function CreateRecipePage() {
         throw new Error("Vous devez être connecté pour créer une recette");
       }
 
-      // Récupérer ou créer l'ID de catégorie
-      let categoryId = null;
-      if (category) {
-        const categoryMap: Record<string, string> = {
-          'africa': 'b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e',      // Afrique
-          'world': 'd4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a',      // International (Cuisine du Monde)
-          'quick': 'c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f',      // Rapide (Recettes Rapides)
-        };
-        categoryId = categoryMap[category] || null;
-      }
-
       // Recette et ingrédients enregistrés en une seule transaction
       const { data: recipeId, error: recipeError } = await supabase.rpc("create_recipe_with_ingredients", {
         p_title: title,
@@ -173,7 +168,7 @@ export default function CreateRecipePage() {
         p_prep_time: parseInt(prepTime),
         p_difficulty: difficulty,
         p_country: country || "Bénin",
-        p_category_id: categoryId,
+        p_category_id: category || null,
         p_image_url: imageUrl || null,
         p_servings: servingsCount,
         p_ingredients: filledRows.map((r) => ({ ingredient_id: r.ingredient_id, amount_grams: r.amount_grams })),
@@ -247,11 +242,7 @@ export default function CreateRecipePage() {
                 onChange={setCategory}
                 label="Catégorie"
                 placeholder="Sélectionner"
-                options={[
-                  { value: "africa", label: "Afrique", icon: <Globe className="w-4 h-4" />, color: "text-yellow-600" },
-                  { value: "world", label: "Cuisine du Monde", icon: <Globe className="w-4 h-4" />, color: "text-blue-600" },
-                  { value: "quick", label: "Recettes Rapides", icon: <Zap className="w-4 h-4" />, color: "text-orange-600" },
-                ]}
+                options={categories.map((item) => ({ value: item.id, label: item.title || item.name, icon: <Globe className="w-4 h-4" />, color: "text-naya-green" }))}
               />
 
               <div>
@@ -305,7 +296,7 @@ export default function CreateRecipePage() {
               <input
                 type="url"
                 value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
+                onChange={(e) => { setImageUrl(e.target.value); setImagePreviewError(false); }}
                 className="w-full px-4 py-3 bg-naya-cream border border-naya-green/20 rounded-naya focus:outline-none focus:ring-2 focus:ring-naya-terracotta focus:border-transparent text-naya-text placeholder-naya-text/40"
                 placeholder="https://example.com/image.jpg"
               />
@@ -313,7 +304,13 @@ export default function CreateRecipePage() {
                 Choisir une image depuis l&apos;appareil
                 <input type="file" accept="image/*" className="sr-only" onChange={(e) => handleImageFile(e.target.files?.[0])} />
               </label>
-              {imageUrl.startsWith("data:image/") && <p className="mt-2 text-xs text-naya-text/60">Image sélectionnée et prête à être enregistrée.</p>}
+              {imageUrl && !imagePreviewError && (
+                <div className="mt-4 overflow-hidden rounded-naya border border-naya-green/20 bg-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={imageUrl} alt="Aperçu de la recette" className="aspect-[16/9] w-full object-cover" onError={() => setImagePreviewError(true)} />
+                </div>
+              )}
+              {imagePreviewError && <p role="alert" className="mt-2 text-xs text-naya-terracotta">Cette image ne peut pas être prévisualisée avec cette adresse.</p>}
             </div>
 
             <div>
