@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { getPostLoginPath } from "@/lib/auth-routing";
 
 export default function AuthPage() {
   const router = useRouter();
@@ -23,7 +24,7 @@ export default function AuthPage() {
         if (!supabase) return;
         const { data: { session } } = await supabase.auth.getSession();
         if (session) {
-          router.push("/dashboard");
+          router.push(await getPostLoginPath(supabase));
         }
       } catch (err) {
         console.error("Session check error:", err);
@@ -50,7 +51,7 @@ export default function AuthPage() {
           password,
         });
         if (error) throw error;
-        router.push("/dashboard");
+        router.push(await getPostLoginPath(supabase));
       } else {
         const { data, error } = await supabase.auth.signUp({
           email,
